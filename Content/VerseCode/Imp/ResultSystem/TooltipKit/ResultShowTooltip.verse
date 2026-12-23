@@ -1,0 +1,12 @@
+# Tooltips for the result set (result_show_component, result_prop_component) and the extra stage properties
+ResultShowCubeShellToolTip<public><localizes>:message = "Shell mesh of the display cube (the SM_Box of Result_Cube_Shell). Its entity's parent (Result_Cube, directly under the root) is moved every frame. If empty, no display cube is used and the real body stands at the stand position."
+ResultShowCubeCoreToolTip<public><localizes>:message = "Core mesh of the display cube (the SM_Box of Result_Cube_Core). Make it a child of the same parent as the shell."
+ResultPropGroupToolTip<public><localizes>:message = "Which set this part belongs to. space / sea etc. = backdrop (any name other than toy, streaks and empty is a backdrop), toy = the toy that gets poked, streaks = container for the fall streaks (its child boxes are moved)."
+ResultPropIdToolTip<public><localizes>:message = "Name within the set (toys: block / orb / crystal; the name ForceNext takes). May be empty for backdrops."
+ResultPropGroundOnlyToolTip<public><localizes>:message = "If on, shown only for motions that have ground (hop, poke) and hidden for the fall motion (island / asteroid footing). Default off"
+ResultPropBobToolTip<public><localizes>:message = "Bob height (cm). 0 = no bob. Default 0"
+ResultPropBobSecondsToolTip<public><localizes>:message = "Seconds per bob cycle. Default 3"
+ResultPropSpinToolTip<public><localizes>:message = "Spin speed around its own Up axis (degrees / second; negative reverses). Default 0"
+ResultPropPhaseToolTip<public><localizes>:message = "Bob phase offset (fraction of one cycle, 0 to 1). Staggers parts that bob the same way. Default 0"
+StageHiddenOffsetToolTip<public><localizes>:message = "Where the real body is kept during the result screen (offset from this entity, cm). Used only with a display cube (result_show_component). Default Forward -1600 (behind the camera)"
+ResultPropHomeToolTip<public><localizes>:message = "Placed position, rotation and scale of the part (offset from the parent). Set when the prefab is built. If HomeKnown is off, the position read at runtime is used."

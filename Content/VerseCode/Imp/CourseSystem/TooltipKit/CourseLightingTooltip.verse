@@ -1,0 +1,2 @@
+# Tooltip for the map's lighting preset (course_map_component.LightingPreset), in its own file because each System's main TooltipKit file is shared
+MapLightingPresetToolTip<public><localizes>:message = "Name of the global lighting preset while running this map (day / dusk / dark etc.; see LightingTheme.verse in LightingSystem). Empty means day. The level editor's push writes it from lighting in the JSON."

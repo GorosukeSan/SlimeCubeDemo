@@ -1,0 +1,27 @@
+# Lore (UEFN revision control) metadata
+.lore/
+
+# Maintainer-only tooling and notes (not part of the distributed project)
+VerseAI/
+
+# Per-user and generated folders
+Content/Developers/
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.vscode/
+.idea/
+*.code-workspace
+*.tmp
+*.bak
+~*
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+
+# Level editor: last-pushed snapshots and deleted maps (per machine)
+LevelEditor/maps/.pushed/
+LevelEditor/maps/.trash/

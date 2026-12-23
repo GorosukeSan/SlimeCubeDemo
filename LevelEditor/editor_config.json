@@ -1,0 +1,8 @@
+{
+  "_comment": "Editor settings. maps_dir is where maps are saved (override with --maps). maps_dir / kinds / push_config may be paths relative to this file's folder.",
+  "maps_dir": "maps",
+  "thumbnails_dir": "thumbnails",
+  "kinds": "kinds.json",
+  "push_config": "push_config.json",
+  "origin_spacing": 20000
+}

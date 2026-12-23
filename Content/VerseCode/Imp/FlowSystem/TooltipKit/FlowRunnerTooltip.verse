@@ -1,0 +1,2 @@
+RunnerResetOnRespawnToolTip<public><localizes>:message = "When on, every respawn resets the stage (gimmicks, orbs and keys return to their initial state, held effects are cleared, and the starting effects of the map are granted again). The respawn point (checkpoint) is kept. Default: on"
+RunnerSpawnIntroDelayToolTip<public><localizes>:message = "Seconds to wait before the gathering-boxes effect starts on run start and respawn (waits for the screen cover to reveal; the body is hidden and cannot move meanwhile). Default 0.35"

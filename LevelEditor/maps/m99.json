@@ -1,0 +1,1048 @@
+{
+ "format": 1,
+ "id": "m99",
+ "name": "Debug",
+ "order": 99,
+ "origin": [
+  80000,
+  60000,
+  3000
+ ],
+ "cell": 100,
+ "card": {
+  "badge": "DEBUG",
+  "accent": "#9E9E9E",
+  "description": "A wide floor with test steps, walls, ceilings, movers and gimmicks.",
+  "thumbnail": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Texture/Thumbnail/T_Map_m99.T_Map_m99"
+ },
+ "show_in": {
+  "edit": true,
+  "private": false,
+  "live": false
+ },
+ "default_items": [
+  "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_DoubleJump_Timed"
+ ],
+ "blocks": [
+  {
+   "id": "floor",
+   "kind": "solid",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    40,
+    40,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "start",
+   "kind": "start",
+   "pos": [
+    2,
+    18,
+    1
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "st1",
+   "kind": "solid",
+   "pos": [
+    6,
+    18,
+    1
+   ],
+   "size": [
+    2,
+    3,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "st2",
+   "kind": "solid",
+   "pos": [
+    9,
+    18,
+    1
+   ],
+   "size": [
+    2,
+    3,
+    2
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "st3",
+   "kind": "solid",
+   "pos": [
+    12,
+    18,
+    1
+   ],
+   "size": [
+    2,
+    3,
+    3
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "fl1",
+   "kind": "solid",
+   "pos": [
+    16,
+    18,
+    3
+   ],
+   "size": [
+    2,
+    3,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "fl2",
+   "kind": "solid",
+   "pos": [
+    20,
+    18,
+    3
+   ],
+   "size": [
+    2,
+    3,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "fl3",
+   "kind": "solid",
+   "pos": [
+    24,
+    18,
+    4
+   ],
+   "size": [
+    2,
+    3,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "mvh",
+   "kind": "mover",
+   "pos": [
+    28,
+    18,
+    4
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "points": [
+     [
+      28,
+      18,
+      4
+     ],
+     [
+      33,
+      18,
+      4
+     ]
+    ],
+    "speed": 250,
+    "mode": "PingPong",
+    "wait": 0.5
+   }
+  },
+  {
+   "id": "mvv",
+   "kind": "mover",
+   "pos": [
+    36,
+    18,
+    1
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "points": [
+     [
+      36,
+      18,
+      1
+     ],
+     [
+      36,
+      18,
+      5
+     ]
+    ],
+    "speed": 200,
+    "mode": "PingPong",
+    "wait": 0.8
+   }
+  },
+  {
+   "id": "wall",
+   "kind": "solid",
+   "pos": [
+    6,
+    26,
+    1
+   ],
+   "size": [
+    14,
+    1,
+    6
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "ceil",
+   "kind": "solid",
+   "pos": [
+    22,
+    24,
+    4
+   ],
+   "size": [
+    4,
+    4,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "bnc",
+   "kind": "bounce",
+   "pos": [
+    8,
+    8,
+    1
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "SpeedCmPerSecond": 1500
+   }
+  },
+  {
+   "id": "hz",
+   "kind": "hazard",
+   "pos": [
+    14,
+    7,
+    1
+   ],
+   "size": [
+    4,
+    2,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "crm",
+   "kind": "crumble",
+   "pos": [
+    22,
+    7,
+    1
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "DelaySeconds": 0.5,
+    "RespawnSeconds": 3
+   }
+  },
+  {
+   "id": "cp",
+   "kind": "checkpoint",
+   "pos": [
+    28,
+    8,
+    1
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "orb1",
+   "kind": "orb",
+   "pos": [
+    4,
+    12,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_SpeedUp",
+    "respawnSeconds": 5,
+    "label": "Speed"
+   }
+  },
+  {
+   "id": "orb2",
+   "kind": "orb",
+   "pos": [
+    6,
+    12,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_DoubleJump",
+    "respawnSeconds": 5,
+    "label": "Double Jump"
+   }
+  },
+  {
+   "id": "goal",
+   "kind": "crystal",
+   "pos": [
+    38,
+    38,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "orb4",
+   "kind": "orb",
+   "pos": [
+    10,
+    12,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_Slime",
+    "respawnSeconds": 5,
+    "label": "Slime"
+   }
+  },
+  {
+   "id": "orb5",
+   "kind": "orb",
+   "pos": [
+    12,
+    12,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_Dash",
+    "respawnSeconds": 5,
+    "label": "Boost"
+   }
+  },
+  {
+   "id": "orb6",
+   "kind": "orb",
+   "pos": [
+    14,
+    12,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_WallKick",
+    "respawnSeconds": 5,
+    "label": "Wall Kick"
+   }
+  },
+  {
+   "id": "orb7",
+   "kind": "orb",
+   "pos": [
+    16,
+    12,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_DoubleJump_Timed",
+    "respawnSeconds": 5,
+    "label": "Double Jump (10 s)"
+   }
+  },
+  {
+   "id": "orb8",
+   "kind": "orb",
+   "pos": [
+    18,
+    12,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_Boost_Timed",
+    "respawnSeconds": 5,
+    "label": "Boost (10 s)"
+   }
+  },
+  {
+   "id": "orb9",
+   "kind": "orb",
+   "pos": [
+    20,
+    12,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_WallKick_Timed",
+    "respawnSeconds": 5,
+    "label": "Wall Kick (10 s)"
+   }
+  },
+  {
+   "id": "tower",
+   "kind": "solid",
+   "pos": [
+    30,
+    28,
+    1
+   ],
+   "size": [
+    4,
+    4,
+    8
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "tunnel",
+   "kind": "solid",
+   "pos": [
+    12,
+    32,
+    4
+   ],
+   "size": [
+    12,
+    4,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "key1",
+   "kind": "key",
+   "pos": [
+    5,
+    14,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "lkwa",
+   "kind": "solid",
+   "pos": [
+    33,
+    2,
+    1
+   ],
+   "size": [
+    6,
+    1,
+    3
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "lkwb",
+   "kind": "solid",
+   "pos": [
+    33,
+    5,
+    1
+   ],
+   "size": [
+    6,
+    1,
+    3
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "lock1",
+   "kind": "lock",
+   "pos": [
+    35,
+    3,
+    1
+   ],
+   "size": [
+    1,
+    2,
+    3
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "ghf",
+   "kind": "ghost",
+   "pos": [
+    5,
+    3,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "mode": "Fixed",
+    "speed": 250,
+    "range": 1200,
+    "points": [],
+    "group": "ghosts"
+   }
+  },
+  {
+   "id": "ghc",
+   "kind": "ghost",
+   "pos": [
+    11,
+    3,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "mode": "Chase",
+    "speed": 200,
+    "range": 600,
+    "points": [],
+    "group": "ghosts"
+   }
+  },
+  {
+   "id": "ghp",
+   "kind": "ghost",
+   "pos": [
+    17,
+    3,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "mode": "Path",
+    "speed": 250,
+    "range": 1200,
+    "points": [
+     [
+      17,
+      3,
+      1
+     ],
+     [
+      23,
+      3,
+      1
+     ]
+    ],
+    "group": "ghosts"
+   }
+  },
+  {
+   "id": "swg",
+   "kind": "switch",
+   "pos": [
+    1,
+    3,
+    1
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "group": "ghosts",
+    "signal": "Deactivate",
+    "holdSeconds": 5
+   }
+  },
+  {
+   "id": "swh",
+   "kind": "switch",
+   "pos": [
+    26,
+    2,
+    1
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "group": "bridge",
+    "signal": "Activate",
+    "holdSeconds": 0
+   }
+  },
+  {
+   "id": "hid",
+   "kind": "hidden",
+   "pos": [
+    29,
+    2,
+    2
+   ],
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "group": "bridge",
+    "startVisible": false
+   }
+  },
+  {
+   "id": "slmf",
+   "kind": "solid",
+   "pos": [
+    42,
+    0,
+    0
+   ],
+   "size": [
+    8,
+    4,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "slm1",
+   "kind": "slime",
+   "pos": [
+    47,
+    0,
+    1
+   ],
+   "size": [
+    2,
+    4,
+    6
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "grace": 0.4
+   }
+  },
+  {
+   "id": "slm2",
+   "kind": "slime",
+   "pos": [
+    43,
+    0,
+    5
+   ],
+   "size": [
+    4,
+    4,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "grace": 0.4
+   }
+  },
+  {
+   "id": "gfl",
+   "kind": "solid",
+   "pos": [
+    0,
+    -16,
+    0
+   ],
+   "size": [
+    20,
+    8,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "gwl",
+   "kind": "solid",
+   "pos": [
+    20,
+    -16,
+    0
+   ],
+   "size": [
+    1,
+    8,
+    9
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "gcl",
+   "kind": "solid",
+   "pos": [
+    2,
+    -16,
+    9
+   ],
+   "size": [
+    6,
+    8,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "grvU",
+   "kind": "gravity",
+   "pos": [
+    3,
+    -15,
+    1
+   ],
+   "size": [
+    4,
+    6,
+    8
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "direction": "Up",
+    "scale": 1.0,
+    "camera": false,
+    "group": ""
+   }
+  },
+  {
+   "id": "grvF",
+   "kind": "gravity",
+   "pos": [
+    12,
+    -15,
+    1
+   ],
+   "size": [
+    8,
+    6,
+    8
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "direction": "Forward",
+    "scale": 1.0,
+    "camera": true,
+    "group": ""
+   }
+  },
+  {
+   "id": "wndU",
+   "kind": "wind",
+   "pos": [
+    0,
+    -24,
+    1
+   ],
+   "size": [
+    4,
+    4,
+    8
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "direction": "Up",
+    "acceleration": 3000,
+    "normalScale": 1.0,
+    "group": ""
+   }
+  },
+  {
+   "id": "wfl",
+   "kind": "solid",
+   "pos": [
+    0,
+    -24,
+    0
+   ],
+   "size": [
+    8,
+    4,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "swf1",
+   "kind": "solid",
+   "pos": [
+    0,
+    42,
+    0
+   ],
+   "size": [
+    8,
+    4,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "swo1",
+   "kind": "orb",
+   "pos": [
+    5,
+    43,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_Swing",
+    "respawnSeconds": 3,
+    "label": "Swing (30 s)"
+   }
+  },
+  {
+   "id": "swb1",
+   "kind": "solid",
+   "pos": [
+    8,
+    42,
+    10
+   ],
+   "size": [
+    16,
+    4,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "swf2",
+   "kind": "solid",
+   "pos": [
+    26,
+    42,
+    0
+   ],
+   "size": [
+    8,
+    4,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {}
+  },
+  {
+   "id": "rnd1",
+   "kind": "orb",
+   "pos": [
+    2,
+    43,
+    1
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "rot": 0,
+   "color": "default",
+   "props": {
+    "effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_Random",
+    "respawnSeconds": 2,
+    "label": "Random"
+   }
+  }
+ ]
+}

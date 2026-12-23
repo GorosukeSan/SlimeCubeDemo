@@ -1,0 +1,5 @@
+SessionCategory<public><localizes>:message = "Session"
+SessionEmulateToolTip<public><localizes>:message = "Session environment to pretend to be in, to check what a playtest (Private) or the published island (Live) would show. Actual = the real environment. Only applies in sessions started from UEFN (Edit); a playtest or the published island always uses its real environment. Restart the session after changing it. Default Actual"
+SessionGateInEditToolTip<public><localizes>:message = "Keep this entity in sessions started from UEFN (Edit). When off, it is removed from the world at start. Default on"
+SessionGateInPrivateToolTip<public><localizes>:message = "Keep this entity in playtests (Private). When off, it is removed from the world at start. Default off"
+SessionGateInLiveToolTip<public><localizes>:message = "Keep this entity in the published island (Live). When off, it is removed from the world at start. Default off"

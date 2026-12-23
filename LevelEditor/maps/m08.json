@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "m08",
+  "name": "Sticky Slime",
+  "order": 8,
+  "origin": [160000, 60000, 3000],
+  "cell": 100,
+  "card": {"badge": "★★☆", "accent": "#59FF73", "description": "You are always a slime here. Push into a wall to climb it, and jump up to a ceiling to crawl along it.", "thumbnail": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Texture/Thumbnail/T_Map_m08.T_Map_m08"},
+  "default_items": ["/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_Slime"],
+  "mission_ids": ["fast", "clean"],
+  "mission_kinds": ["time", "no_respawn"],
+  "mission_values": [70.0, 0.0],
+  "blocks": [
+    {"id": "start", "kind": "start", "pos": [0, 1, 0], "size": [2, 2, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0001", "kind": "solid", "pos": [2, 0, 0], "size": [6, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0002", "kind": "solid", "pos": [8, 0, 0], "size": [2, 4, 7], "rot": 0, "color": "green", "props": {}},
+    {"id": "b0003", "kind": "solid", "pos": [10, 0, 6], "size": [5, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0004", "kind": "checkpoint", "pos": [12, 0, 7], "size": [2, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0005", "kind": "solid", "pos": [14, 0, 11], "size": [18, 4, 1], "rot": 0, "color": "green", "props": {}},
+    {"id": "b0006", "kind": "solid", "pos": [30, 0, 6], "size": [6, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0007", "kind": "checkpoint", "pos": [33, 0, 7], "size": [2, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0008", "kind": "solid", "pos": [36, 0, 6], "size": [2, 4, 9], "rot": 0, "color": "green", "props": {}},
+    {"id": "b0009", "kind": "ghost", "pos": [35, 0, 11], "size": [1, 1, 1], "rot": 0, "color": "default", "props": {"mode": "Path", "speed": 150, "range": 1200, "points": [[35, 0, 11], [35, 1, 11]], "group": ""}},
+    {"id": "b0010", "kind": "solid", "pos": [38, 0, 14], "size": [4, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0011", "kind": "solid", "pos": [41, 0, 18], "size": [14, 4, 1], "rot": 0, "color": "green", "props": {}},
+    {"id": "b0012", "kind": "solid", "pos": [53, 0, 14], "size": [5, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "goal", "kind": "crystal", "pos": [55, 2, 15], "size": [1, 1, 1], "rot": 0, "color": "default", "props": {}}
+  ]
+}

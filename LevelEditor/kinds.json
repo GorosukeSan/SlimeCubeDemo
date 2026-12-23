@@ -1,0 +1,143 @@
+{
+  "format": 1,
+  "game": "SlimeCube",
+  "_comment": "Kind definitions. The editor builds its palette, property panel and validation from this file alone. component is a name from components in push_config.json.",
+  "default_cell": 200,
+  "colors": {
+    "default": null,
+    "gray": "#9e9e9e",
+    "white": "#f5f5f5",
+    "black": "#424242",
+    "red": "#e53935",
+    "orange": "#fb8c00",
+    "yellow": "#fdd835",
+    "green": "#43a047",
+    "cyan": "#4dd0e1",
+    "blue": "#1e88e5",
+    "purple": "#8e24aa",
+    "brown": "#8d6e63"
+  },
+  "kinds": [
+    {"name": "solid", "label": "Solid", "color": "#9e9e9e", "component": "gimmick_block_component",
+     "default_size": [2, 2, 1], "help": "Platform or wall", "props": []},
+    {"name": "hazard", "label": "Hazard", "color": "#e53935", "component": "gimmick_hazard_component",
+     "default_size": [1, 1, 1], "help": "Sends the player back to the last checkpoint on touch (red). With a group, a Deactivate signal for that group (a switch, or an orb effect) makes it harmless until the signal is reverted",
+     "props": [
+       {"name": "group", "label": "Signal group", "type": "string", "default": "",
+        "help": "Same group name as a switch (or as the Group of an effect's pickup_stage_signal_component). Empty = not linked. Deactivate stops the hazard, Activate starts it again"}
+     ]},
+    {"name": "bounce", "label": "Bounce", "color": "#fdd835", "component": "gimmick_bounce_component",
+     "default_size": [2, 2, 1], "help": "Launches the player upward when stepped on (yellow)",
+     "props": [
+       {"name": "SpeedCmPerSecond", "label": "Launch speed (cm/s)", "type": "float", "default": 1500, "min": 100, "max": 10000}
+     ]},
+    {"name": "mover", "label": "Mover", "color": "#1e88e5", "component": "mover_component",
+     "default_size": [2, 2, 1], "help": "Moves through the path points in order (blue). A point means the same as a block's pos (minimum corner of the base, in cells)",
+     "props": [
+       {"name": "points", "label": "Path points", "type": "points", "default": [], "min_items": 2},
+       {"name": "speed", "label": "Speed (cm/s)", "type": "float", "default": 300, "min": 1, "max": 10000},
+       {"name": "mode", "label": "Mode", "type": "enum", "values": ["PingPong", "Loop", "Once"], "default": "PingPong"},
+       {"name": "wait", "label": "Wait at each point (s)", "type": "float", "default": 0.5, "min": 0, "max": 60},
+       {"name": "startMoving", "label": "Moving at start", "type": "bool", "default": true,
+        "help": "Off: waits at its position until an Activate signal for its group arrives (e.g. a switch)"},
+       {"name": "group", "label": "Signal group", "type": "string", "default": "",
+        "help": "Same group name as a switch (or as the Group of an effect's pickup_stage_signal_component). Empty = not linked. Activate starts / resumes the platform, Deactivate pauses it in place"}
+     ]},
+    {"name": "path", "label": "Path", "color": "#29b6f6", "component": "mover_component",
+     "default_size": [2, 2, 1], "help": "Follows a smooth curve through the path points at constant speed (light blue). Three or more points recommended (two give a straight line). When closed, the curve also joins the last point back to the first and the platform keeps circling the loop (Mode is ignored). A point means the same as a block's pos (minimum corner of the base, in cells). Uses the Library's mover_component + mover_spline_route_component",
+     "props": [
+       {"name": "points", "label": "Path points", "type": "points", "default": [], "min_items": 2,
+        "curve": {"closed_prop": "closed", "subdivisions": 8}},
+       {"name": "closed", "label": "Closed (loop)", "type": "bool", "default": false},
+       {"name": "speed", "label": "Speed (cm/s)", "type": "float", "default": 300, "min": 1, "max": 10000},
+       {"name": "faceDirection", "label": "Face travel direction", "type": "bool", "default": false},
+       {"name": "mode", "label": "Mode (unused when closed)", "type": "enum", "values": ["PingPong", "Once"], "default": "PingPong"},
+       {"name": "startMoving", "label": "Moving at start", "type": "bool", "default": true,
+        "help": "Off: waits at its position until an Activate signal for its group arrives (e.g. a switch)"},
+       {"name": "group", "label": "Signal group", "type": "string", "default": "",
+        "help": "Same group name as a switch (or as the Group of an effect's pickup_stage_signal_component). Empty = not linked. Activate starts / resumes the platform, Deactivate pauses it in place"}
+     ]},
+    {"name": "crumble", "label": "Crumble", "color": "#8d6e63", "component": "gimmick_crumble_component",
+     "default_size": [2, 2, 1], "help": "Disappears shortly after being stepped on, then comes back after a while (brown)",
+     "props": [
+       {"name": "DelaySeconds", "label": "Delay before vanishing (s)", "type": "float", "default": 0.6, "min": 0, "max": 30},
+       {"name": "RespawnSeconds", "label": "Respawn after (s)", "type": "float", "default": 3.0, "min": 0, "max": 60}
+     ]},
+    {"name": "checkpoint", "label": "Checkpoint", "color": "#43a047", "component": "gimmick_checkpoint_component",
+     "default_size": [2, 2, 1], "help": "Updates the respawn point when passed (green slab)", "props": []},
+    {"name": "start", "label": "Start", "color": "#fb8c00", "component": "course_start_component",
+     "default_size": [2, 2, 1], "help": "Start position (one per map)", "count": {"min": 1, "max": 1}, "props": []},
+    {"name": "orb", "label": "Orb", "color": "#ab47bc", "component": "orb_component",
+     "default_size": [1, 1, 1], "help": "Pickup item (purple). Touching it applies the effect of the effect prefab (the Library's pickup_component + orb_component). Place it in mid-air (no collision)",
+     "props": [
+       {"name": "effect", "label": "Effect prefab", "type": "string", "default": "", "required": true,
+        "help": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_ followed by SpeedUp / HighJump / SlowFall / DoubleJump / Dash / RevealPlatforms / TimeBonus / Checkpoint / Light / Light_Timed (your own prefab works too)"},
+       {"name": "respawnSeconds", "label": "Respawn after (s, 0 = once)", "type": "float", "default": 10, "min": 0, "max": 600},
+       {"name": "label", "label": "Display name", "type": "string", "default": ""}
+     ]},
+    {"name": "hidden", "label": "Hidden", "color": "#b0bec5", "component": "gimmick_reveal_component",
+     "default_size": [2, 2, 1], "help": "Platform that starts invisible and non-solid (light gray). It appears on a signal for its group (e.g. the orb effect PF_Effect_RevealPlatforms) and disappears when the effect ends. With startVisible it is reversed (the signal hides it)",
+     "props": [
+       {"name": "group", "label": "Signal group", "type": "string", "default": "reveal",
+        "help": "Same name as the group of a switch, or as the Group of the effect's pickup_stage_signal_component (PF_Effect_RevealPlatforms uses reveal)"},
+       {"name": "startVisible", "label": "Visible at start (signal hides it)", "type": "bool", "default": false}
+     ]},
+    {"name": "shadow", "label": "Shadow", "color": "#ffe082", "component": "gimmick_light_reveal_component",
+     "default_size": [2, 2, 1], "help": "Platform visible only while lit by the carried light (effects PF_Effect_Light / PF_Effect_Light_Timed) (pale yellow). While unlit it is invisible and non-solid. With solidUnseen it stays solid while invisible (unseen floors and walls in the dark). Use in dark stages (map lighting = dark)",
+     "props": [
+       {"name": "solidUnseen", "label": "Solid while unseen", "type": "bool", "default": false}
+     ]},
+    {"name": "key", "label": "Key", "color": "#ffc107", "component": "gimmick_key_component",
+     "default_size": [1, 1, 1], "help": "Pickup key (gold). Touching it gives the player one key (for the current run only; kept across respawns) and removes it. Comes back when the map is restarted. Place it in mid-air (no collision)", "props": []},
+    {"name": "lock", "label": "Lock", "color": "#455a64", "component": "gimmick_lock_component",
+     "default_size": [1, 1, 1], "help": "Opens when touched while holding a key, consuming one key (shrinks away and becomes passable). Without a key it is just a wall (black). Closes again when the map is restarted", "props": []},
+    {"name": "ghost", "label": "Ghost", "color": "#b3e5fc", "component": "gimmick_ghost_component",
+     "default_size": [1, 1, 1], "help": "Pale wisp you can pass through; touching it sends the player back to the last checkpoint (no collision). Mode Fixed stays in place, Chase flies toward a player who comes within Range of its position and returns when nobody is near, Path moves back and forth along the path points (straight lines; the first point is normally its own pos). With a group, a Deactivate signal for that group (e.g. a switch) banishes it until the signal is reverted",
+     "props": [
+       {"name": "mode", "label": "Mode", "type": "enum", "values": ["Fixed", "Chase", "Path"], "default": "Fixed"},
+       {"name": "speed", "label": "Speed (cm/s)", "type": "float", "default": 250, "min": 1, "max": 10000,
+        "help": "Used by Chase and Path"},
+       {"name": "range", "label": "Chase range (cm)", "type": "float", "default": 1200, "min": 0, "max": 100000,
+        "help": "Used by Chase: measured from the ghost's own position"},
+       {"name": "points", "label": "Path points (Path mode)", "type": "points", "default": [],
+        "help": "Used by Path: two or more points. Leave empty for Fixed and Chase"},
+       {"name": "group", "label": "Signal group", "type": "string", "default": "",
+        "help": "Same group name as a switch (or as the Group of an effect's pickup_stage_signal_component). Empty = not linked. Deactivate banishes the ghost, Activate brings it back"}
+     ]},
+    {"name": "switch", "label": "Switch", "color": "#ff7043", "component": "gimmick_switch_component",
+     "default_size": [2, 2, 1], "help": "Solid plate that is pressed when a player touches it (orange). While pressed it sends its signal to every block of the same group in this map: Activate shows hidden platforms and starts waiting movers, Deactivate stops hazards, ghosts and movers. After Hold seconds it pops back up and the signal is reverted (0 = stays pressed until the map restarts)",
+     "props": [
+       {"name": "group", "label": "Signal group", "type": "string", "default": "", "required": true,
+        "help": "Blocks with the same group (hidden / hazard / ghost / mover / path) receive the signal"},
+       {"name": "signal", "label": "Signal", "type": "enum", "values": ["Activate", "Deactivate"], "default": "Activate"},
+       {"name": "holdSeconds", "label": "Hold (s, 0 = until restart)", "type": "float", "default": 0, "min": 0, "max": 600}
+     ]},
+    {"name": "slime", "label": "Slime block", "color": "#66bb6a", "component": "gimmick_slime_block_component",
+     "default_size": [2, 2, 1], "help": "A sticky block. While touching it, the player can climb its sides and crawl under it without the Slime orb.",
+     "props": [
+       {"name": "grace", "label": "Stays sticky after leaving (s)", "type": "float", "default": 0.4, "min": 0, "max": 10}
+     ]},
+    {"name": "gravity", "label": "Gravity zone", "color": "#7e57c2", "component": "gimmick_gravity_zone_component",
+     "default_size": [4, 4, 4], "help": "A pass-through box inside which down points in Direction: bodies fall that way, stand and walk on whatever faces it, and jump away from it. Let the zone reach the surface they should land on.",
+     "props": [
+       {"name": "direction", "label": "Down points", "type": "enum", "values": ["Up", "Down", "Forward", "Back", "Left", "Right"], "default": "Up"},
+       {"name": "scale", "label": "Gravity strength (x)", "type": "float", "default": 1, "min": 0.05, "max": 10},
+       {"name": "camera", "label": "Also turn the camera", "type": "bool", "default": false},
+       {"name": "group", "label": "Signal group", "type": "string", "default": ""}
+     ]},
+    {"name": "wind", "label": "Wind zone", "color": "#4fc3f7", "component": "gimmick_wind_zone_component",
+     "default_size": [4, 4, 4], "help": "A pass-through box that pushes bodies in Direction. Down stays down: jumping and the ground do not change (for that, use a Gravity zone).",
+     "props": [
+       {"name": "direction", "label": "Blows", "type": "enum", "values": ["Up", "Down", "Forward", "Back", "Left", "Right"], "default": "Up"},
+       {"name": "acceleration", "label": "Push (cm/s^2)", "type": "float", "default": 1960, "min": 0, "max": 20000},
+       {"name": "normalScale", "label": "Normal gravity kept (0-1)", "type": "float", "default": 1, "min": 0, "max": 4},
+       {"name": "group", "label": "Signal group", "type": "string", "default": ""}
+     ]},
+    {"name": "crystal", "label": "Crystal", "color": "#4dd0e1", "component": "course_crystal_component",
+     "default_size": [1, 1, 1], "help": "Goal (touch to clear; at least one)", "count": {"min": 1}, "props": []}
+  ],
+  "new_map_template": [
+    {"kind": "start", "pos": [0, 0, 0], "size": [2, 2, 1]},
+    {"kind": "solid", "pos": [2, 0, 0], "size": [3, 2, 1]}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "m01",
+  "name": "First Steps",
+  "order": 1,
+  "origin": [0, 60000, 3000],
+  "cell": 100,
+  "card": {"badge": "★☆☆", "accent": "#5FD8FF", "description": "The basics: run, jump, bounce, and press a switch to make a bridge appear.", "thumbnail": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Texture/Thumbnail/T_Map_m01.T_Map_m01"},
+  "mission_ids": ["fast", "clean", "bare"],
+  "mission_kinds": ["time", "no_respawn", "no_items"],
+  "mission_values": [45.0, 0.0, 0.0],
+  "blocks": [
+    {"id": "start", "kind": "start", "pos": [0, 1, 0], "size": [2, 2, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0001", "kind": "solid", "pos": [2, 0, 0], "size": [6, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0002", "kind": "solid", "pos": [10, 0, 0], "size": [4, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0003", "kind": "solid", "pos": [15, 1, 1], "size": [3, 2, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0004", "kind": "solid", "pos": [19, 1, 2], "size": [3, 2, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0005", "kind": "checkpoint", "pos": [23, 0, 2], "size": [3, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0006", "kind": "orb", "pos": [24, 2, 3], "size": [1, 1, 1], "rot": 0, "color": "default", "props": {"effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_SpeedUp", "respawnSeconds": 10, "label": "Speed"}},
+    {"id": "b0007", "kind": "solid", "pos": [29, 0, 2], "size": [4, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0008", "kind": "bounce", "pos": [33, 1, 2], "size": [2, 2, 1], "rot": 0, "color": "default", "props": {"SpeedCmPerSecond": 1800}},
+    {"id": "b0009", "kind": "solid", "pos": [36, 0, 6], "size": [5, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0010", "kind": "checkpoint", "pos": [41, 0, 6], "size": [3, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0011", "kind": "switch", "pos": [42, 3, 7], "size": [2, 2, 1], "rot": 0, "color": "default", "props": {"group": "bridge", "signal": "Activate", "holdSeconds": 0.0}},
+    {"id": "b0012", "kind": "hidden", "pos": [44, 1, 6], "size": [6, 2, 1], "rot": 0, "color": "default", "props": {"group": "bridge", "startVisible": false}},
+    {"id": "b0013", "kind": "solid", "pos": [50, 0, 6], "size": [5, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0014", "kind": "orb", "pos": [51, 1, 7], "size": [1, 1, 1], "rot": 0, "color": "default", "props": {"effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_HighJump", "respawnSeconds": 10, "label": "High Jump"}},
+    {"id": "b0015", "kind": "solid", "pos": [56, 1, 7], "size": [3, 2, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0016", "kind": "solid", "pos": [60, 0, 8], "size": [5, 4, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "goal", "kind": "crystal", "pos": [62, 2, 9], "size": [1, 1, 1], "rot": 0, "color": "default", "props": {}}
+  ]
+}

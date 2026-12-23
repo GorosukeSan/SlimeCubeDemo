@@ -1,0 +1,615 @@
+{
+  "format": 1,
+  "_comment": [
+    "Settings for push.py. target = level (default; edits the level's top-level entity Map_<MapId> directly) / prefab (one prefab per map).",
+    "Entity names: map root <name_prefix>_Map_<MapId> (the top-level entity in level mode; the prefab's rootEntity and its instance name in prefab mode), block <name_prefix>_<MapId>_<blockId>, path point <block name>_<suffix><number>.",
+    "UEFN's CreateEntity strips trailing digits from a name, so names ending in a digit are created with name_guard appended (e.g. Course_m01_b0001_). Matching ignores name_guard and any suffix UEFN adds.",
+    "In values, {props.xxx} {kind} {map.id} {map.name} {map.order} {map.extra.<key>?} {block.id} {index} {mesh.pivot_at_bottom} are substituted (the type is kept when the whole value is a single {...}). {props.x|prefab_class} becomes a reference to the prefab's generated class and {props.x|asset} an asset reference (nothing is written when empty).",
+    "Class paths were confirmed with UEFN's ListComponentClasses; re-check them with the asset build scripts after a UEFN build."
+  ],
+  "target": "stage",
+  "item_icon_template": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/MI_ItemIcon_{name}",
+  "thumbnail_asset": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Texture/Thumbnail/T_Map_{id}",
+  "kinds_file": "kinds.json",
+  "name_prefix": "Course",
+  "name_guard": "_",
+  "entity_class": "/EntityFramework/_Verse/VNI/Entity.entity",
+  "prefab": {
+    "_comment": "Map prefab: <mount>/<folder>/<name> ({id} is the map id). Do not create a content folder with the same name as a Verse folder (it breaks the build)",
+    "mount": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c",
+    "folder": "VersePrefab/Map",
+    "name": "PF_Map_{id}"
+  },
+  "mcp": {
+    "endpoint": "http://127.0.0.1:8000/mcp",
+    "connect_timeout_seconds": 1.5
+  },
+  "profile": {
+    "_comment": "With --profile, compares the modification time and size of the files in this folder, and the dirty packages, before and after a push. mount is the package path prefix (/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/X/Y -> content_dir/X/Y.uasset); level_package is the umap",
+    "content_dir": "../Content",
+    "mount": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c",
+    "level_package": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/SlimeCubeDemo",
+    "extensions": [
+      ".uasset",
+      ".umap",
+      ".verse"
+    ]
+  },
+  "mesh": {
+    "_comment": "Cube mesh: SM_Box (a 100 cm box made by the asset build scripts; origin at the bottom centre, simple box collision). material_property is the name of the material's @editable (BoxMat)",
+    "component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse/Assets.VerseAsset-Mesh-SM_Box",
+    "unit_cm": 100,
+    "pivot": "bottom_center",
+    "material_property": "BoxMat"
+  },
+  "materials": {
+    "_comment": "Colour (colors in kinds.json) or kind name -> material. null means do not set one. M_Tile_* are plain tiles; M_Block_* carry a pattern that tells what the kind does; M_Gravity_<Direction> flows the way the zone pulls",
+    "solid": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Gray.M_Tile_Gray",
+    "hazard": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Red.M_Red",
+    "bounce": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Bounce.M_Block_Bounce",
+    "mover": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Mover.M_Block_Mover",
+    "path": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Path.M_Block_Path",
+    "crumble": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Crumble.M_Block_Crumble",
+    "checkpoint": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Checkpoint.M_Block_Checkpoint",
+    "start": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Start.M_Block_Start",
+    "crystal": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Cyan.M_Cyan",
+    "gray": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Gray.M_Tile_Gray",
+    "white": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_White.M_Tile_White",
+    "black": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Black.M_Tile_Black",
+    "red": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Red.M_Tile_Red",
+    "orange": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Orange.M_Tile_Orange",
+    "yellow": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Yellow.M_Tile_Yellow",
+    "green": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Green.M_Tile_Green",
+    "cyan": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Cyan.M_Tile_Cyan",
+    "blue": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Blue.M_Tile_Blue",
+    "purple": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Purple.M_Tile_Purple",
+    "orb": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Purple.M_Purple",
+    "brown": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Tile_Brown.M_Tile_Brown",
+    "hidden": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Hidden.M_Block_Hidden",
+    "key": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Yellow.M_Yellow",
+    "lock": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Lock.M_Block_Lock",
+    "shadow": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Shadow.M_Block_Shadow",
+    "switch": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Switch.M_Block_Switch",
+    "slime": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Block_Slime.M_Block_Slime",
+    "gravity_Up": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Gravity_Up.M_Gravity_Up",
+    "gravity_Down": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Gravity_Down.M_Gravity_Down",
+    "gravity_Forward": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Gravity_Forward.M_Gravity_Forward",
+    "gravity_Back": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Gravity_Back.M_Gravity_Back",
+    "gravity_Left": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Gravity_Left.M_Gravity_Left",
+    "gravity_Right": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Gravity_Right.M_Gravity_Right",
+    "wind_Up": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Wind_Up.M_Wind_Up",
+    "wind_Down": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Wind_Down.M_Wind_Down",
+    "wind_Forward": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Wind_Forward.M_Wind_Forward",
+    "wind_Back": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Wind_Back.M_Wind_Back",
+    "wind_Left": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Wind_Left.M_Wind_Left",
+    "wind_Right": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Wind_Right.M_Wind_Right"
+  },
+  "components": {
+    "_comment": "Component name -> class path (confirmed with ListComponentClasses; re-check with the asset build scripts after a build)",
+    "course_map_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-CourseSystem-course_map_component",
+    "course_start_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-CourseSystem-course_start_component",
+    "course_crystal_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-CourseSystem-course_crystal_component",
+    "gimmick_block_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_block_component",
+    "gimmick_hazard_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_hazard_component",
+    "gimmick_bounce_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_bounce_component",
+    "gimmick_crumble_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_crumble_component",
+    "gimmick_checkpoint_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_checkpoint_component",
+    "orb_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-OrbSystem-orb_component",
+    "character_surface_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Library-CharacterSystem-SurfaceKit-character_surface_component",
+    "mover_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Library-MoverSystem-mover_component",
+    "mover_path_route_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Library-MoverSystem-RouteKit-mover_path_route_component",
+    "mover_spline_route_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Library-MoverSystem-RouteKit-mover_spline_route_component",
+    "mover_waypoint_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Library-MoverSystem-RouteKit-mover_waypoint_component",
+    "gimmick_reveal_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_reveal_component",
+    "gimmick_light_reveal_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_light_reveal_component",
+    "gimmick_key_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_key_component",
+    "gimmick_lock_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_lock_component",
+    "gimmick_ghost_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_ghost_component",
+    "gimmick_switch_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_switch_component",
+    "pickup_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Library-PickupSystem-pickup_component",
+    "pickup_stage_target_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Library-PickupSystem-StageKit-pickup_stage_target_component",
+    "pickup_stage_signal_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Library-PickupSystem-StageKit-pickup_stage_signal_component",
+    "card_info_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Library-WidgetSystem-CardKit-card_info_component",
+    "SM_Item": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse/Assets.VerseAsset-Mesh-SM_Item",
+    "SM_HazardBody": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse/Assets.VerseAsset-Mesh-SM_HazardBody",
+    "SM_Ghost": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse/Assets.VerseAsset-Mesh-SM_Ghost",
+    "gimmick_gravity_zone_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_gravity_zone_component",
+    "gimmick_gravity_camera_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-CameraExperimentalKit-gimmick_gravity_camera_component",
+    "gimmick_slime_block_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_slime_block_component",
+    "gimmick_wind_zone_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Imp-GimmickSystem-gimmick_wind_zone_component",
+    "session_environment_gate_component": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse.VerseCode-Library-SessionSystem-session_environment_gate_component"
+  },
+  "retired_components": {
+    "_comment": "Components no longer used (name -> class path). Removed from an entity if still present (never added)",
+    "SM_Hazard": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/_Verse/Assets.VerseAsset-Mesh-SM_Hazard"
+  },
+  "map_root": {
+    "components": [
+      {
+        "component": "course_map_component",
+        "props": {
+          "MapId": "{map.id}",
+          "RequiresMapId": "{map.extra.requires?}",
+          "DefaultEffects": "{map.extra.default_items?|prefab_class_list}",
+          "LightingPreset": "{map.extra.lighting?}",
+          "StagePrefabs": "{map.stage_prefabs}",
+          "Mode": "{map.extra.mode?}",
+          "MissionIds": "{map.extra.mission_ids?}",
+          "MissionKinds": "{map.extra.mission_kinds?}",
+          "MissionValues": "{map.extra.mission_values?}"
+        },
+        "clear_with": {
+          "_comment": "Written when the map JSON has no requires / default_items / lighting: empty values (no key required, no starting effects, default daylight)",
+          "RequiresMapId": "",
+          "DefaultEffects": [],
+          "LightingPreset": "",
+          "Mode": "",
+          "MissionIds": [],
+          "MissionKinds": [],
+          "MissionValues": []
+        }
+      },
+      {
+        "component": "card_info_component",
+        "props": {
+          "Title": "{map.name}",
+          "Order": "{map.order}",
+          "Subtitle": "{map.card.subtitle}",
+          "Description": "{map.card.description}",
+          "Badge": "{map.card.badge}",
+          "AccentColor": "{map.card.accent}",
+          "Thumbnail": "{map.card.thumbnail}"
+        },
+        "clear_with": {
+          "_comment": "Values written when a card field is cleared (same as the Verse defaults). AccentColor is the read-back value of NamedColors.SkyBlue; Thumbnail is null (an empty option; cleared by passing \"null\" to SetComponentProperty, confirmed in v43.00)",
+          "AccentColor": {
+            "r": 0.4903,
+            "g": 0.6042,
+            "b": 0.7966
+          },
+          "Thumbnail": null
+        }
+      },
+      {
+        "_comment": "Only for maps whose JSON has show_in (e.g. the debug map: {\"edit\": true, \"private\": false, \"live\": false}). The map root is removed from the world in the session environments that are off (SessionSystem). Missing keys mean kept. only_if = attach only while that path exists",
+        "component": "session_environment_gate_component",
+        "only_if": "map.extra.show_in",
+        "props": {
+          "InEdit": "{map.extra.show_in.edit?}",
+          "InPrivate": "{map.extra.show_in.private?}",
+          "InLive": "{map.extra.show_in.live?}"
+        },
+        "clear_with": {
+          "InEdit": true,
+          "InPrivate": true,
+          "InLive": true
+        }
+      }
+    ]
+  },
+  "block_components": [
+    {
+      "component": "character_surface_component",
+      "props": {
+        "PivotAtBottom": "{mesh.pivot_at_bottom}"
+      }
+    }
+  ],
+  "kinds": {
+    "solid": {
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        }
+      ]
+    },
+    "hazard": {
+      "_comment": "Hazard. gimmick_block_component + gimmick_hazard_component, plus the Library's pickup_stage_target_component (Group = props.group; empty receives nothing) so a switch or an orb effect can stop it (Deactivate)",
+      "mesh_component": "SM_HazardBody",
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "gimmick_hazard_component",
+          "props": {}
+        },
+        {
+          "component": "pickup_stage_target_component",
+          "props": {
+            "Group": "{props.group}"
+          }
+        }
+      ],
+      "mesh_props": {
+        "HazardMat": {
+          "refPath": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_HazardBody.M_HazardBody"
+        }
+      }
+    },
+    "bounce": {
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "gimmick_bounce_component",
+          "props": {
+            "SpeedCmPerSecond": "{props.SpeedCmPerSecond}"
+          }
+        }
+      ]
+    },
+    "mover": {
+      "_comment": "Moving platform. gimmick_block_component + mover_component (StartOnBegin = props.startMoving) + mover_path_route_component, with one mover_waypoint_component child per path point. pickup_stage_target_component (Group = props.group; empty receives nothing) lets a switch start (Activate) or pause (Deactivate) it",
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "mover_component",
+          "props": {
+            "SpeedCmPerSecond": "{props.speed}",
+            "WaitSeconds": "{props.wait}",
+            "StartOnBegin": "{props.startMoving}"
+          }
+        },
+        {
+          "component": "mover_path_route_component",
+          "props": {
+            "Mode": "{props.mode}",
+            "IncludeStart": false
+          }
+        },
+        {
+          "component": "pickup_stage_target_component",
+          "props": {
+            "Group": "{props.group}"
+          }
+        }
+      ],
+      "children": [
+        {
+          "from_prop": "points",
+          "suffix": "W",
+          "index_base": 1,
+          "components": [
+            {
+              "component": "mover_waypoint_component",
+              "props": {
+                "Order": "{index}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "path": {
+      "_comment": "Path platform. Same shape as mover (gimmick_block_component{Mover} + mover_component + child mover_waypoint_component{Order}), with mover_spline_route_component (curve) as the route. Keep SubdivisionsPerSegment equal to path.points.curve.subdivisions in kinds.json so the editor's curve matches UEFN's. Wait is 0. Material is the light-blue M_Cyan (shared with the crystal). StartOnBegin = props.startMoving; pickup_stage_target_component (Group = props.group; empty receives nothing) lets a switch start (Activate) or pause (Deactivate) it",
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "mover_component",
+          "props": {
+            "SpeedCmPerSecond": "{props.speed}",
+            "WaitSeconds": 0,
+            "StartOnBegin": "{props.startMoving}"
+          }
+        },
+        {
+          "component": "mover_spline_route_component",
+          "props": {
+            "Closed": "{props.closed}",
+            "Mode": "{props.mode}",
+            "FaceTravelDirection": "{props.faceDirection}",
+            "IncludeStart": false,
+            "SubdivisionsPerSegment": 8
+          }
+        },
+        {
+          "component": "pickup_stage_target_component",
+          "props": {
+            "Group": "{props.group}"
+          }
+        }
+      ],
+      "children": [
+        {
+          "from_prop": "points",
+          "suffix": "W",
+          "index_base": 1,
+          "components": [
+            {
+              "component": "mover_waypoint_component",
+              "props": {
+                "Order": "{index}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "crumble": {
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "gimmick_crumble_component",
+          "props": {
+            "DelaySeconds": "{props.DelaySeconds}",
+            "RespawnSeconds": "{props.RespawnSeconds}"
+          }
+        }
+      ]
+    },
+    "checkpoint": {
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "gimmick_checkpoint_component",
+          "props": {}
+        }
+      ]
+    },
+    "start": {
+      "_comment": "gimmick_block_kind has no Start, so gimmick_block_component is not added",
+      "components": [
+        {
+          "component": "course_start_component",
+          "props": {}
+        }
+      ]
+    },
+    "crystal": {
+      "_comment": "The crystal has no collision. gimmick_block_component is not added",
+      "mesh_props": {
+        "Collidable": false
+      },
+      "components": [
+        {
+          "component": "course_crystal_component",
+          "props": {}
+        }
+      ]
+    },
+    "orb": {
+      "_comment": "The Library's pickup_component (Effect = the effect prefab's generated class ..._C; |prefab_class turns '/P/X/PF_A' into {\"refPath\": \"/P/X/PF_A.PF_A_C\"}) plus this game's orb_component (current players only; restored when the map is restarted). The mesh has no collision. gimmick_block_component is not added (orb_component adds orb_tag). The visual is SM_Item (mesh_component: diamond ItemMat, icon IconMat, double ring RingMat; made by the asset build scripts). The icon is MI_ItemIcon_<name>, derived from the effect prefab (|item_icon)",
+      "mesh_component": "SM_Item",
+      "mesh_props": {
+        "Collidable": false,
+        "ItemMat": {
+          "refPath": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_ItemGlass.M_ItemGlass"
+        },
+        "IconMat": "{props.effect|item_icon}",
+        "RingMat": {
+          "refPath": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_ItemRing.M_ItemRing"
+        }
+      },
+      "components": [
+        {
+          "component": "pickup_component",
+          "props": {
+            "Effect": "{props.effect|prefab_class}",
+            "RespawnSeconds": "{props.respawnSeconds}",
+            "DisplayName": "{props.label}"
+          }
+        },
+        {
+          "component": "orb_component",
+          "props": {}
+        }
+      ]
+    },
+    "key": {
+      "_comment": "Pickup key. Only gimmick_key_component (it adds gimmick_key_tag itself; like the orb, gimmick_block_component is not added). The mesh has no collision. The key count lives in the body's gimmick_key_holder_component (created by flow_runner_component)",
+      "mesh_props": {
+        "Collidable": false
+      },
+      "components": [
+        {
+          "component": "gimmick_key_component",
+          "props": {}
+        }
+      ]
+    },
+    "lock": {
+      "_comment": "Locked cube. gimmick_block_component + gimmick_lock_component (opens when touched while holding a key). The mesh has collision (a wall)",
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "gimmick_lock_component",
+          "props": {}
+        }
+      ]
+    },
+    "hidden": {
+      "_comment": "Hidden platform. gimmick_block_component (Solid) + the Library's pickup_stage_target_component (Group = props.group; match the Group of the effect PF_Effect_RevealPlatforms) + gimmick_reveal_component (starts hidden and appears on the activation signal; reversed with startVisible)",
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "pickup_stage_target_component",
+          "props": {
+            "Group": "{props.group}"
+          }
+        },
+        {
+          "component": "gimmick_reveal_component",
+          "props": {
+            "StartVisible": "{props.startVisible}"
+          }
+        }
+      ]
+    },
+    "shadow": {
+      "_comment": "Lit-only platform. gimmick_block_component (Solid) + gimmick_light_reveal_component (visible only while lit by the carried light; with solidUnseen it stays solid while unseen). The material is white (it takes on the light's warm colour)",
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "gimmick_light_reveal_component",
+          "props": {
+            "SolidUnseen": "{props.solidUnseen}"
+          }
+        }
+      ]
+    },
+    "ghost": {
+      "_comment": "Ghost (a wisp you pass through). Mesh SM_Ghost without collision (GhostMat = the translucent M_Ghost; made by the asset build scripts). gimmick_hazard_component sends the toucher back, gimmick_ghost_component (Mode / SpeedCmPerSecond / RangeCm) is the behaviour, pickup_stage_target_component (Group = props.group; empty receives nothing) lets a switch banish it. No gimmick_block_component (gimmick_ghost_tag derives from core_block_tag). Path mode is the same shape as mover: mover_component + mover_path_route_component (PingPong) + one mover_waypoint_component child per path point. They are written for every ghost; in Fixed / Chase gimmick_ghost_component removes them at start (and there are no points)",
+      "mesh_component": "SM_Ghost",
+      "mesh_props": {
+        "Collidable": false,
+        "GhostMat": {
+          "refPath": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Material/M_Ghost.M_Ghost"
+        }
+      },
+      "components": [
+        {
+          "component": "gimmick_hazard_component",
+          "props": {}
+        },
+        {
+          "component": "gimmick_ghost_component",
+          "props": {
+            "Mode": "{props.mode}",
+            "SpeedCmPerSecond": "{props.speed}",
+            "RangeCm": "{props.range}"
+          }
+        },
+        {
+          "component": "pickup_stage_target_component",
+          "props": {
+            "Group": "{props.group}"
+          }
+        },
+        {
+          "component": "mover_component",
+          "props": {
+            "SpeedCmPerSecond": "{props.speed}",
+            "WaitSeconds": 0,
+            "StartOnBegin": true
+          }
+        },
+        {
+          "component": "mover_path_route_component",
+          "props": {
+            "Mode": "PingPong",
+            "IncludeStart": false
+          }
+        }
+      ],
+      "children": [
+        {
+          "from_prop": "points",
+          "suffix": "W",
+          "index_base": 1,
+          "components": [
+            {
+              "component": "mover_waypoint_component",
+              "props": {
+                "Order": "{index}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "switch": {
+      "_comment": "Switch. gimmick_block_component (Solid) + the Library's pickup_stage_signal_component (Group = props.group, Signal = props.signal, searched inside this map's top-level entity, reverted when the switch pops back up) + gimmick_switch_component (press on touch, HoldSeconds). Material is the orange M_Orange",
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "pickup_stage_signal_component",
+          "props": {
+            "Group": "{props.group}",
+            "Signal": "{props.signal}",
+            "Scope": "SourceRoot",
+            "RevertOnEnd": true
+          }
+        },
+        {
+          "component": "gimmick_switch_component",
+          "props": {
+            "HoldSeconds": "{props.holdSeconds}"
+          }
+        }
+      ]
+    },
+    "gravity": {
+      "_comment": "Gravity zone: a non-colliding translucent box (character_surface_component gives the touch box) + gimmick_gravity_zone_component (down points in Direction for bodies inside) + the camera component (used only when camera is on). A switch can turn it off and on through the group",
+      "mesh_props": {
+        "Collidable": false
+      },
+      "material": "gravity_{props.direction}",
+      "components": [
+        {
+          "component": "gimmick_gravity_zone_component",
+          "props": {
+            "Direction": "{props.direction}",
+            "GravityScale": "{props.scale}",
+            "AffectsCamera": "{props.camera}"
+          }
+        },
+        {
+          "component": "pickup_stage_target_component",
+          "props": {
+            "Group": "{props.group}"
+          }
+        },
+        {
+          "component": "gimmick_gravity_camera_component",
+          "props": {}
+        }
+      ]
+    },
+    "slime": {
+      "_comment": "Slime block: a solid block (gimmick_block_component) + gimmick_slime_block_component (a body touching it may cling)",
+      "material": "slime",
+      "components": [
+        {
+          "component": "gimmick_block_component"
+        },
+        {
+          "component": "gimmick_slime_block_component",
+          "props": {
+            "GraceSeconds": "{props.grace}"
+          }
+        }
+      ]
+    },
+    "wind": {
+      "_comment": "Wind zone: a non-colliding translucent box + gimmick_wind_zone_component (pushes bodies inside; down stays down). A switch can turn it off and on through the group",
+      "mesh_props": {
+        "Collidable": false
+      },
+      "material": "wind_{props.direction}",
+      "components": [
+        {
+          "component": "gimmick_wind_zone_component",
+          "props": {
+            "Direction": "{props.direction}",
+            "AccelerationCmPerSecondSquared": "{props.acceleration}",
+            "NormalGravityScale": "{props.normalScale}"
+          }
+        },
+        {
+          "component": "pickup_stage_target_component",
+          "props": {
+            "Group": "{props.group}"
+          }
+        }
+      ]
+    }
+  }
+}

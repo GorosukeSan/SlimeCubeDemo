@@ -1,0 +1,77 @@
+{
+	"fileVersion": 15,
+	"title": "SlimeCubeDemo",
+	"description": "",
+	"keyArt": "Resources/Icon128.png",
+	"docsUrl": "",
+	"apiAccess": "Private",
+	"bindings":
+	{
+		"projectId": "5ce4191f-283d-4ae2-9c81-9b7c645792fa",
+		"modules":
+		{
+			"4b044dc2-a31e-48ea-9b13-b56cdc277d5c": "4b044dc2-a31e-48ea-9b13-b56cdc277d5c"
+		},
+		"bSuppressAutomaticVersePathAssignment": false,
+		"projectVersePath": "/gorosuke@fortnite.com/SlimeCubeDemo"
+	},
+	"compatibilityVersion": "43.00",
+	"requiredRedirectorStartingVersion": "43.00.59596594",
+	"editorPermissions": [],
+	"epicApp": "",
+	"sortPriority": 0,
+	"featureSet": "",
+	"plugins": [
+		{
+			"name": "4b044dc2-a31e-48ea-9b13-b56cdc277d5c",
+			"bIsRoot": true,
+			"bIsPublic": false
+		}
+	],
+	"dataSets":
+	{
+		"matchmaking":
+		{
+			"maxPlayers": 16,
+			"maxTeamCount": 16,
+			"maxTeamSize": 16,
+			"maxSocialPartySize": 16,
+			"allowJoinInProgress": true,
+			"allowSquadFillOption": false,
+			"islandQueuePrivacy": "Public",
+			"minPlayers": 1,
+			"overtimePlayerTarget": 1,
+			"queueMainDuration": 0,
+			"queueOvertimeDuration": 0,
+			"useSkillBasedMatchmaking": false,
+			"ratingType": "",
+			"splitscreenDisabled": false,
+			"version": 1
+		},
+		"experimental":
+		{
+			"DefaultPawn":
+			{
+				"bUseDefaultCharacter": true
+			},
+			"sceneGraph":
+			{
+				"bIsSceneGraphSystemAllowed": true,
+				"bEnableOneFilePerEntity": false
+			},
+			"version": 1,
+			"sceneGraphExperimentalFeatures":
+			{
+				"bAreSceneGraphExperimentalFeaturesAllowed": true
+			},
+			"inventory":
+			{
+				"bIsCustomInventoryAllowed": true
+			},
+			"pythonExperimental":
+			{
+				"bEnablePythonForProject": true
+			}
+		}
+	}
+}

@@ -1,0 +1,6 @@
+CollectionCategory<public><localizes>:message = "Collection"
+CollectionEntryIdToolTip<public><localizes>:message = "Name this entry is saved under. Unique in the collection. Never change it after release"
+CollectionEntryCategoryToolTip<public><localizes>:message = "Group shown together on a screen, for example item"
+CollectionEntryDetailToolTip<public><localizes>:message = "Extra line shown only once unlocked, for example what it does and how long it lasts"
+CollectionEntryShownLockedToolTip<public><localizes>:message = "When on, name and picture are shown even while locked. Default off"
+CollectionGrantIdToolTip<public><localizes>:message = "Id of the collection entry to unlock for whoever caused the activation signal"

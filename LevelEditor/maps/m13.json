@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "m13",
+  "name": "Bumper Climb",
+  "order": 13,
+  "origin": [260000, 60000, 3000],
+  "cell": 100,
+  "card": {"badge": "★★★", "accent": "#FF8A5C", "description": "Made for two or more. Small shared platforms going up: bump a friend and you both fly. Bounce pads and swing orbs help you back.", "thumbnail": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VerseAsset/Texture/Thumbnail/T_Map_m13.T_Map_m13"},
+  "mission_ids": ["fast", "clean"],
+  "mission_kinds": ["time", "no_respawn"],
+  "mission_values": [70.0, 0.0],
+  "blocks": [
+    {"id": "start", "kind": "start", "pos": [0, 0, 0], "size": [2, 2, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0001", "kind": "solid", "pos": [2, -3, 0], "size": [8, 8, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0002", "kind": "solid", "pos": [12, 0, 1], "size": [4, 4, 1], "rot": 0, "color": "orange", "props": {}},
+    {"id": "b0003", "kind": "solid", "pos": [17, 3, 2], "size": [4, 4, 1], "rot": 0, "color": "yellow", "props": {}},
+    {"id": "b0004", "kind": "orb", "pos": [18, 4, 3], "size": [1, 1, 1], "rot": 0, "color": "default", "props": {"effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_Swing", "respawnSeconds": 2, "label": "Swing (30 s)"}},
+    {"id": "b0005", "kind": "solid", "pos": [22, -1, 3], "size": [4, 4, 1], "rot": 0, "color": "orange", "props": {}},
+    {"id": "b0006", "kind": "solid", "pos": [27, 2, 4], "size": [4, 4, 1], "rot": 0, "color": "yellow", "props": {}},
+    {"id": "b0007", "kind": "checkpoint", "pos": [28, 3, 5], "size": [2, 2, 1], "rot": 0, "color": "default", "props": {}},
+    {"id": "b0008", "kind": "orb", "pos": [30, 5, 5], "size": [1, 1, 1], "rot": 0, "color": "default", "props": {"effect": "/4b044dc2-a31e-48ea-9b13-b56cdc277d5c/VersePrefab/Effect/PF_Effect_Random", "respawnSeconds": 2, "label": "Random"}},
+    {"id": "b0009", "kind": "solid", "pos": [32, -2, 5], "size": [4, 4, 1], "rot": 0, "color": "orange", "props": {}},
+    {"id": "b0010", "kind": "solid", "pos": [37, 1, 6], "size": [4, 4, 1], "rot": 0, "color": "yellow", "props": {}},
+    {"id": "b0011", "kind": "bounce", "pos": [14, -4, 0], "size": [3, 3, 1], "rot": 0, "color": "default", "props": {"SpeedCmPerSecond": 1500}},
+    {"id": "b0012", "kind": "bounce", "pos": [26, -4, 2], "size": [3, 3, 1], "rot": 0, "color": "default", "props": {"SpeedCmPerSecond": 1500}},
+    {"id": "b0013", "kind": "solid", "pos": [24, -3, 14], "size": [12, 8, 1], "rot": 0, "color": "cyan", "props": {}},
+    {"id": "b0014", "kind": "solid", "pos": [42, -2, 7], "size": [8, 8, 1], "rot": 0, "color": "yellow", "props": {}},
+    {"id": "goal", "kind": "crystal", "pos": [47, 2, 8], "size": [1, 1, 1], "rot": 0, "color": "default", "props": {}}
+  ]
+}

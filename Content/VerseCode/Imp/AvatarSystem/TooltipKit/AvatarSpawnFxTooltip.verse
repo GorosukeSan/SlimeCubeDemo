@@ -1,0 +1,13 @@
+# @editable tooltips for the spawn and defeat effects (avatar_spawn_fx_component)
+SpawnFxCategory<public><localizes>:message = "Spawn and Defeat Effects"
+FxGatherCountToolTip<public><localizes>:message = "Number of boxes that gather into the core on spawn (up to the number of child entities). Default 16"
+FxGatherSecondsToolTip<public><localizes>:message = "Seconds until all boxes reach the core in the spawn effect. The body is hidden and cannot move during that time. Default 0.9"
+FxGatherRadiusToolTip<public><localizes>:message = "Range of distances from the core (cm) at which the spawn boxes appear. Default 160 to 320"
+FxGatherSizeToolTip<public><localizes>:message = "Edge length of a spawn box (cm). Default 12"
+FxGatherSwirlToolTip<public><localizes>:message = "Angle the spawn boxes swirl through while gathering into the core (degrees). Default 220"
+FxGatherStaggerToolTip<public><localizes>:message = "Maximum seconds by which the spawn boxes' start times are staggered (they all arrive at the same time). Default 0.3"
+FxGatherColorToolTip<public><localizes>:message = "Color, glow intensity and opacity of the spawn boxes."
+FxBreakCountToolTip<public><localizes>:message = "Number of boxes the body breaks into when defeated (up to the number of child entities). Default 14"
+FxBreakSecondsToolTip<public><localizes>:message = "Seconds until the boxes reach the respawn point after the body breaks apart. Default 0.8"
+FxBreakBurstToolTip<public><localizes>:message = "Distance the boxes first burst outward when defeated (cm). Default 160"
+FxBreakArcToolTip<public><localizes>:message = "Height of the arc the boxes fly along when defeated (cm). Default 300"
