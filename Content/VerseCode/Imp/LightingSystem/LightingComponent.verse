@@ -15,9 +15,8 @@ lighting_rule<public> := enum:
     # The darkest preset (dark if even one player is in a dark stage)
     Darkest
 
-# What it does: switches the time of day (preset). When the preset changes, transmits on that preset's channel_device (Transmit)
-#   The level's Day Sequence Device cannot be driven from Verse (as of v43.00), so the channel_device's "on received"
-#   is wired through editor events to FadeIn / FadeOut of the Day Sequence Devices (placed and wired in the level)
+# What it does: switches the time of day (preset). When the preset changes, writes its look (LightingLookOf in LightingLook.verse) to the level's
+#   one Day Sequence Device. The device sends the values to every player
 #   Choosing the preset: every PollSeconds, decide the preset each player needs and pick one by Rule
 #     Per player: course_map_component.LightingPreset of the map they are in (CourseSystem's FindCourseMapOf; from joining the map's group until leaving).
 #       If they are in no map (lobby, result) or the map's value is empty: LightingDefaultPresetName (day)
@@ -25,24 +24,27 @@ lighting_rule<public> := enum:
 #     Priority: ForcePreset (@editable; for trying looks) > SetPresetOverride (code) > player locations
 #   Preset names and their brightness order are in LightingSystem's LightingTheme.verse (LightingPresetNames / LightingPresetBrightness). Unknown names become day, with one Print
 # Placement: the top-level entity Lighting (no children)
-# When: sends the current preset one frame after start, then until it stops (sends only on change)
+# When: writes the current preset one frame after start, then until it stops (writes only on change)
 # Tags: lighting_tag on this entity
 # From outside: GetPresetName / SetPresetOverride
-# Requires / notes: set DayChannel / DuskChannel / DarkChannel to the level's channel_devices (Channel_Day etc.). Nothing is sent for a preset whose channel is not set
-#   The Day Sequence look (time of day, sky light, stars, etc.) is decided in the editor (the values that come with the level are provisional)
+# Requires / notes: set DaySequence to the level's Day Sequence Device (DaySeq_Day). Give that device the day look in the Details panel, so the level already
+#   looks right before the first write. No other Day Sequence Device may be active in the level: its settings would cover the parts a look leaves out
 lighting_component<public> := class<final_super>(component):
 
-    # Channel to transmit on when switching to day (FadeOut the dusk and night Day Sequences)
+    # The Day Sequence Device the looks are written to
+    @editable:
+        ToolTip := LightingDaySequenceToolTip
+        Categories := array{LightingCategory}
+    DaySequence<public>:day_sequence_device = day_sequence_device{}
+    # Not used. The three channels stay so that placed values keep loading
     @editable:
         ToolTip := LightingDayChannelToolTip
         Categories := array{LightingCategory}
     DayChannel<public>:channel_device = channel_device{}
-    # Channel to transmit on when switching to dusk
     @editable:
         ToolTip := LightingDuskChannelToolTip
         Categories := array{LightingCategory}
     DuskChannel<public>:channel_device = channel_device{}
-    # Channel to transmit on when switching to night (dark)
     @editable:
         ToolTip := LightingDarkChannelToolTip
         Categories := array{LightingCategory}
@@ -66,7 +68,7 @@ lighting_component<public> := class<final_super>(component):
     ForcePreset<public>:string = ""
 
     RoleTags<private>:core_entity_tags = core_entity_tags{}
-    # Name of the current preset (the last one sent)
+    # Name of the current preset (the last one written)
     var<private> TargetName:string = ""
     var<private> Override:?string = false
     # So that an unknown name is Printed only once
@@ -85,43 +87,26 @@ lighting_component<public> := class<final_super>(component):
         # Wait until players and bodies are ready
         Sleep(0.0)
         set TargetName = DesiredName()
-        Send(TargetName)
+        DaySequence.ShowLook(LightingLookOf(TargetName))
         GameLog("lighting: {TargetName}")
-        # A Transmit right after start did not reach the Day Sequence (v43.00; dusk and night stayed enabled), so resend the current preset a little later
-        spawn{ResendAtStart()}
         loop:
             Sleep(PollSeconds)
             Next := DesiredName()
             if (Next <> TargetName):
                 set TargetName = Next
                 GameLog("lighting: to {Next}")
-                Send(Next)
-
-    ResendAtStart<private>()<suspends>:void =
-        for (Delay : array{1.0, 2.0, 4.0}):
-            Sleep(Delay)
-            Send(TargetName)
+                DaySequence.ShowLook(LightingLookOf(Next))
 
     # Name of the current preset
     GetPresetName<public>()<transacts>:string =
         TargetName
 
-    # Sets the preset from code (takes priority over player locations; a non-empty ForcePreset wins). An empty name clears it. Sent on the next re-check (within PollSeconds)
+    # Sets the preset from code (takes priority over player locations; a non-empty ForcePreset wins). An empty name clears it. Written on the next re-check (within PollSeconds)
     SetPresetOverride<public>(Name:string):void =
         if (Name = ""):
             set Override = false
         else:
             set Override = option{Name}
-
-    # Transmits on the channel of preset Name (unknown names mean day)
-    Send<private>(Name:string):void =
-        NoAgent:?agent = false
-        if (Name = "dark"):
-            DarkChannel.Transmit(NoAgent)
-        else if (Name = "dusk"):
-            DuskChannel.Transmit(NoAgent)
-        else:
-            DayChannel.Transmit(NoAgent)
 
     # Name of the preset that should be active now (ForcePreset > SetPresetOverride > player locations and Rule)
     DesiredName<private>()<transacts>:string =

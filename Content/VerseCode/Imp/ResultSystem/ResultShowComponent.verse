@@ -260,6 +260,8 @@ result_show_component<public> := class<final_super>(component):
         set ForcedBackground = ""
         set ForcedMotion = false
         set ForcedToy = ""
+        if (Sky := Entity.FindResultSky[]):
+            Sky.ShowSky(Background)
 
     # Show the chosen set's parts and the display cube, hide the rest
     ShowParts<private>():void =
@@ -271,9 +273,8 @@ result_show_component<public> := class<final_super>(component):
     HideAll<private>():void =
         for (Prop : Props):
             Prop.SetShown(false)
-        if (Pivot := CubePivot?, Base := CubeBase?):
-            Tiny := ResultHiddenScale()
-            Pivot.SetLocalTransform(transform{Translation := Base.Translation, Rotation := Base.Rotation, Scale := vector3{Forward := Tiny, Left := Tiny, Up := Tiny}})
+        if (Pivot := CubePivot?):
+            Pivot.SetLocalTransform(ResultHiddenPlace())
 
     # true if Prop is shown in the current set
     ShouldShow<private>(Prop:result_prop_component)<transacts>:logic =

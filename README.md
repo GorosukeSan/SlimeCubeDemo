@@ -10,8 +10,9 @@ If this project helps you, please follow me on X: [@GorosukeSan](https://x.com/G
 
 ## Requirements
 
-- UEFN v43.00 (the version this project was last checked with)
-- Python 3 for the level editor (optional; checked with Python 3.15)
+- UEFN v44.10 (the version this project was last checked with; it does not build in v43)
+- Python 3 for the level editor (optional; checked with Python 3.15). Its push into UEFN still uses the MCP tools of v43.00, which v44 replaced, so for now
+  the editor can edit and check maps but not push them
 
 ## Layout
 
@@ -221,6 +222,9 @@ The lobby menu has tabs: **Stages** (the courses), **Collection** and **Tag**.
 - **Crouch** (Fortnite's crouch button): the cube goes flat (60 cm instead of 110), moves at half speed and falls faster in the air.
   With the Slime effect, crouching on a wall climbs down and crouching on a ceiling drops off.
   `character_crouch_component` (Library) + `avatar_crouch_look_component` on Char_Look.
+- **The camera reacts to movement**: it trembles and falls back on a dash, sinks on a landing, tilts on a wall kick and falls back at high speed.
+  `avatar_camera_feel_component` on Char_Fx (`Strength` 0 turns it off; the amounts are in `AvatarCameraFeelTheme.verse`).
+- **Every run starts with a view down the course**, and leaving a gravity zone turns the view back to where it was (`core_view_turner`).
 - **The camera keeps clear of walls** (`OrbitAvoidWalls` on the character's camera; done in Verse, zones without collision are ignored).
 - **Blocks throw particles** at their moments: checkpoint reached, crumbling floor stepped on and breaking, bounce pad, switch, key, lock,
   hidden platform appearing. They are small boxes moved by Verse: the burst itself is `CoreSystem/CoreBoxFx.verse` (also used for the orb's breaking glass), and
@@ -239,6 +243,11 @@ The lobby menu has tabs: **Stages** (the courses), **Collection** and **Tag**.
   `AutoReel`, `ExtendAction`, `ReelAction`, `ReelCmPerSecond`.
 - **Wind lifts a standing body** when it is stronger than gravity (before, you had to jump first).
 - **Crouch in an updraft** holds you low: crouching makes you fall faster, so the wind only just carries you.
+- **Time of day** is written from Verse to one Day Sequence Device (`lighting_component`; the looks are in `LightingLook.verse`).
+- **The sky behind the result** is a second Day Sequence Device that only works in a box around the result stage, so nobody else's sky changes
+  (`result_sky_component`; the space and sea looks are in the same file).
+- **Spinning things run as `<predicts>`** (`core_spin_bob_component`): each player's machine turns them, so they stay smooth on a slow connection.
+  The cube's own movement cannot: its collision sweeps (`FindSweepHits`) are not available to predicted code as of v44.10.
 - Result screen: the backdrop is turned on while the cover closes and the camera cuts instead of blending, so the result opens on the
   finished picture; the screen is also covered before going back to the lobby.
 

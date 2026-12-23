@@ -103,38 +103,38 @@ map_select_component<public> := class<final_super>(player_widget_component):
 
     # The maps of one game mode (course_map_component.Mode = ModeName), by ascending card Order
     GetModeMaps<public>(ModeName:string)<transacts>:[]course_map_component =
-        Found := for (Tagged : Entity.FindWorldTagged(course_map_tag), Map := Tagged.GetComponent[course_map_component], Map.Mode = ModeName):
-            Map
+        Found := for (Tagged : Entity.FindWorldTagged(course_map_tag), CourseMap := Tagged.GetComponent[course_map_component], CourseMap.Mode = ModeName):
+            CourseMap
         SortMaps(Found)
 
-    # Contents of Map as shown to Agent (built from the map's card_info_component, with the player's record added to Subtitle. Id is the MapId)
+    # Contents of CourseMap as shown to Agent (built from the map's card_info_component, with the player's record added to Subtitle. Id is the MapId)
     #   If not unlocked yet (IsUnlocked of the record owner course_record_component), it cannot be pressed (Enabled = false) and Subtitle becomes "Clear ... to unlock"
-    MakeMapCard<public>(Agent:agent, Map:course_map_component)<transacts>:widget_card =
-        Base := if (Info := Map.FindCardInfo[]) then Info.GetCard(Map.MapId) else widget_card{Id := Map.MapId, Title := Map.MapId}
-        if (not IsUnlockedFor[Agent, Map]):
-            Required := if (RequiredMap := FindMap[Map.RequiresMapId]) then RequiredMap.GetName() else Map.RequiresMapId
+    MakeMapCard<public>(Agent:agent, CourseMap:course_map_component)<transacts>:widget_card =
+        Base := if (Info := CourseMap.FindCardInfo[]) then Info.GetCard(CourseMap.MapId) else widget_card{Id := CourseMap.MapId, Title := CourseMap.MapId}
+        if (not IsUnlockedFor[Agent, CourseMap]):
+            Required := if (RequiredMap := FindMap[CourseMap.RequiresMapId]) then RequiredMap.GetName() else CourseMap.RequiresMapId
             return Base.WithSubtitle(ThemeLockedText(Required)).WithEnabled(false)
-        Time := if (Found := Entity.FindCourseRecord[], Best := Found.GetBestSeconds[Agent, Map.MapId]) then ThemeBestText(Best) else ThemeNoRecordText
+        Time := if (Found := Entity.FindCourseRecord[], Best := Found.GetBestSeconds[Agent, CourseMap.MapId]) then ThemeBestText(Best) else ThemeNoRecordText
         # Missions: one star each, filled when achieved (asks the record owner). Not shown until they are open (the stage cleared once)
         var Stars:string = ""
-        for (Mission : Map.GetMissions(), Entity.FindCourseRecord[].AreMissionsOpen[Agent, Map.MapId]):
-            Done := logic{Found := Entity.FindCourseRecord[], Found.IsMissionAchieved[Agent, Map.MapId, Mission]}
+        for (Mission : CourseMap.GetMissions(), Entity.FindCourseRecord[].AreMissionsOpen[Agent, CourseMap.MapId]):
+            Done := logic{Found := Entity.FindCourseRecord[], Found.IsMissionAchieved[Agent, CourseMap.MapId, Mission]}
             set Stars = "{Stars}{if (Done?) then ThemeMissionDoneMark else ThemeMissionOpenMark}"
         Record := if (Stars = "") then Time else "{Stars}  {Time}"
         Base.WithSubtitle(if (Base.Subtitle = "") then Record else "{Base.Subtitle}  /  {Record}")
 
     # The map with this MapId. Fails if there is none
     FindMap<public>(Id:string)<decides><transacts>:course_map_component =
-        Found := for (Map : GetMaps(), Map.MapId = Id) { Map }
+        Found := for (CourseMap : GetMaps(), CourseMap.MapId = Id) { CourseMap }
         Found[0]
 
-    # Succeeds if Agent has cleared Map (the record owner has a best time)
-    IsCleared<public>(Agent:agent, Map:course_map_component)<decides><transacts>:void =
-        Entity.FindCourseRecord[].IsCleared[Agent, Map.MapId]
+    # Succeeds if Agent has cleared CourseMap (the record owner has a best time)
+    IsCleared<public>(Agent:agent, CourseMap:course_map_component)<decides><transacts>:void =
+        Entity.FindCourseRecord[].IsCleared[Agent, CourseMap.MapId]
 
-    # Succeeds if Agent can pick Map (IsUnlocked of the record owner course_record_component; selectable if there is no record owner)
-    IsUnlockedFor<public>(Agent:agent, Map:course_map_component)<decides><transacts>:void =
-        not IsLockedFor[Agent, Map]
+    # Succeeds if Agent can pick CourseMap (IsUnlocked of the record owner course_record_component; selectable if there is no record owner)
+    IsUnlockedFor<public>(Agent:agent, CourseMap:course_map_component)<decides><transacts>:void =
+        not IsLockedFor[Agent, CourseMap]
 
     # Number of rows per page (the theme's ThemeStageRowsPerPage)
     GetPageSize<public>()<transacts>:int =
@@ -151,12 +151,12 @@ map_select_component<public> := class<final_super>(player_widget_component):
         Below := for (Child : Entity.GetEntities(), Each : Child.GetComponents(), View := map_view_extension[Each]) { View }
         (Here + Below)[0]
 
-    # Notifies via ChosenEvent that Agent starts playing Map (the listening game flow starts it) (only for a core_in_lobby_tag player and an unlocked map). Returns true if sent
+    # Notifies via ChosenEvent that Agent starts playing CourseMap (the listening game flow starts it) (only for a core_in_lobby_tag player and an unlocked map). Returns true if sent
     #   Called by the list rows and by "Play" on the 3D map. Closing the screen is up to the caller (after waiting for the game root to cover the screen and remove the lobby state)
-    ChooseMap<public>(Agent:agent, Map:course_map_component):logic =
-        if (not Agent.HasPlayerTag[core_in_lobby_tag] or not IsUnlockedFor[Agent, Map]):
+    ChooseMap<public>(Agent:agent, CourseMap:course_map_component):logic =
+        if (not Agent.HasPlayerTag[core_in_lobby_tag] or not IsUnlockedFor[Agent, CourseMap]):
             return false
-        ChosenEventInternal.Signal((Agent, Map))
+        ChosenEventInternal.Signal((Agent, CourseMap))
         true
 
     # Waits until Agent's lobby state (core_in_lobby_tag) is removed (until the game root covers the screen and moves the player to the stage). Gives up after CloseTimeoutSeconds
@@ -193,10 +193,10 @@ map_select_component<public> := class<final_super>(player_widget_component):
         if (set Pages[View.Player] = Page) {}
         First := Page * PageSize
         # List only the maps of this page (button numbers are numbers within the page)
-        MapList := for (Index -> Map : AllMaps, Index >= First, Index < First + PageSize):
-            Map
-        Rows := for (Map : MapList):
-            MakeStageRow(MakeMapCard(View.Player, Map))
+        MapList := for (Index -> CourseMap : AllMaps, Index >= First, Index < First + PageSize):
+            CourseMap
+        Rows := for (CourseMap : MapList):
+            MakeStageRow(MakeMapCard(View.Player, CourseMap))
         # Top and bottom edges of the list (screen ratio). The heading goes above; paging and the hint go below
         #   With several pages the layout is that of a full page whatever this page holds: the heading, the paging buttons and the hint
         #   stay where they are when the last page has fewer rows, and the rows start at the same top edge
@@ -377,7 +377,7 @@ map_select_component<public> := class<final_super>(player_widget_component):
 
     # Lights up the picked row, notifies and waits until the player has left the lobby. Does nothing for a player who is not in the lobby
     PlayRow<private>(Agent:agent, Page:map_select_page, PickedIndex:int)<suspends>:void =
-        if (Agent.HasPlayerTag[core_in_lobby_tag], Map := Page.MapList[PickedIndex]):
+        if (Agent.HasPlayerTag[core_in_lobby_tag], CourseMap := Page.MapList[PickedIndex]):
             for (Index -> Row : Page.Rows):
                 Row.Button.SetEnabled(false)
                 if (Index = PickedIndex):
@@ -386,7 +386,7 @@ map_select_component<public> := class<final_super>(player_widget_component):
                     Row.SetDimmed(ThemeStageRowDimOpacity())
             Sleep(ChosenSeconds)
             # Notify (the game flow puts a cover over this screen) -> return once covered and moved to the stage
-            Sent := ChooseMap(Agent, Map)
+            Sent := ChooseMap(Agent, CourseMap)
             if (Sent?):
                 AwaitLeftLobby(Agent)
 
@@ -401,15 +401,15 @@ map_select_component<public> := class<final_super>(player_widget_component):
         Extension := FindMapView[]
         Extension.IsMapViewShownFor[Agent]
 
-    # Succeeds if Agent cannot pick Map yet (a record owner exists and its IsUnlocked fails)
-    IsLockedFor<private>(Agent:agent, Map:course_map_component)<decides><transacts>:void =
+    # Succeeds if Agent cannot pick CourseMap yet (a record owner exists and its IsUnlocked fails)
+    IsLockedFor<private>(Agent:agent, CourseMap:course_map_component)<decides><transacts>:void =
         Found := Entity.FindCourseRecord[]
-        not Found.IsUnlocked[Agent, Map]
+        not Found.IsUnlocked[Agent, CourseMap]
 
 # Sorts MapList by ascending card Order (equal Order keeps the order found. Verse strings have no ordering comparison, so names are not used)
 SortMaps<internal>(MapList:[]course_map_component)<transacts>:[]course_map_component =
-    Orders := for (Map : MapList) { Map.GetOrder() }
-    for (Index : AscendingIndices(Orders), Map := MapList[Index]) { Map }
+    Orders := for (CourseMap : MapList) { CourseMap.GetOrder() }
+    for (Index : AscendingIndices(Orders), CourseMap := MapList[Index]) { CourseMap }
 
 # The positions of Orders from the smallest value to the largest (insertion sort; equal values keep the order they came in; a few dozen items at most)
 #   Usage: Orders := for (Item : Items) { Item.GetOrder() }, then for (Index : AscendingIndices(Orders), Item := Items[Index]) { Item }

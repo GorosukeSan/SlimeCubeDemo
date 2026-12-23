@@ -132,8 +132,8 @@ map_select_mode_tab_component<public> := class<final_super>(component, ui_menu_t
         # One Play button per map of the mode
         Maps := if (Menu := FindMenu[]) then Menu.GetModeMaps(Mode) else array{}
         var Buttons:[]widget = array{}
-        for (Map : Maps):
-            Made := Builder.MakeButton("{ModeActionPrefix}{Map.MapId}", ThemeModePlayText(Map.GetName()), ThemeModePlayWidthPx(), ThemeModePlayHeightPx(), false)
+        for (CourseMap : Maps):
+            Made := Builder.MakeButton("{ModeActionPrefix}{CourseMap.MapId}", ThemeModePlayText(CourseMap.GetName()), ThemeModePlayWidthPx(), ThemeModePlayHeightPx(), false)
             set Buttons += array{Made.Button}
         if (Buttons.Length = 0):
             Builder.AddAt(MakeStyledText(StringToMessage(ThemeModeNoMapText), ThemeHintText()), PageX, ThemeModePlayY())
@@ -149,9 +149,9 @@ map_select_mode_tab_component<public> := class<final_super>(component, ui_menu_t
             return ui_menu_tab_result.Rebuild
         # Play
         if (Menu := FindMenu[]):
-            Maps := for (Map : Menu.GetModeMaps(Mode), ActionId = "{ModeActionPrefix}{Map.MapId}") { Map }
-            if (Map := Maps[0]):
-                Sent := Menu.ChooseMap(View.Player, Map)
+            Maps := for (CourseMap : Menu.GetModeMaps(Mode), ActionId = "{ModeActionPrefix}{CourseMap.MapId}") { CourseMap }
+            if (CourseMap := Maps[0]):
+                Sent := Menu.ChooseMap(View.Player, CourseMap)
                 if (Sent?):
                     # Back on the stage list the next time the menu opens; close once the game has moved the player
                     Menu.SetTabFor(View.Player, "")

@@ -107,10 +107,9 @@ result_prop_component<public> := class<final_super>(component):
             # Placed position (the @editable values when HomeKnown; not read from the entity)
             set Base = option{if (HomeKnown?) then transform{Translation := HomeOffsetCm, Rotation := MakeRotationFromYawPitchRollDegrees(HomeYawDegrees, HomePitchDegrees, HomeRollDegrees), Scale := HomeScale} else ReadPlace()}
 
-    # The part's place read from the entity (with the size it had before it was hidden, if it was hidden first)
+    # The part's place read from the entity (the one it had before it was hidden, if it was hidden first)
     ReadPlace<private>()<transacts>:transform =
-        Current := Entity.GetLocalTransform()
-        if (Size := SizeBeforeHiding?) then transform{Translation := Current.Translation, Rotation := Current.Rotation, Scale := Size} else Current
+        PlaceBeforeHiding? or Entity.GetLocalTransform()
 
     # The remembered position, rotation and scale. Fails if not remembered yet
     GetBase<public>()<decides><transacts>:transform =
@@ -121,7 +120,7 @@ result_prop_component<public> := class<final_super>(component):
         BobCm = 0.0
         SpinDegreesPerSecond = 0.0
 
-    # Show / hide the part. Hiding does not turn the meshes off: it shrinks the part to nothing where it stands, and showing puts it
+    # Show / hide the part. Hiding does not turn the meshes off: it shrinks the part to nothing at the stage root, and showing puts it
     #   back at its remembered place and size. A mesh that was just turned on took a second or two to appear (v43.00), so a set shown
     #   by enabling its meshes was not there yet when the result opened; a transform takes effect on the next frame.
     #   The first call makes sure the meshes are on and have no collision (looked up then: right after start, child entity meshes
@@ -137,12 +136,10 @@ result_prop_component<public> := class<final_super>(component):
             if (Home := Base?):
                 Entity.SetLocalTransform(Home)
         else:
-            Current := Entity.GetLocalTransform()
-            # The size it had before it was first hidden is kept for Remember (a part without HomeKnown reads its place from the entity)
-            if (not SizeBeforeHiding?, not Base?):
-                set SizeBeforeHiding = option{Current.Scale}
-            Place := if (Home := Base?) then Home else Current
-            Entity.SetLocalTransform(transform{Translation := Place.Translation, Rotation := Place.Rotation, Scale := vector3{Forward := ResultHiddenScale(), Left := ResultHiddenScale(), Up := ResultHiddenScale()}})
+            # The place it had before it was first hidden is kept for Remember (a part without HomeKnown reads its place from the entity)
+            if (not PlaceBeforeHiding?):
+                set PlaceBeforeHiding = option{Entity.GetLocalTransform()}
+            Entity.SetLocalTransform(ResultHiddenPlace())
 
     # Succeeds while the part is shown
     IsShown<public>()<decides><transacts>:void =
@@ -150,7 +147,7 @@ result_prop_component<public> := class<final_super>(component):
 
     var<private> Shown:logic = true
     var<private> MeshesReady:logic = false
-    var<private> SizeBeforeHiding:?vector3 = false
+    var<private> PlaceBeforeHiding:?transform = false
 
     # Place the part with the bob / spin at Seconds plus Nudge (from the remembered position; does nothing if not remembered)
     Animate<public>(Seconds:float, Nudge:result_nudge):void =
@@ -171,3 +168,10 @@ ResultMeshesUnder<public>(Root:entity)<transacts>:[]mesh_component =
     Below := for (Child : Root.FindDescendantEntities(entity), Child <> Root, Component : Child.GetComponents(), Mesh := mesh_component[Component]):
         Mesh
     Own + Below
+
+# Where every hidden part waits: at the origin of its parent (the stage root), too small to see.
+#   Not at its own place: changes to an entity more than about 150 m from a player do not reach that player (v44.10). The backdrop stands farther than
+#   that from the course, so when it was shrunk where it stood, the players there kept seeing it at full size
+ResultHiddenPlace<public>()<transacts>:transform =
+    Tiny := ResultHiddenScale()
+    transform{Scale := vector3{Forward := Tiny, Left := Tiny, Up := Tiny}}

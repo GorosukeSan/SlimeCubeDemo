@@ -20,3 +20,4 @@ StageTimeYToolTip<public><localizes>:message = "Time display position (vertical 
 
 # Staging (CameraExperimentalKit)
 ResultCameraPriorityToolTip<public><localizes>:message = "Priority of the result camera (higher wins). Keep it above the custom character's camera (default 10). Default 100"
+ResultSkyDaySequenceToolTip<public><localizes>:message = "The Day Sequence Device that paints the sky behind the result stage. Not the one of lighting_component"

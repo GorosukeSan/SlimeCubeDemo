@@ -104,3 +104,6 @@ ThemeItemStatePollSeconds<public>()<computes>:float = 0.2
 # ---- Wording: what the item button does now (flow_item_use_component)
 ItemRopeMessage<public><localizes>:message = "[Fire]  Rope   (hold to swing, release to let go)"
 ItemDashMessage<public><localizes>:message = "[Fire]  Dash"
+
+# How far the view looks up (positive) or down (negative) when a run starts (degrees)
+RunStartViewPitchDegrees<public>()<computes>:float = -12.0

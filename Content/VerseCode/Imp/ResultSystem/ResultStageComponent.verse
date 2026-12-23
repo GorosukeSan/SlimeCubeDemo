@@ -132,11 +132,13 @@ result_stage_component<public> := class<final_super>(component):
         else:
             GetStandPosition() + vector3{Up := ResultFocusUpCm()}
 
-    # Position and rotation of the camera on the stage (world)
+    # Position and rotation of the camera on the stage (world). A backdrop can have a height and pitch of its own (ResultCameraOf)
     GetCameraTransform<public>()<transacts>:transform =
         Transform := Entity.GetGlobalTransform()
-        Local := MakeRotationFromYawPitchRollDegrees(CameraYawDegrees, CameraPitchDegrees, 0.0)
-        transform{Translation := Transform.Translation + CameraOffsetCm * Transform.Rotation, Rotation := Local * Transform.Rotation, Scale := vector3{Forward := 1.0, Left := 1.0, Up := 1.0}}
+        Own := if (Show := FindShow[], Found := ResultCameraOf[Show.GetCurrent()(0)]) then Found else (CameraOffsetCm.Up, CameraPitchDegrees)
+        Local := MakeRotationFromYawPitchRollDegrees(CameraYawDegrees, Own(1), 0.0)
+        Offset := vector3{Forward := CameraOffsetCm.Forward, Left := CameraOffsetCm.Left, Up := Own(0)}
+        transform{Translation := Transform.Translation + Offset * Transform.Rotation, Rotation := Local * Transform.Rotation, Scale := vector3{Forward := 1.0, Left := 1.0, Up := 1.0}}
 
     # Start showing the result screen to Agent (shows the time and sends result_started_event)
     #   The time counts up; if IsNewBest the new-record label appears (the display cube flashes yellow briefly), otherwise a small best time is shown when Best is set
@@ -158,7 +160,10 @@ result_stage_component<public> := class<final_super>(component):
     MoveNear<public>(Spot:vector3):void =
         if (Viewers.Length = 0):
             Current := Entity.GetGlobalTransform()
-            Entity.SetGlobalTransform(transform{Translation := vector3{Forward := Spot.Forward, Left := Spot.Left + ResultStageNearLeftCm(), Up := Current.Translation.Up}, Rotation := Current.Rotation, Scale := Current.Scale})
+            Place := vector3{Forward := Spot.Forward, Left := Spot.Left + ResultStageNearLeftCm(), Up := Current.Translation.Up}
+            Entity.SetGlobalTransform(transform{Translation := Place, Rotation := Current.Rotation, Scale := Current.Scale})
+            if (Sky := Entity.FindResultSky[]):
+                Sky.MoveSky(Place)
 
     # Gets the stage ready a moment before BeginResult (the set is picked and its parts are turned on; see result_show_component.Prepare)
     PrepareResult<public>():void =

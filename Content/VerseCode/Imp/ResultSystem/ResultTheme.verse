@@ -128,8 +128,15 @@ ResultLabelPopOvershoot<public>()<computes>:float = 1.7
 # Seconds the small best time takes to fade in
 ResultBestFadeSeconds<public>()<computes>:float = 0.3
 
-# Scale of a hidden backdrop part (shrunk to nothing where it stands)
+# The camera of a backdrop that is not seen from the stage's usual place: (height above the stage root in cm, pitch in degrees; positive looks up). Fails for the others
+ResultCameraOf<public>(Background:string)<decides><transacts>:tuple(float, float) =
+    # The sky is what there is to see, so the camera looks up into it. The cube stays at the same place on the screen
+    Background = "space"
+    (-5.0, 12.0)
+
+# Scale of a hidden backdrop part (shrunk to nothing)
 ResultHiddenScale<public>()<computes>:float = 0.0001
+
 
 # Where the stage goes when it is brought next to a map (result_stage_component.MoveNear): this far to the left of the map's start (cm).
 #   Far enough to be out of the course's way; the stage is empty between results

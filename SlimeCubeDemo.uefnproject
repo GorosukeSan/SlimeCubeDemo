@@ -15,7 +15,7 @@
 		"bSuppressAutomaticVersePathAssignment": false,
 		"projectVersePath": "/gorosuke@fortnite.com/SlimeCubeDemo"
 	},
-	"compatibilityVersion": "43.00",
+	"compatibilityVersion": "44.10",
 	"requiredRedirectorStartingVersion": "43.00.59596594",
 	"editorPermissions": [],
 	"epicApp": "",
@@ -73,5 +73,6 @@
 				"bEnablePythonForProject": true
 			}
 		}
-	}
+	},
+	"characterTemplatePath": ""
 }

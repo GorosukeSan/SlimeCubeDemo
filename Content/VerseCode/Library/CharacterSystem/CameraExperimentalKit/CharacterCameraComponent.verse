@@ -18,13 +18,13 @@ character_camera_projection<public> := enum:
 
 # How the camera moves
 character_camera_rig<public> := enum:
-    # The owner can orbit around the character with the view input (mouse, right stick) (fort_orbit_camera_modifier)
+    # The owner can orbit around the character with the view input (mouse, right stick) (fort_boom_arm_camera_modifier)
     Orbit
     # Follows the character at a fixed position and rotation (OffsetCm, YawDegrees, PitchDegrees. Side-scrollers, etc.)
     Fixed
 
 # Role: makes the owner's view a camera showing the custom character. Creates a camera entity as a child of this entity and adds it to the owner's camera_director_component with Priority. Removes and destroys it when stopped
-#   Rig = Orbit (default): with fort_orbit_camera_modifier the owner can orbit around the character with the view input (OrbitDistanceCm, OrbitHeightCm, OrbitCollision). The walking direction follows the view with character_walk_component's Space = View
+#   Rig = Orbit (default): the owner can orbit around the character with the view input (OrbitDistanceCm, OrbitHeightCm, OrbitCollision). Three modifiers are stacked: attach to the orbit center, a boom arm turned by the view input, and with OrbitCollision a push out of walls. The walking direction follows the view with character_walk_component's Space = View
 #   Rig = Fixed: the camera follows as a child of this entity at the position / rotation given by OffsetCm, YawDegrees, PitchDegrees (not moved from Verse every frame). Placed on the same entity as character_face_movement_component, it turns along
 # Placement: in the editor, attach to the custom character's entity (the same entity as character_motor_component)
 # Requirements / notes: uses the @experimental camera API (camera_component, camera_director_component). The island cannot be published
@@ -142,7 +142,7 @@ character_camera_component<public> := class<final_super>(component):
             set Made.Cut = true
         if (Orbit := OrbitModifier?, OrbitNowCm <> OrbitDistanceCm):
             set OrbitNowCm = OrbitDistanceCm
-            set Orbit.CameraDistanceCentimeters = OrbitDistanceCm
+            set Orbit.BoomOffset = BoomOffsetAt(OrbitDistanceCm)
         character_camera_view_hold{Camera := Self}
 
     # Called from the hold's Cancel
@@ -163,7 +163,7 @@ character_camera_component<public> := class<final_super>(component):
         if (Body := CameraBody?):
             if (not ViewOverrideHandle?):
                 Stack := Body.CameraModifiers
-                set ViewOverrideHandle = option{Stack.AddModifier(ViewOverride, Stack.LastPosition)}
+                set ViewOverrideHandle = option{Stack.AddModifier(ViewOverride)}
             set ViewOverride.Location = View.Translation
             set ViewOverride.Rotation = View.Rotation
             set ViewOverride.Active = true
@@ -197,7 +197,8 @@ character_camera_component<public> := class<final_super>(component):
     var<private> CameraBody:?camera_component = false
     var<private> Owner:?player = false
     var<private> Handle:?cancelable = false
-    var<private> OrbitHandle:?cancelable = false
+    # The Orbit rig's modifiers on the camera, in the order they were stacked
+    var<private> OrbitHandles:[]cancelable = array{}
 
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
@@ -218,11 +219,15 @@ character_camera_component<public> := class<final_super>(component):
     FindCameraEntity<public>()<decides><transacts>:entity = CameraEntity?
 
     # Whether the Orbit modifier could be stacked. For diagnostics
-    HasOrbit<public>()<decides><transacts>:void = OrbitHandle?
+    HasOrbit<public>()<decides><transacts>:void = OrbitHandles.Length > 0
 
-    # OrbitAvoidWalls: the modifier whose distance is adjusted, and the distance it has now
-    var<private> OrbitModifier:?fort_orbit_camera_modifier = false
+    # OrbitAvoidWalls: the boom arm whose length is adjusted, and the length it has now
+    var<private> OrbitModifier:?fort_boom_arm_camera_modifier = false
     var<private> OrbitNowCm:float = 0.0
+
+    # The boom arm's offset that puts the camera Cm behind the orbit center
+    BoomOffsetAt<private>(Cm:float)<computes>:vector3 =
+        vector3{Forward := -Cm}
 
     # OrbitAvoidWalls: shortens the orbit distance while something solid is between the orbit center and the camera (called every frame)
     AvoidWalls<private>(DeltaTime:float):void =
@@ -239,7 +244,7 @@ character_camera_component<public> := class<final_super>(component):
             Next := if (Wanted < OrbitNowCm) then Wanted else Min(Wanted, OrbitNowCm + 900.0 * DeltaTime)
             if (Abs(Next - OrbitNowCm) > 0.5):
                 set OrbitNowCm = Next
-                set Orbit.CameraDistanceCentimeters = Next
+                set Orbit.BoomOffset = BoomOffsetAt(Next)
 
     # Succeeds if Target is something the camera must stay in front of: a mesh with collision that is not part of this character or its owner
     IsWall<private>(Target:component, Viewer:fort_character)<decides><transacts>:void =
@@ -252,9 +257,9 @@ character_camera_component<public> := class<final_super>(component):
 
     OnEndSimulation<override>():void =
         set OrbitModifier = false
-        if (Current := OrbitHandle?):
+        for (Current : OrbitHandles):
             Current.Cancel()
-        set OrbitHandle = false
+        set OrbitHandles = array{}
         if (Current := Handle?):
             Current.Cancel()
         set Handle = false
@@ -288,16 +293,22 @@ character_camera_component<public> := class<final_super>(component):
         if (Added := Found.AddCameraToDirector[Body, Priority]):
             set Handle = option{Added}
             if (Rig = character_camera_rig.Orbit, Pivot := PivotEntity?):
-                Orbit := fort_orbit_camera_modifier:
+                Attach := fort_attach_to_entity_camera_modifier:
                     TargetEntity := Pivot
-                    CameraDistanceCentimeters := OrbitDistanceCm
-                    CameraHeightCentimeters := 0.0
-                    EnableCollision := OrbitCollision
+                    ShouldFollowTranslation := true
+                    ShouldFollowOrientation := false
+                # The length is set at once: with the default interpolation the camera trails behind a moving body, and AvoidWalls eases by itself
+                Orbit := fort_boom_arm_camera_modifier:
+                    BoomOffset := BoomOffsetAt(OrbitDistanceCm)
+                    BoomLengthInterpolationSettings := fort_pop_value_camera_value_interpolation_settings{}
                 # Stack on the camera's own CameraModifiers (Main layer). Stack after the camera entity has entered the scene (stacked before, it had no effect: UEFN v43.00)
-                if (OrbitCollisionRadiusCm > 0.0):
-                    set Orbit.CollisionSphereRadiusCentimeters = OrbitCollisionRadiusCm
                 Stack := Body.CameraModifiers
-                set OrbitHandle = option{Stack.AddModifier(Orbit, Stack.LastPosition)}
+                set OrbitHandles = array{Stack.AddModifier(Attach), Stack.AddModifier(Orbit)}
+                if (OrbitCollision?):
+                    Push := fort_collision_push_camera_modifier{IgnoreEntitiesAndDescendants := array{Entity}}
+                    if (OrbitCollisionRadiusCm > 0.0):
+                        set Push.CollisionSphereRadius = OrbitCollisionRadiusCm
+                    set OrbitHandles += array{Stack.AddModifier(Push)}
                 set OrbitModifier = option{Orbit}
                 set OrbitNowCm = OrbitDistanceCm
                 if (OrbitAvoidWalls?):

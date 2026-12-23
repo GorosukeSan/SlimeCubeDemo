@@ -10,6 +10,6 @@ WindZoneNormalScaleToolTip<public><localizes>:message = "How much of the normal 
 
 # The gravity zone's camera (gimmick_gravity_camera_component in CameraExperimentalKit)
 GravityCameraCategory<public><localizes>:message = "SlimeCube Gravity Camera (Experimental)"
-GravityCameraPriorityToolTip<public><localizes>:message = "Priority over other cameras (higher wins). Keep it above the custom character's camera (10) and below the result camera (100). Default 20"
+GravityCameraPriorityToolTip<public><localizes>:message = "Not used. The view is shown through the body's own camera"
 GravityCameraDistanceToolTip<public><localizes>:message = "Distance from the body to the camera (cm). Default 750"
 GravityCameraFovToolTip<public><localizes>:message = "Field of view of the camera (degrees). Default 90"
