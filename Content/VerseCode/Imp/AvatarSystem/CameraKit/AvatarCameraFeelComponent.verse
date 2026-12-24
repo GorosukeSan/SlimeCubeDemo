@@ -39,6 +39,8 @@ avatar_camera_feel_component<public> := class<final_super>(component, core_view_
     var<private> PullCm:float = 0.0
     var<private> DipCm:float = 0.0
     var<private> Clock:float = 0.0
+    # How fast the body was falling after its last move (cm/s, 0 while rising)
+    var<private> FallSpeed:float = 0.0
     # Whether the camera is at its usual place (nothing to write)
     var<private> AtRest:logic = true
 
@@ -78,7 +80,9 @@ avatar_camera_feel_component<public> := class<final_super>(component, core_view_
                 {}
 
     OnLanded<private>(SpeedCmPerSecond:float):void =
-        Hardness := Clamp((SpeedCmPerSecond - CameraDipMinSpeed()) / (CameraDipFullSpeed() - CameraDipMinSpeed()), 0.0, 1.0)
+        # The event says 0 when the last move ran into the floor and lost its speed there, so the speed from the frame before counts too
+        Speed := Max(SpeedCmPerSecond, FallSpeed)
+        Hardness := Clamp((Speed - CameraDipMinSpeed()) / (CameraDipFullSpeed() - CameraDipMinSpeed()), 0.0, 1.0)
         set DipCm = Max(DipCm, CameraDipCm() * Hardness)
         AddShake(CameraShakeHardLanding() * Hardness * Hardness)
 
@@ -89,12 +93,14 @@ avatar_camera_feel_component<public> := class<final_super>(component, core_view_
     OnPostMove<private>(DeltaTime:float):void =
         if (Player := Owner?, Player.HasPlayerTag[core_playing_tag], Body := Motor?):
             set Clock += DeltaTime
+            set FallSpeed = Max(-Body.GetBodyVelocity().Up, 0.0)
             set Shake = Max(Shake - CameraShakeFadePerSecond() * DeltaTime, 0.0)
             Fast := Clamp((Body.GetVelocity().Length() - CameraPullMinSpeed()) / (CameraPullFullSpeed() - CameraPullMinSpeed()), 0.0, 1.0)
             set PullCm = Toward(PullCm, CameraPullFastCm() * Fast, CameraPullEase() * DeltaTime)
             set DipCm = Toward(DipCm, 0.0, CameraDipEase() * DeltaTime)
             Write()
         else:
+            set FallSpeed = 0.0
             set Shake = 0.0
             set PullCm = 0.0
             set DipCm = 0.0

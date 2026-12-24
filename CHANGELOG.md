@@ -2,6 +2,9 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature, C: bug fix).
 
+## v0.2.1
+- The camera now sinks on every hard landing. It sometimes did not, because the landing speed arrives as 0 when the last move ran into the floor.
+
 ## v0.2.0
 Needs UEFN v44.10.
 
