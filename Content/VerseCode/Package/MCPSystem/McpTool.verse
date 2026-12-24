@@ -36,7 +36,8 @@ McpTool<public>(Name:string, Doc:string, Args:[]mcp_arg)<transacts>:mcp_tool =
 
 # The tool named Name in Tools. Fails when absent
 FindMcpTool<public>(Tools:[]mcp_tool, Name:string)<transacts><decides>:mcp_tool =
-    Found := for (Tool : Tools, Tool.Name = Name) { Tool }
+    Found := for (Tool : Tools, Tool.Name = Name):
+        Tool
     Found[0]
 
 # Tool reply

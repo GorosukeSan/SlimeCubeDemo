@@ -221,7 +221,8 @@ character_swing_component<public> := class<final_super>(component):
 
     # Called from character_swing_grant's Cancel (a rope still held is let go on the body's next frame, when it sees the ability is gone)
     Revoke<internal>(Id:int)<transacts>:void =
-        set Grants = for (Each : Grants, Each <> Id) { Each }
+        set Grants = for (Each : Grants, Each <> Id):
+            Each
 
     # The other bodies the rope may catch (other players' characters, NPCs). The game decides who they are and keeps the list up to date
     #   (call it now and then, not every frame); with none set the rope only catches places. This body itself is ignored
@@ -465,7 +466,8 @@ character_swing_component<public> := class<final_super>(component):
         Found.GetUpDirection().Up > 0.999
 
     FindRope<private>()<decides><transacts>:entity =
-        Ropes := for (Each : Entity.FindDescendantComponents(character_swing_rope_component)) { Each }
+        Ropes := for (Each : Entity.FindDescendantComponents(character_swing_rope_component)):
+            Each
         Ropes[0].Entity
 
     ShowRope<private>(Visible:logic):void =

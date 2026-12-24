@@ -135,7 +135,8 @@ flow_mcp_component<public> := class<final_super>(component, mcp_controllable, mc
     ToolMaps<private>(Call:mcp_call):mcp_reply =
         Inbox := Call.Inbox
         Items := for (Tagged : Entity.FindWorldTagged(course_map_tag), Map := Tagged.GetComponent[course_map_component]):
-            Crystals := for (Goal : Tagged.FindDescendantEntitiesWithTag(course_goal_tag)) { McpVector(Goal.GetGlobalTransform().Translation) }
+            Crystals := for (Goal : Tagged.FindDescendantEntitiesWithTag(course_goal_tag)):
+                McpVector(Goal.GetGlobalTransform().Translation)
             McpObject(array{McpField("id", "{Inbox.GetHandle(Tagged)}"), McpField("map_id", McpQuote(Map.MapId)), McpField("name", McpQuote(Map.GetName())), McpField("order", "{Map.GetOrder()}"),
                 McpField("start", McpVector(Map.GetSpawnPosition())), McpField("crystals", McpArray(Crystals))})
         McpOkData("{Items.Length} maps", McpArray(Items))
@@ -261,9 +262,12 @@ flow_mcp_component<public> := class<final_super>(component, mcp_controllable, mc
                     return McpFail("bad_arg", Problem)
             Next := Show.GetForced()
             Running := logic{Show.IsRunning[]}
-            Backgrounds := for (Name : Show.GetBackgrounds()) { McpQuote(Name) }
-            Motions := for (Motion : ResultMotions()) { McpQuote(ResultMotionName(Motion)) }
-            Toys := for (Name : Show.GetToyIds()) { McpQuote(Name) }
+            Backgrounds := for (Name : Show.GetBackgrounds()):
+                McpQuote(Name)
+            Motions := for (Motion : ResultMotions()):
+                McpQuote(ResultMotionName(Motion))
+            Toys := for (Name : Show.GetToyIds()):
+                McpQuote(Name)
             McpOkData("next={Next(0)}/{Next(1)}/{Next(2)} running={McpLogic(Running)}", McpObject(array{
                 McpField("running", McpLogic(Running)),
                 McpField("current", ResultComboJson(Show.GetCurrent())),

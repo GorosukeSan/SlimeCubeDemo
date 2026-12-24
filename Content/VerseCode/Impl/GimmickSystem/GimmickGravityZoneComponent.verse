@@ -52,7 +52,8 @@ gimmick_gravity_zone_component<public> := class<final_super>(gimmick_zone_compon
     OnBodyLeft<override>(Motor:character_motor_component):void =
         for (Each : Riders, Each.Motor = Motor):
             Each.Release()
-        set Riders = for (Each : Riders, Each.Motor <> Motor) { Each }
+        set Riders = for (Each : Riders, Each.Motor <> Motor):
+            Each
 
     OnStoppedChanged<override>(NowStopped:logic):void =
         for (Each : Riders):

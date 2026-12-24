@@ -17,7 +17,8 @@ core_carried_light_component<public> := class<abstract><final_super>(component):
 
 # The carried light under InEntity (the body). Fails if there is none
 (InEntity:entity).FindCarriedLight<public>()<decides><transacts>:core_carried_light_component =
-    Found := for (Light : InEntity.FindDescendantComponents(core_carried_light_component)) { Light }
+    Found := for (Light : InEntity.FindDescendantComponents(core_carried_light_component)):
+        Light
     Found[0]
 
 # A light source

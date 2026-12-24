@@ -93,7 +93,8 @@ mcp_pickup_toolset_component<public> := class<final_super>(component, mcp_contro
 
     FindPickups<private>()<transacts>:[]pickup_component =
         if (World := Entity.GetSimulationEntity[]):
-            for (Pickup : World.FindDescendantComponents(pickup_component)) { Pickup }
+            for (Pickup : World.FindDescendantComponents(pickup_component)):
+                Pickup
         else:
             array{}
 
@@ -106,7 +107,8 @@ mcp_pickup_toolset_component<public> := class<final_super>(component, mcp_contro
 
     McpSessionRestore<override>(Context:mcp_session_context, State:value):string =
         if (O := State.AsObject[]):
-            Pairs := for (Pickup : FindPickups(), V := O[Pickup.Entity.GetMcpKey()], Available := McpValueToLogic[V]) { (Pickup, Available) }
+            Pairs := for (Pickup : FindPickups(), V := O[Pickup.Entity.GetMcpKey()], Available := McpValueToLogic[V]):
+                (Pickup, Available)
             for (Pair : Pairs):
                 if (Pair(1)?):
                     Pair(0).Restore()

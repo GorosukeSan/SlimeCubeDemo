@@ -135,7 +135,8 @@ card_menu_component<public> := class<final_super>(player_widget_component):
                 if (Action.Id = WidgetCloseActionId):
                     View.Close()
                     return
-                Picked := for (Index -> Card : Cards, Card.Id = Action.Id, Info := Infos[Index]) { Info }
+                Picked := for (Index -> Card : Cards, Card.Id = Action.Id, Info := Infos[Index]):
+                    Info
                 if (Info := Picked[0]):
                     # When closing, close first and then notify (so that if the receiver opens another menu for the same person, we do not close that one)
                     if (CloseOnChoice?):

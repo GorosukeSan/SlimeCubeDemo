@@ -81,7 +81,8 @@ mcp_flow_toolset_component<public> := class<final_super>(component, mcp_controll
                 if (E := Call.FindEntity["node"], N := E.GetComponent[game_node_component]):
                     set Node = option{N}
             else if (Order := Call.FindInt["order"]):
-                Matches := for (N : GetNodes(Sequence), N.Order = Order) { N }
+                Matches := for (N : GetNodes(Sequence), N.Order = Order):
+                    N
                 if (First := Matches[0]):
                     set Node = option{First}
             if (Found := Node?):
@@ -94,13 +95,15 @@ mcp_flow_toolset_component<public> := class<final_super>(component, mcp_controll
 
     FindSequences<private>()<transacts>:[]game_sequence_component =
         if (World := Entity.GetSimulationEntity[]):
-            for (S : World.FindDescendantComponents(game_sequence_component)) { S }
+            for (S : World.FindDescendantComponents(game_sequence_component)):
+                S
         else:
             array{}
 
 # Direct child nodes of the sequence
 GetNodes<internal>(Sequence:game_sequence_component)<transacts>:[]game_node_component =
-    for (Child : Sequence.Entity.GetEntities(), Node := Child.GetComponent[game_node_component]) { Node }
+    for (Child : Sequence.Entity.GetEntities(), Node := Child.GetComponent[game_node_component]):
+        Node
 
 # One sequence as JSON
 SequenceJson<internal>(Inbox:mcp_inbox_component, Sequence:game_sequence_component)<transacts>:string =

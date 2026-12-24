@@ -61,10 +61,12 @@ map_diorama_component<public> := class<final_super>(component):
     OnSimulate<override>()<suspends>:void =
         # Tint once the map roots (course_map_tag) are all present
         Sleep(0.0)
-        Maps := for (Tagged : Entity.FindWorldTagged(course_map_tag), Map := Tagged.GetComponent[course_map_component]) { Map }
+        Maps := for (Tagged : Entity.FindWorldTagged(course_map_tag), Map := Tagged.GetComponent[course_map_component]):
+            Map
         var Missing:[]string = array{}
         for (Node : GetNodes()):
-            Found := for (Map : Maps, Map.MapId = Node.MapId) { Map }
+            Found := for (Map : Maps, Map.MapId = Node.MapId):
+                Map
             if (Map := Found[0]):
                 Accent := if (Info := Map.FindCardInfo[]) then Info.AccentColor else ThemeCrystal()
                 Node.SetTint(Accent, ThemeMap3DNodeIntensity())
@@ -76,11 +78,13 @@ map_diorama_component<public> := class<final_super>(component):
 
     # All pedestals among the descendants (map_diorama_node_component)
     GetNodes<public>()<transacts>:[]map_diorama_node_component =
-        for (Node : Entity.FindDescendantComponents(map_diorama_node_component)) { Node }
+        for (Node : Entity.FindDescendantComponents(map_diorama_node_component)):
+            Node
 
     # The pedestal for MapId. Fails if there is none
     FindNode<public>(MapId:string)<decides><transacts>:map_diorama_node_component =
-        Found := for (Node : GetNodes(), Node.MapId = MapId) { Node }
+        Found := for (Node : GetNodes(), Node.MapId = MapId):
+            Node
         Found[0]
 
     # Camera yaw (degrees, world, counterclockwise seen from above; same convention as YawDegrees of player_orbit_camera) = this entity's forward direction + ViewYawDegrees

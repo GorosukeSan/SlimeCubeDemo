@@ -79,7 +79,8 @@ mcp_session_toolset_component<public> := class<final_super>(component, mcp_contr
         Tool := Call.Tool
         Keys := if (Items := Call.FindArray["keys"]) then (for (V : Items, S := V.AsString[]) { S }) else array{}
         if (Tool = "keys"):
-            Names := for (R : FindRestorables()) { R.McpSessionKey() }
+            Names := for (R : FindRestorables()):
+                R.McpSessionKey()
             McpOkData("{Names.Length} keys", McpStringArray(Names))
         else if (Tool = "snapshot"):
             Context := MakeContext()
@@ -116,10 +117,12 @@ mcp_session_toolset_component<public> := class<final_super>(component, mcp_contr
 
     FindRestorables<private>()<transacts>:[]mcp_session_restorable =
         if (World := Entity.GetSimulationEntity[]):
-            for (Tagged : World.FindDescendantEntitiesWithTag(mcp_session_restorable_tag), Component : Tagged.GetComponents(), R := mcp_session_restorable[Component]) { R }
+            for (Tagged : World.FindDescendantEntitiesWithTag(mcp_session_restorable_tag), Component : Tagged.GetComponents(), R := mcp_session_restorable[Component]):
+                R
         else:
             array{}
 
 HasKey<internal>(Keys:[]string, Key:string)<transacts>:logic =
-    Found := for (K : Keys, K = Key) { K }
+    Found := for (K : Keys, K = Key):
+        K
     if (Found.Length > 0) then true else false

@@ -107,7 +107,8 @@ avatar_camera_feel_component<public> := class<final_super>(component, core_view_
     HoldView<private>(Direction:vector3)<suspends>:void =
         if:
             Body := Entity.FindCharacterMotorAbove[]
-            Cameras := for (Each : Body.Entity.FindDescendantComponents(character_camera_component)) { Each }
+            Cameras := for (Each : Body.Entity.FindDescendantComponents(character_camera_component)):
+                Each
             Own := Cameras[0]
             Direction.Length() > 0.0
         then:

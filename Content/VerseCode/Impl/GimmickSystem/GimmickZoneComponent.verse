@@ -103,6 +103,7 @@ gimmick_zone_component<public> := class<abstract><final_super>(component, core_r
                 EnteredEventInternal.Signal(Motor)
         else if (Payload(1) = character_surface_contact.Untouched):
             if (Inside.Find[Motor]):
-                set Inside = for (Each : Inside, Each <> Motor) { Each }
+                set Inside = for (Each : Inside, Each <> Motor):
+                    Each
                 OnBodyLeft(Motor)
                 LeftEventInternal.Signal(Motor)

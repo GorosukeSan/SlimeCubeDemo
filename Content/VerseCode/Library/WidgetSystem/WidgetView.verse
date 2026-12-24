@@ -126,7 +126,8 @@ widget_view<public> := class<internal>:
     UnbindAction<public>(Id:string):void =
         for (Binding : Bindings, Binding.Id = Id):
             Binding.Release()
-        set Bindings = for (Binding : Bindings, Binding.Id <> Id) { Binding }
+        set Bindings = for (Binding : Bindings, Binding.Id <> Id):
+            Binding
 
     # Wait for the next action this person triggers. false if the view closes first (false immediately if already closed)
     #   Usage: loop: { Next := View.AwaitAction(); if (Action := Next?) { if (Action.Id = "close") ... } else { break } }
@@ -165,7 +166,8 @@ widget_view<public> := class<internal>:
     GetActions<public>():[]widget_action_info =
         var Out:[]widget_action_info = array{}
         for (Binding : Bindings):
-            Known := for (Info : Out, Info.Id = Binding.Id) { Info }
+            Known := for (Info : Out, Info.Id = Binding.Id):
+                Info
             if (Known.Length = 0):
                 set Out += array{widget_action_info{Id := Binding.Id, Label := Binding.GetLabel(), Enabled := Binding.IsEnabled()}}
         Out

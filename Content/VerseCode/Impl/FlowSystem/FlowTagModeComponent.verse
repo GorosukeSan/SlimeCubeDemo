@@ -107,7 +107,8 @@ flow_tag_mode_component<public> := class<final_super>(component):
 
     # Succeeds if Text starts with one of Words
     StartsWithAny<private>(Text:string, Words:[]string)<decides><transacts>:void =
-        Found := for (Word : Words, Word.Length > 0, Text.Slice[0, Word.Length] = Word) { Word }
+        Found := for (Word : Words, Word.Length > 0, Text.Slice[0, Word.Length] = Word):
+            Word
         Found.Length > 0
 
     var<private> Rounds:[string]flow_tag_match = map{}

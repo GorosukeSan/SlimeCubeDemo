@@ -82,7 +82,8 @@ map_overview_component<public> := class<final_super>(player_widget_component, ma
         Root.AddWidget(MakeScreenSlot(MakePanel(MakeStyledText(StringToMessage(ThemeMap3DHintText), ThemeHintText()), ThemePanelColor(), ThemePanelOpacity(), 16.0), 0.45, ThemeCornerButtonY()))
         MaybeDiorama:?map_diorama_component = if (Found := FindDiorama[]) then option{Found} else false
         # Callout tips (world) and the range to fit in the camera (low corner, high corner). Pedestals if there is a model, otherwise the real stages
-        Spots := for (Map : MapSelect.GetMaps(), Spot := FindPinSpot[MaybeDiorama, Map]) { (Map, Spot) }
+        Spots := for (Map : MapSelect.GetMaps(), Spot := FindPinSpot[MaybeDiorama, Map]):
+            (Map, Spot)
         if (MaybeDiorama?, Spots.Length < MapSelect.GetMaps().Length):
             Print("[map_overview_component] Some maps have no pedestal in the model (map_diorama_tag), so they get no callout. Rebuild the 3D map model with the prefab setup")
         Pins := for (Entry : Spots):
@@ -96,7 +97,8 @@ map_overview_component<public> := class<final_super>(player_widget_component, ma
 
     # The 3D map model (the map_diorama_component of the map_diorama_tag entity). Fails if there is none
     FindDiorama<private>()<decides><transacts>:map_diorama_component =
-        Found := for (Tagged : Entity.FindWorldTagged(map_diorama_tag), Diorama := Tagged.GetComponent[map_diorama_component]) { Diorama }
+        Found := for (Tagged : Entity.FindWorldTagged(map_diorama_tag), Diorama := Tagged.GetComponent[map_diorama_component]):
+            Diorama
         Found[0]
 
     # Callout tip of Map and the range to fit in the camera. With a model, its pedestal (fails if there is no pedestal); with no model, the real stage
@@ -236,7 +238,8 @@ map_overview_component<public> := class<final_super>(player_widget_component, ma
                         set Session.Leaving = false
                         Found.PlayButton.Button.SetEnabled(true)
                 else:
-                    Picked := for (Index -> Pin : Session.Pins, PinButtonId(Pin) = Action.Id) { Index }
+                    Picked := for (Index -> Pin : Session.Pins, PinButtonId(Pin) = Action.Id):
+                        Index
                     if (Index := Picked[0]):
                         Session.OpenPanel(Index)
             else:
@@ -256,8 +259,10 @@ map_overview_component<public> := class<final_super>(player_widget_component, ma
             set Low = LowerCorner(LowerCorner(Low, Pin.Spot.Low), Pin.Spot.Anchor)
             set High = UpperCorner(UpperCorner(High, Pin.Spot.High), Pin.Spot.Anchor)
         Pivot := (Low + High) * 0.5
-        Corners := for (Pin : Pins, Corner : BoxCorners(Pin.Spot.Low, Pin.Spot.High)) { Corner }
-        Anchors := for (Pin : Pins) { Pin.Spot.Anchor }
+        Corners := for (Pin : Pins, Corner : BoxCorners(Pin.Spot.Low, Pin.Spot.High)):
+            Corner
+        Anchors := for (Pin : Pins):
+            Pin.Spot.Anchor
         if (Diorama := MaybeDiorama?):
             Camera.SetOrbit(Pivot, Diorama.GetViewYawDegrees(), Diorama.ViewPitchDegrees, 1000.0)
             ViewDistance := if (Diorama.ViewDistanceCm > 0.0) then Diorama.ViewDistanceCm else Camera.FitDistanceCm(Corners + Anchors, ?MarginRatio := ThemeMap3DFitMargin())

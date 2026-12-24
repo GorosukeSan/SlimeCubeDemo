@@ -256,13 +256,15 @@ mcp_inbox_component<public> := class<final_super>(component):
 
     # The tag named Name. Fails for an unknown name
     FindTagEntry<public>(Name:string)<transacts><decides>:mcp_tag_entry =
-        Found := for (Entry : GetTagEntries(), Entry.Name = Name) { Entry }
+        Found := for (Entry : GetTagEntries(), Entry.Name = Name):
+            Entry
         Found[0]
 
     # All current receivers (mcp_controllable) (rescans)
     GetControllables<public>()<transacts>:[]mcp_controllable =
         Rescan()
-        for (Target : Targets) { Target.Controllable }
+        for (Target : Targets):
+            Target.Controllable
 
     # Executes one command ({"seq":..,"to":..,"tool":..,"args":..}; seq is optional, 1 when absent) right away and returns the reply JSON (no Print; no duplicate handling or sequence check)
     #   For calling receivers from game code or tests in the same form as MCP. Unreadable JSON gives a bad_json / bad_command reply
@@ -458,11 +460,13 @@ mcp_inbox_component<public> := class<final_super>(component):
             Inbox := Self
             Named := Named
             Positional := Positional
-            ArgNames := for (Arg : Tool.Args) { Arg.Name }
+            ArgNames := for (Arg : Tool.Args):
+                Arg.Name
 
     # Name of a missing required argument. Fails when all are present
     FindMissingArg<private>(Call:mcp_call, Tool:mcp_tool)<transacts><decides>:string =
-        Missing := for (Arg : Tool.Args, Arg.Required?, not Call.HasArg[Arg.Name]) { Arg.Name }
+        Missing := for (Arg : Tool.Args, Arg.Required?, not Call.HasArg[Arg.Name]):
+            Arg.Name
         Missing[0]
 
     # "widget@main" -> ("widget", "main"), "widget" -> ("widget", "")
@@ -491,7 +495,8 @@ mcp_inbox_component<public> := class<final_super>(component):
                 Target
 
     HasStaleTarget<private>()<transacts><decides>:void =
-        Stale := for (Target : Targets, not Target.Component.IsSimulating[]) { Target }
+        Stale := for (Target : Targets, not Target.Component.IsSimulating[]):
+            Target
         Stale.Length > 0
 
     # Collects mcp_controllable from the components of tagged entities
@@ -526,7 +531,8 @@ mcp_inbox_component<public> := class<final_super>(component):
             if (Text := Call.FindString["text"]):
                 McpOk(Text)
             else:
-                Parts := for (V : Call.Positional, S := McpValueToString[V]) { S }
+                Parts := for (V : Call.Positional, S := McpValueToString[V]):
+                    S
                 McpOk(McpJoin(Parts, " "))
         else if (C.Tool = "describe"):
             Filter := Call.GetStringOr("toolset", "")

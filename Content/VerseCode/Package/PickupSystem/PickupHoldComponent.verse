@@ -59,7 +59,8 @@ pickup_hold_component<public> := class<final_super>(component):
             return false
         PrefabType:concrete_subtype(entity) = Prefab
         Made := pickup_held{Effect := PrefabType{}, Origin := Origin, Source := Source}
-        Kept := for (Index -> Each : Held, Index > Held.Length - Room) { Each }
+        Kept := for (Index -> Each : Held, Index > Held.Length - Room):
+            Each
         set Held = Kept + array{Made}
         HeldChangedEventInternal.Signal()
         true
@@ -67,7 +68,8 @@ pickup_hold_component<public> := class<final_super>(component):
     # Starts the oldest carried item's effect for the owner, at the character's current position. true if one was used
     UseNext<public>():logic =
         if (Next := Held[0], Owner := Entity.FindOwningPlayer[]):
-            set Held = for (Index -> Each : Held, Index > 0) { Each }
+            set Held = for (Index -> Each : Held, Index > 0):
+                Each
             Here := Entity.GetGlobalTransform()
             Entity.GrantPickupEffectEntity(Owner, Next.Effect, transform{Translation := Here.Translation, Rotation := Next.Origin.Rotation, Scale := Next.Origin.Scale}, Next.Source)
             HeldChangedEventInternal.Signal()
@@ -86,5 +88,6 @@ pickup_hold_component<public> := class<final_super>(component):
 (InEntity:entity).FindPickupHoldFor<public>(Agent:agent)<decides><transacts>:pickup_hold_component =
     Manager := InEntity.FindScopedComponent[player_manager_component]
     Slot := Manager.FindSlot[player[Agent]]
-    Found := for (Each : Slot.Entity.FindDescendantComponents(pickup_hold_component)) { Each }
+    Found := for (Each : Slot.Entity.FindDescendantComponents(pickup_hold_component)):
+        Each
     Found[0]

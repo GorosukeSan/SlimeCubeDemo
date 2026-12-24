@@ -64,7 +64,8 @@ map_select_collection_tab_component<public> := class<final_super>(component, ui_
                     set Line = array{}
             Builder.AddAt(MakeStack(RowWidgets, orientation.Vertical, Gap), PageX, ThemeCollectionGridY())
             # The card of the entry being looked at (the first one until a tile is pressed)
-            Shown := for (Entry : Entries, Selected[Agent] = Entry.Id) { Entry }
+            Shown := for (Entry : Entries, Selected[Agent] = Entry.Id):
+                Entry
             if (Entry := (Shown + Entries)[0]):
                 Builder.AddAt(MakeEntryCardPanel(MakeEntryCard(Collection, Agent, Entry), ThemeCollectionCardWidthPx(), ThemeCollectionCardHeightPx()), PageX, ThemeCollectionCardY())
         else:
@@ -73,7 +74,8 @@ map_select_collection_tab_component<public> := class<final_super>(component, ui_
 
     OnTabAction<override>(View:widget_view, ActionId:string)<suspends>:ui_menu_tab_result =
         if (Collection := Entity.FindScopedComponent[collection_component]):
-            Picked := for (Entry : Collection.GetEntries(Category), ActionId = "{CollectionActionPrefix}{Entry.Id}") { Entry }
+            Picked := for (Entry : Collection.GetEntries(Category), ActionId = "{CollectionActionPrefix}{Entry.Id}"):
+                Entry
             if (Entry := Picked[0]):
                 if (set Selected[View.Player] = Entry.Id) {}
                 return ui_menu_tab_result.Rebuild

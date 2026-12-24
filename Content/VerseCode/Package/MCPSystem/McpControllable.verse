@@ -118,7 +118,8 @@ mcp_session_context<public> := class<internal>:
         Position
 
     IsCrowded<private>(Position:vector3)<transacts><decides>:void =
-        Near := for (Other : Claimed, DistanceSquared(Other, Position) < MinSeparationCm * MinSeparationCm) { Other }
+        Near := for (Other : Claimed, DistanceSquared(Other, Position) < MinSeparationCm * MinSeparationCm):
+            Other
         Near.Length > 0
 
     # Player at Index. Fails when absent

@@ -124,7 +124,8 @@ map_select_component<public> := class<final_super>(player_widget_component):
 
     # The map with this MapId. Fails if there is none
     FindMap<public>(Id:string)<decides><transacts>:course_map_component =
-        Found := for (CourseMap : GetMaps(), CourseMap.MapId = Id) { CourseMap }
+        Found := for (CourseMap : GetMaps(), CourseMap.MapId = Id):
+            CourseMap
         Found[0]
 
     # Succeeds if Agent has cleared CourseMap (the record owner has a best time)
@@ -146,8 +147,10 @@ map_select_component<public> := class<final_super>(player_widget_component):
     # The 3D map for this entity (a map_view_extension implementation). Fails if there is none
     #   Searched on the same entity and on direct child entities (the 3D map is also a player_widget_component, so it cannot share the entity; it goes on the child Lobby_Map3D)
     FindMapView<public>()<decides><transacts>:map_view_extension =
-        Here := for (Each : Entity.GetComponents(), View := map_view_extension[Each]) { View }
-        Below := for (Child : Entity.GetEntities(), Each : Child.GetComponents(), View := map_view_extension[Each]) { View }
+        Here := for (Each : Entity.GetComponents(), View := map_view_extension[Each]):
+            View
+        Below := for (Child : Entity.GetEntities(), Each : Child.GetComponents(), View := map_view_extension[Each]):
+            View
         (Here + Below)[0]
 
     # Notifies via ChosenEvent that Agent starts playing CourseMap (the listening game flow starts it) (only for a core_in_lobby_tag player and an unlocked map). Returns true if sent
@@ -268,17 +271,22 @@ map_select_component<public> := class<final_super>(player_widget_component):
 
     # The extra tabs (ui_menu_tab implementations on this entity or a direct child), in tab order
     FindTabs<public>()<transacts>:[]ui_menu_tab =
-        Here := for (Each : Entity.GetComponents(), Tab := ui_menu_tab[Each]) { Tab }
-        Below := for (Child : Entity.GetEntities(), Each : Child.GetComponents(), Tab := ui_menu_tab[Each]) { Tab }
+        Here := for (Each : Entity.GetComponents(), Tab := ui_menu_tab[Each]):
+            Tab
+        Below := for (Child : Entity.GetEntities(), Each : Child.GetComponents(), Tab := ui_menu_tab[Each]):
+            Tab
         Found := Here + Below
-        Orders := for (Tab : Found) { Tab.GetTabOrder() }
-        for (Index : AscendingIndices(Orders), Tab := Found[Index]) { Tab }
+        Orders := for (Tab : Found):
+            Tab.GetTabOrder()
+        for (Index : AscendingIndices(Orders), Tab := Found[Index]):
+            Tab
 
     # The extra tab Agent is on. Fails on the stage list
     FindCurrentTab<public>(Agent:agent)<decides><transacts>:ui_menu_tab =
         Id := Tabs[Agent]
         Id <> ""
-        Found := for (Tab : FindTabs(), Tab.GetTabId() = Id) { Tab }
+        Found := for (Tab : FindTabs(), Tab.GetTabId() = Id):
+            Tab
         Found[0]
 
     # Shows Agent this tab the next time a page is built ("" = the stage list)
@@ -303,7 +311,8 @@ map_select_component<public> := class<final_super>(player_widget_component):
     # The tab id an action name of the tab bar stands for. Fails for other actions
     FindTabOfAction<private>(ActionId:string)<decides><transacts>:string =
         Ids := array{MapSelectStagesTab} + for (Tab : FindTabs()) { Tab.GetTabId() }
-        Found := for (Id : Ids, ActionId = "{MapSelectTabActionPrefix}{Id}") { Id }
+        Found := for (Id : Ids, ActionId = "{MapSelectTabActionPrefix}{Id}"):
+            Id
         Found[0]
 
     # Takes a page out of Root again: releases its actions and removes its widgets (the screen itself stays up)
@@ -407,8 +416,10 @@ map_select_component<public> := class<final_super>(player_widget_component):
 
 # Sorts MapList by ascending card Order (equal Order keeps the order found. Verse strings have no ordering comparison, so names are not used)
 SortMaps<internal>(MapList:[]course_map_component)<transacts>:[]course_map_component =
-    Orders := for (CourseMap : MapList) { CourseMap.GetOrder() }
-    for (Index : AscendingIndices(Orders), CourseMap := MapList[Index]) { CourseMap }
+    Orders := for (CourseMap : MapList):
+        CourseMap.GetOrder()
+    for (Index : AscendingIndices(Orders), CourseMap := MapList[Index]):
+        CourseMap
 
 # The positions of Orders from the smallest value to the largest (insertion sort; equal values keep the order they came in; a few dozen items at most)
 #   Usage: Orders := for (Item : Items) { Item.GetOrder() }, then for (Index : AscendingIndices(Orders), Item := Items[Index]) { Item }

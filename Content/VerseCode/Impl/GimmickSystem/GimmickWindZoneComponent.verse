@@ -65,7 +65,8 @@ gimmick_wind_zone_component<public> := class<final_super>(gimmick_zone_component
     OnBodyLeft<override>(Motor:character_motor_component):void =
         for (Each : Riders, Each.Motor = Motor):
             Each.Stop()
-        set Riders = for (Each : Riders, Each.Motor <> Motor) { Each }
+        set Riders = for (Each : Riders, Each.Motor <> Motor):
+            Each
 
     # Nothing to do: ApplyTo looks at IsStopped every frame
     OnStoppedChanged<override>(NowStopped:logic):void = {}

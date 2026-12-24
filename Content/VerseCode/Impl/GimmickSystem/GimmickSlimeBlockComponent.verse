@@ -57,7 +57,8 @@ gimmick_slime_block_component<public> := class<final_super>(component):
                 spawn{ReleaseLater(Hold)}
 
     FindHold<private>(Motor:character_motor_component)<decides><transacts>:gimmick_slime_hold =
-        Found := for (Each : Holds, Each.Motor = Motor) { Each }
+        Found := for (Each : Holds, Each.Motor = Motor):
+            Each
         Found[0]
 
     # Drops the ability after GraceSeconds unless the body touched the block again in the meantime
@@ -66,7 +67,8 @@ gimmick_slime_block_component<public> := class<final_super>(component):
         Sleep(GraceSeconds)
         if (Hold.IsStale[Stamp]):
             Hold.Release()
-            set Holds = for (Each : Holds, Each <> Hold) { Each }
+            set Holds = for (Each : Holds, Each <> Hold):
+                Each
 
 # One body's hold on the cling ability from one slime block
 gimmick_slime_hold<internal> := class<unique>:

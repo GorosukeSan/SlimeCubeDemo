@@ -58,8 +58,10 @@ mcp_player_toolset_component<public> := class<final_super>(component, mcp_contro
         if (Tool = "list"):
             Groups := FindGroups()
             Items := for (Index -> Player : Entity.McpGetPlayers()):
-                TagNames := for (Entry : Inbox.GetTagEntries(), Player.ContainsTag[Entry.TagType]) { Entry.Name }
-                GroupIds := for (Group : Groups, Group.IsMember[Player]) { "{Inbox.GetHandle(Group.Entity)}" }
+                TagNames := for (Entry : Inbox.GetTagEntries(), Player.ContainsTag[Entry.TagType]):
+                    Entry.Name
+                GroupIds := for (Group : Groups, Group.IsMember[Player]):
+                    "{Inbox.GetHandle(Group.Entity)}"
                 var Fields:[]string = array{McpField("index", "{Index}")}
                 if (Character := Player.GetFortCharacter[], Body := Character.GetEntity[]):
                     set Fields += array{McpField("has_character", "true"), McpField("pos", McpVector(Body.GetGlobalTransform().Translation))}
@@ -70,7 +72,8 @@ mcp_player_toolset_component<public> := class<final_super>(component, mcp_contro
             McpOkData("{Items.Length} players", McpArray(Items))
         else if (Tool = "groups"):
             Items := for (Group : FindGroups()):
-                Members := for (Member : Group.GetMembers()) { "{Entity.McpGetPlayerIndex(Member)}" }
+                Members := for (Member : Group.GetMembers()):
+                    "{Entity.McpGetPlayerIndex(Member)}"
                 McpObject(array{McpField("id", "{Inbox.GetHandle(Group.Entity)}"), McpField("name", McpQuote(Group.Entity.GetMcpName())), McpField("members", McpArray(Members))})
             McpOkData("{Items.Length} groups", McpArray(Items))
         else if (Tool = "state"):
@@ -136,6 +139,7 @@ mcp_player_toolset_component<public> := class<final_super>(component, mcp_contro
 
     FindGroups<private>()<transacts>:[]player_group_component =
         if (World := Entity.GetSimulationEntity[]):
-            for (Group : World.FindDescendantComponents(player_group_component)) { Group }
+            for (Group : World.FindDescendantComponents(player_group_component)):
+                Group
         else:
             array{}

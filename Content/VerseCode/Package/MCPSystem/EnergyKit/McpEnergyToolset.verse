@@ -49,7 +49,8 @@ mcp_energy_toolset_component<public> := class<final_super>(component, mcp_contro
         Tool := Call.Tool
         Inbox := Call.Inbox
         if (Tool = "list"):
-            Items := for (Energy : FindEnergies()) { EnergyJson(Inbox, Energy) }
+            Items := for (Energy : FindEnergies()):
+                EnergyJson(Inbox, Energy)
             McpOkData("{Items.Length} energies", McpArray(Items))
         else if (Energy := FindTarget[Call]):
             if (Tool = "get"):
@@ -92,7 +93,8 @@ mcp_energy_toolset_component<public> := class<final_super>(component, mcp_contro
 
     FindEnergies<private>()<transacts>:[]energy_component =
         if (World := Entity.GetSimulationEntity[]):
-            for (Energy : World.FindDescendantComponents(energy_component)) { Energy }
+            for (Energy : World.FindDescendantComponents(energy_component)):
+                Energy
         else:
             array{}
 
@@ -114,7 +116,8 @@ mcp_energy_toolset_component<public> := class<final_super>(component, mcp_contro
 
     McpSessionRestore<override>(Context:mcp_session_context, State:value):string =
         if (O := State.AsObject[]):
-            Pairs := for (Energy : FindEnergies(), V := O[EnergyKey(Energy)], Item := V.AsObject[]) { (Energy, Item) }
+            Pairs := for (Energy : FindEnergies(), V := O[EnergyKey(Energy)], Item := V.AsObject[]):
+                (Energy, Item)
             for (Pair : Pairs):
                 if (X := Pair(1)["max"], NewMax := McpValueToFloat[X]):
                     Pair(0).SetMax(NewMax)

@@ -47,7 +47,8 @@ mcp_mover_toolset_component<public> := class<final_super>(component, mcp_control
         Tool := Call.Tool
         Inbox := Call.Inbox
         if (Tool = "list"):
-            Items := for (Mover : FindMovers()) { MoverJson(Inbox, Mover) }
+            Items := for (Mover : FindMovers()):
+                MoverJson(Inbox, Mover)
             McpOkData("{Items.Length} movers", McpArray(Items))
         else if (Target := Call.FindEntity["mover"], Mover := Target.GetComponent[mover_component]):
             if (Tool = "state"):
@@ -74,7 +75,8 @@ mcp_mover_toolset_component<public> := class<final_super>(component, mcp_control
 
     FindMovers<private>()<transacts>:[]mover_component =
         if (World := Entity.GetSimulationEntity[]):
-            for (Mover : World.FindDescendantComponents(mover_component)) { Mover }
+            for (Mover : World.FindDescendantComponents(mover_component)):
+                Mover
         else:
             array{}
 

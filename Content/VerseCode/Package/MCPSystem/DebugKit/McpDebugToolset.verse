@@ -126,5 +126,6 @@ mcp_debug_toolset_component<public> := class<final_super>(component, mcp_control
 
 # Succeeds when the tool has a required argument
 HasRequiredArg<internal>(Tool:mcp_tool)<transacts><decides>:void =
-    Required := for (Arg : Tool.Args, Arg.Required?) { Arg }
+    Required := for (Arg : Tool.Args, Arg.Required?):
+        Arg
     Required.Length > 0

@@ -51,7 +51,8 @@ mcp_countdown_toolset_component<public> := class<final_super>(component, mcp_con
         Tool := Call.Tool
         Inbox := Call.Inbox
         if (Tool = "list"):
-            Items := for (Countdown : FindCountdowns()) { CountdownJson(Inbox, Countdown) }
+            Items := for (Countdown : FindCountdowns()):
+                CountdownJson(Inbox, Countdown)
             McpOkData("{Items.Length} countdowns", McpArray(Items))
         else if (Target := Call.FindEntity["countdown"], Countdown := Target.GetComponent[countdown_component]):
             if (Tool = "state"):
@@ -87,7 +88,8 @@ mcp_countdown_toolset_component<public> := class<final_super>(component, mcp_con
 
     FindCountdowns<private>()<transacts>:[]countdown_component =
         if (World := Entity.GetSimulationEntity[]):
-            for (Countdown : World.FindDescendantComponents(countdown_component)) { Countdown }
+            for (Countdown : World.FindDescendantComponents(countdown_component)):
+                Countdown
         else:
             array{}
 
@@ -104,7 +106,8 @@ mcp_countdown_toolset_component<public> := class<final_super>(component, mcp_con
 
     McpSessionRestore<override>(Context:mcp_session_context, State:value):string =
         if (O := State.AsObject[]):
-            Pairs := for (Countdown : FindCountdowns(), V := O[Countdown.Entity.GetMcpKey()], Item := V.AsObject[]) { (Countdown, Item) }
+            Pairs := for (Countdown : FindCountdowns(), V := O[Countdown.Entity.GetMcpKey()], Item := V.AsObject[]):
+                (Countdown, Item)
             for (Pair : Pairs):
                 Countdown := Pair(0)
                 Item := Pair(1)

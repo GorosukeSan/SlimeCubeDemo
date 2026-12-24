@@ -97,7 +97,8 @@ collection_component<public> := class<final_super>(component):
 
     # The entry with this Id. Fails if there is none
     FindEntry<public>(Id:string)<decides><transacts>:collection_entry_component =
-        Found := for (Entry : Entity.FindDescendantComponents(collection_entry_component), Entry.Id = Id) { Entry }
+        Found := for (Entry : Entity.FindDescendantComponents(collection_entry_component), Entry.Id = Id):
+            Entry
         Found[0]
 
     # Succeeds if Id is unlocked for Agent

@@ -73,13 +73,15 @@ mcp_entity_toolset_component<public> := class<final_super>(component, mcp_contro
         Inbox := Call.Inbox
         if (Tool = "info"):
             Parent := if (P := Target.GetParent[]) then "{Inbox.GetHandle(P)}" else "null"
-            TagNames := for (Entry : Inbox.GetTagEntries(), Target.ContainsTag[Entry.TagType]) { Entry.Name }
+            TagNames := for (Entry : Inbox.GetTagEntries(), Target.ContainsTag[Entry.TagType]):
+                Entry.Name
             McpOkData("id={Inbox.GetHandle(Target)}", McpObject(array{
                 McpField("id", "{Inbox.GetHandle(Target)}"), McpField("name", McpQuote(Target.GetMcpName())), McpField("parent", Parent),
                 McpField("children", "{Target.GetEntities().Length}"), McpField("components", "{Target.GetComponents().Length}"),
                 McpField("tags", McpStringArray(TagNames)), McpField("transform", TransformJson(Target.GetGlobalTransform()))}))
         else if (Tool = "children"):
-            Items := for (Child : Target.GetEntities()) { EntityJson(Inbox, Child, false) }
+            Items := for (Child : Target.GetEntities()):
+                EntityJson(Inbox, Child, false)
             McpOkData("{Items.Length} children", McpArray(Items))
         else if (Tool = "parent"):
             if (P := Target.GetParent[]):
@@ -152,18 +154,23 @@ mcp_entity_toolset_component<public> := class<final_super>(component, mcp_contro
         var Found:[]entity = array{}
         if (TagName := Call.FindString["tag"]):
             if (Entry := Inbox.FindTagEntry[TagName]):
-                set Found = for (E : From.FindDescendantEntitiesWithTag(Entry.TagType)) { E }
+                set Found = for (E : From.FindDescendantEntitiesWithTag(Entry.TagType)):
+                    E
             else:
                 return McpFail("bad_args", "unknown tag {TagName} (core.tags)")
             if (Name := Call.FindString["name"]):
-                set Found = for (E : Found, E.GetMcpName() = Name) { E }
+                set Found = for (E : Found, E.GetMcpName() = Name):
+                    E
         else if (Name := Call.FindString["name"]):
-            set Found = for (E : From.FindDescendantEntitiesWithTag(mcp_name_tag), E.GetMcpName() = Name) { E }
+            set Found = for (E : From.FindDescendantEntitiesWithTag(mcp_name_tag), E.GetMcpName() = Name):
+                E
         else if (Call.HasArg["root"]):
-            set Found = for (E : From.FindDescendantEntities(entity), E <> From) { E }
+            set Found = for (E : From.FindDescendantEntities(entity), E <> From):
+                E
         else:
             return McpFail("bad_args", "tag, name or root")
-        Items := for (Index -> E : Found, Index < Limit) { EntityJson(Inbox, E, true) }
+        Items := for (Index -> E : Found, Index < Limit):
+            EntityJson(Inbox, E, true)
         McpOkData("{Found.Length} found", McpArray(Items))
 
     SetTransform<private>(Call:mcp_call, Target:entity):mcp_reply =

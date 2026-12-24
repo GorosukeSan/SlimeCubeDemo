@@ -73,11 +73,13 @@ map_select_mode_tab_component<public> := class<final_super>(component, ui_menu_t
 
     # The options of the group at GroupIndex, in order
     GetOptions<public>(GroupIndex:int)<transacts>:[]string =
-        for (Index -> Name : OptionNames, OptionGroupOf[Index] = GroupIndex) { Name }
+        for (Index -> Name : OptionNames, OptionGroupOf[Index] = GroupIndex):
+            Name
 
     # The option Agent has selected in the group called GroupName (the group's default until they choose). Empty if there is no such group
     GetChoiceName<public>(Agent:agent, GroupName:string)<transacts>:string =
-        Found := for (Index -> Name : OptionGroups, Name = GroupName) { Index }
+        Found := for (Index -> Name : OptionGroups, Name = GroupName):
+            Index
         if (GroupIndex := Found[0]):
             if (Picked := Chosen[Agent][GroupIndex], Picked <> ""):
                 Picked
@@ -121,7 +123,8 @@ map_select_mode_tab_component<public> := class<final_super>(component, ui_menu_t
             for (Missing := GetOptions(GroupIndex).Length..MaxOptionCount() - 1):
                 set Line += array{MakeRowLabel("", ThemeHintText(), ThemeModeOptionWidthPx(), ThemeModeOptionHeightPx())}
             set Rows += array{MakeStack(Line, orientation.Horizontal, ThemeModeOptionGapPx())}
-            Found := for (Index -> Name : OptionNames, Name = Selected, OptionGroupOf[Index] = GroupIndex, Hint := OptionHints[Index]) { Hint }
+            Found := for (Index -> Name : OptionNames, Name = Selected, OptionGroupOf[Index] = GroupIndex, Hint := OptionHints[Index]):
+                Hint
             if (Hint := Found[0]):
                 set Hints += array{MakeStyledText(StringToMessage(Hint), ThemeHintText())}
         if (Rows.Length > 0):
@@ -142,13 +145,15 @@ map_select_mode_tab_component<public> := class<final_super>(component, ui_menu_t
 
     OnTabAction<override>(View:widget_view, ActionId:string)<suspends>:ui_menu_tab_result =
         # A choice
-        Picked := for (GroupIndex -> GroupName : OptionGroups, Option : GetOptions(GroupIndex), ActionId = "{ModeOptionPrefix}{GroupName}:{Option}") { (GroupIndex, Option) }
+        Picked := for (GroupIndex -> GroupName : OptionGroups, Option : GetOptions(GroupIndex), ActionId = "{ModeOptionPrefix}{GroupName}:{Option}"):
+            (GroupIndex, Option)
         if (Choice := Picked[0]):
             SetChoice(View.Player, Choice(0), Choice(1))
             return ui_menu_tab_result.Rebuild
         # Play
         if (Menu := FindMenu[]):
-            Maps := for (CourseMap : Menu.GetModeMaps(Mode), ActionId = "{ModeActionPrefix}{CourseMap.MapId}") { CourseMap }
+            Maps := for (CourseMap : Menu.GetModeMaps(Mode), ActionId = "{ModeActionPrefix}{CourseMap.MapId}"):
+                CourseMap
             if (CourseMap := Maps[0]):
                 Sent := Menu.ChooseMap(View.Player, CourseMap)
                 if (Sent?):
@@ -161,7 +166,8 @@ map_select_mode_tab_component<public> := class<final_super>(component, ui_menu_t
 # The tab of the game mode called ModeName anywhere in the world. Fails if there is none
 (InEntity:entity).FindModeTab<public>(ModeName:string)<decides><transacts>:map_select_mode_tab_component =
     Root := InEntity.GetSimulationEntity[]
-    Found := for (Tab : Root.FindDescendantComponents(map_select_mode_tab_component), Tab.Mode = ModeName) { Tab }
+    Found := for (Tab : Root.FindDescendantComponents(map_select_mode_tab_component), Tab.Mode = ModeName):
+        Tab
     Found[0]
 
 # The Mode value of tag maps (course_map_component.Mode); the mode's own rules (run by the game flow) use the same name

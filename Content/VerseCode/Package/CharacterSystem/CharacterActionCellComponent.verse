@@ -98,7 +98,8 @@ character_action_cell_component<public> := class<final_super>(component):
     RemoveGrant<public>(Grant:character_cell_grant):void =
         if (Grant.Active?):
             set Grant.Active = false
-            set Grants = for (Other : Grants, Other <> Grant) { Other }
+            set Grants = for (Other : Grants, Other <> Grant):
+                Other
             set SingleLeft = Min(SingleLeft, SumCells(false))
             set RefillLeft = Min(RefillLeft, SumCells(true))
             ClampToMax()
@@ -118,7 +119,8 @@ character_action_cell_component<public> := class<final_super>(component):
 
     # Succeeds if some attached grant has Action (remaining is not checked)
     HasAction<public>(Action:character_cell_action)<decides><transacts>:void =
-        Found := for (Grant : Grants, Grant.Action = Action) { Grant }
+        Found := for (Grant : Grants, Grant.Action = Action):
+            Grant
         Found.Length > 0
 
     # Succeeds if Action can be used now (a grant exists and at least 1 cell remains)
@@ -166,10 +168,12 @@ character_action_cell_component<public> := class<final_super>(component):
 
     # Used up: removes the non-Refills grants and sends each one's ExhaustedEvent
     ExhaustSingleUse<private>():void =
-        Spent := for (Grant : Grants, not Grant.Refills?) { Grant }
+        Spent := for (Grant : Grants, not Grant.Refills?):
+            Grant
         for (Grant : Spent):
             set Grant.Active = false
-        set Grants = for (Grant : Grants, Grant.Refills?) { Grant }
+        set Grants = for (Grant : Grants, Grant.Refills?):
+            Grant
         set SingleLeft = 0
         for (Grant : Spent):
             Grant.ExhaustedEventInternal.Signal()

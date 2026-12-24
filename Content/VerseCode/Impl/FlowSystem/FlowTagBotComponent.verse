@@ -158,7 +158,8 @@ flow_tag_bot_component<public> := class<final_super>(component):
     GetMoment<private>(View:flow_tag_view, Here:vector3)<transacts>:flow_tag_moment =
         if (View.IsIt?):
             # a runner within reach of a burst
-            Near := for (Other : View.Others, Distance(Other(0), Here) < ItemClosingDistanceCm) { Other }
+            Near := for (Other : View.Others, Distance(Other(0), Here) < ItemClosingDistanceCm):
+                Other
             if (Near.Length > 0) then flow_tag_moment.Closing else flow_tag_moment.Calm
         else if (Threat := View.ItPosition?, Gap := Distance(Threat, Here)):
             if (Gap < ItemCorneredDistanceCm) then flow_tag_moment.Cornered else if (Gap < GetFleeDistanceCm()) then flow_tag_moment.Chased else flow_tag_moment.Calm

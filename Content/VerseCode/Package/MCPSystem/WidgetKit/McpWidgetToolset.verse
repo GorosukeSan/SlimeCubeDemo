@@ -82,7 +82,8 @@ mcp_widget_toolset_component<public> := class<final_super>(component, mcp_contro
         if (Tool = "list"):
             Items := for (Screen : FindScreens(Inbox)):
                 Widgets := for (Index -> Widget : Screen.Widgets):
-                    Shown := for (Player : Entity.McpGetPlayers(), Widget.IsShownFor[Player]) { "{Entity.McpGetPlayerIndex(Player)}" }
+                    Shown := for (Player : Entity.McpGetPlayers(), Widget.IsShownFor[Player]):
+                        "{Entity.McpGetPlayerIndex(Player)}"
                     McpObject(array{McpField("widget", "{Index}"), McpField("mode", McpQuote(ModeName(Widget.Mode))), McpField("audience", McpQuote(AudienceName(Widget.Audience))),
                         McpField("outside_round", if (Widget.IsOutsideRound[]) then "true" else "false"), McpField("shown_to", McpArray(Shown))})
                 McpObject(array{McpField("screen", McpQuote(Screen.Name)), McpField("entity", "{Inbox.GetHandle(Screen.Entity)}"), McpField("widgets", McpArray(Widgets))})
@@ -126,7 +127,8 @@ mcp_widget_toolset_component<public> := class<final_super>(component, mcp_contro
             Key := Call.GetStringOr("button", "")
             var Result:string = "not_shown"
             var Done:logic = false
-            Views := for (Index -> Widget : Widgets, WidgetIndex < 0 or WidgetIndex = Index, View := Widget.FindView[Player]) { View }
+            Views := for (Index -> Widget : Widgets, WidgetIndex < 0 or WidgetIndex = Index, View := Widget.FindView[Player]):
+                View
             for (View : Views):
                 if (not Done?):
                     Performed := View.PerformAction(Key, ?Value := Call.GetIntOr("value", 0))
@@ -145,7 +147,8 @@ mcp_widget_toolset_component<public> := class<final_super>(component, mcp_contro
             X := Call.GetFloatOr("x", 0.5)
             Y := Call.GetFloatOr("y", 0.5)
             Down := Call.GetLogicOr("down", true)
-            Views := for (Index -> Widget : Widgets, WidgetIndex < 0 or WidgetIndex = Index, View := Widget.FindView[Player]) { View }
+            Views := for (Index -> Widget : Widgets, WidgetIndex < 0 or WidgetIndex = Index, View := Widget.FindView[Player]):
+                View
             for (View : Views):
                 View.SimulatePointer(X, Y, Down)
             if (Views.Length > 0) then McpOk("fed {Views.Length} ({X}, {Y}) {if (Down?) then "down" else "up"}") else McpFail("not_shown", Screen.Name)
@@ -174,7 +177,8 @@ mcp_widget_toolset_component<public> := class<final_super>(component, mcp_contro
             var Out:[]mcp_widget_screen = array{}
             for (Widget : World.FindDescendantComponents(player_widget_component)):
                 Owner := Widget.Entity
-                Known := for (Each : Seen, Each = Owner) { Each }
+                Known := for (Each : Seen, Each = Owner):
+                    Each
                 if (Known.Length = 0):
                     set Seen += array{Owner}
                     set Out += array{MakeScreen(Inbox, Owner)}
@@ -194,12 +198,14 @@ mcp_widget_toolset_component<public> := class<final_super>(component, mcp_contro
     FindScreen<private>(Call:mcp_call)<decides><transacts>:mcp_widget_screen =
         Screens := FindScreens(Call.Inbox)
         Key := Call.GetStringOr("screen", "")
-        ByName := for (Screen : Screens, Key <> "", Screen.Name = Key) { Screen }
+        ByName := for (Screen : Screens, Key <> "", Screen.Name = Key):
+            Screen
         if (Found := ByName[0]):
             Found
         else:
             Target := Call.FindEntity["screen"]
-            ByEntity := for (Screen : Screens, Screen.Entity = Target) { Screen }
+            ByEntity := for (Screen : Screens, Screen.Entity = Target):
+                Screen
             ByEntity[0]
 
 # One shown screen ({"player","screen","widget","mode","awaiting","buttons"})
