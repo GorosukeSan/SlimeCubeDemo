@@ -169,7 +169,7 @@ def asset_path(cfg, map_id):
 
 def import_to_uefn(uefn, png, cfg, map_id):
     """Import the PNG as a UI texture (replacing an existing one) and save only that asset. Returns the object path
-    to store in the map's card.thumbnail. uefn is a push.Uefn (connected)."""
+    to store in the map's card.thumbnail. uefn is a push.UefnEditor (connected)."""
     pkg, obj = asset_path(cfg, map_id)
     folder, name = pkg.rsplit("/", 1)
     script = "\n".join([
@@ -217,7 +217,7 @@ def main(argv=None):
     uefn = pcfg = None
     if a.do_import:
         pcfg = push.load_config(cfg["push_config"])
-        uefn = push.Uefn(pcfg)
+        uefn = push.UefnEditor(pcfg)
     for m in lib.list():
         if wanted and m.id not in wanted:
             continue

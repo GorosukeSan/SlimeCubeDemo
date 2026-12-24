@@ -7,7 +7,6 @@
 Paths (points props) are drawn as lines in all 3 views. Curved paths (points with curve in kinds.json; Kind path) use
 the curve from model.path_line (a line through finely spaced points) in the Kind color; straight paths (mover) join the points with straight lines.
 """
-import tkinter as tk
 
 import model
 

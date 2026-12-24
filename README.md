@@ -11,8 +11,7 @@ If this project helps you, please follow me on X: [@GorosukeSan](https://x.com/G
 ## Requirements
 
 - UEFN v44.10 (the version this project was last checked with; it does not build in v43)
-- Python 3 for the level editor (optional; checked with Python 3.15). Its push into UEFN still uses the MCP tools of v43.00, which v44 replaced, so for now
-  the editor can edit and check maps but not push them
+- Python 3 for the level editor (optional; checked with Python 3.15). Its push into UEFN needs v44.10
 
 ## Layout
 
@@ -63,8 +62,9 @@ The editor, this project's settings and all maps are in [`LevelEditor/`](LevelEd
 
 | File | Contents |
 |---|---|
-| `editor.py`, `model.py`, `views.py` | The editor (screen, map model, drawing) |
-| `push.py`, `uefn_mcp.py` | Push to UEFN, and a minimal MCP client |
+| `editor.py`, `editor_*.py`, `model.py`, `views.py` | The editor (start, the parts of the window, map model, drawing) |
+| `push.py`, `push_*.py` | Push to UEFN: what a map should look like, the differences, the settings |
+| `uefn_editor.py`, `uefn_mcp.py` | Reading and writing entities in the open editor, and a minimal MCP client |
 | `thumbnail.py` | Draws a map's thumbnail (the simple 3D picture) and imports it into UEFN |
 | `editor_config.json` | Where the maps are and which settings to use |
 | `kinds.json` | Block kinds: palette colour, default size, settings and checks |
