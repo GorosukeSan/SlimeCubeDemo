@@ -1,6 +1,6 @@
 """Minimal MCP client for a locally running UEFN editor: calls one tool and returns what it returned.
 
-    Mcp().call("EditorToolset.AssetToolset", "Exists", {"path": "/Game/X"})
+    Mcp().call("EditorToolset.AssetToolset", "Exists", {"path": "<asset path>"})
 """
 import json
 import time
