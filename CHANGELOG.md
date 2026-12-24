@@ -2,6 +2,17 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature, C: bug fix).
 
+## v0.3.0
+Changed
+- The code is in three layers: `Library` (the foundation), `Package` (features chosen one by one, which never refer to each other) and `Impl` (this game, and the wiring between packages). Library and Package come from uefn-verse-library v0.4.0. Prefabs and the level use the classes in their new places; if you placed components of this project in a level of your own, place them again.
+- The looks of the sky are written by the new package `DaySkySystem`.
+- The level editor pushes into UEFN v44.10 again, reads a map in seconds, and is split into one file per job.
+
+Fixed
+- A landing always reports its speed (it could be 0), so everything that reacts to landings does so every time.
+- The second path point of a ghost in m08 was in the wrong place.
+- Path points keep their place when the level editor moves their block.
+
 ## v0.2.1
 - The camera now sinks on every hard landing. It sometimes did not, because the landing speed arrives as 0 when the last move ran into the floor.
 
