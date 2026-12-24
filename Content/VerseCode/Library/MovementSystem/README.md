@@ -4,7 +4,7 @@ Helpers that handle `fort_character` in Verse coordinates (`vector3` from `/Vers
 
 ## Setup (placement)
 
-There is no component to place. `using { MovementSystem }` and call the functions on a `fort_character`.
+There is no component to place. `using { Library.MovementSystem }` and call the functions on a `fort_character`.
 
 | component | Where to place | What it does |
 |---|---|---|

@@ -1,6 +1,6 @@
 # PlayerSystem
 
-The System that deals with participating players. `player_manager_component` creates a slot entity for every player who joins, and the other Systems create one view per player under that slot (`player_view_set`) for per-player processing. It also provides the base class and attach / remove helpers for player state tags (PlayerTags), `FindOwningPlayer`, which decides "whose is it" from the entity tree (PlayerOwner), conversion between a body entity and its player (PlayerBody), `player_attach_component`, which attaches things to a player's body, and reactions to Fortnite character motion (MotionKit).
+The System that deals with participating players. `player_manager_component` creates a slot entity for every player who joins, and the other Systems create one view per player under that slot (`player_view_set`) for per-player processing. It also provides the base class and attach / remove helpers for player state tags (PlayerTags), `FindOwningPlayer`, which decides "whose is it" from the entity tree (PlayerOwner), conversion between a body entity and its player (PlayerBody), `player_attach_component`, which attaches things to a player's body, and reactions to Fortnite character motion.
 
 ## Setup (placement)
 
@@ -10,11 +10,11 @@ The System that deals with participating players. `player_manager_component` cre
 | `player_slot_component` | Created at runtime by `player_manager_component` (not placed in the editor) | Represents one participating player. Views and loadouts are created as children of this entity |
 | `player_attach_component` | Wherever the activation signal reaches (anywhere if `ActiveOnBegin`). Placed inside a loadout prefab, it attaches only to the owner | Creates a `Prefab` on the player's body and moves it with the body. Reattaches when the body changes on respawn |
 | `player_group_component` | Anywhere. Mutually exclusive groups (one per player) are placed as siblings under the same parent | On an activation signal that tells who caused it (a selection menu's `Targets` etc.), adds that player to the group. On join, sends that player's activation signal to `Targets`. The place that records "who chose" (showing UI only to those who chose is WidgetSystem's `widget_show_in_group_component`) |
-| `player_count_condition_component` (ConditionKit) | Directly under the entity of a `game_transition_component` or `condition_all` / `condition_any` | Satisfied when the number of participants is `MinPlayerCount` or more |
-| `player_group_count_condition_component` (ConditionKit) | Same as above. Choose the group to count in `Group` (if empty, the group on this entity or its ancestors) | Satisfied when the member count of the group (`player_group_component`) is between `MinMemberCount` and `MaxMemberCount` (someone in the group, everyone gathered, nobody left) |
-| `player_motion_trigger_component` (MotionKit) | Anywhere. Inside a loadout prefab it watches only the owner; somewhere without an owner it watches everyone in the scope | Each time a momentary character motion (jump, landing, etc.) happens, sends the activation signal (with who caused it) to `Targets` and sends `player_motion_event` upward |
-| `player_state_trigger_component` (MotionKit) | Inside a loadout prefab (somewhere with an owner). Does nothing without an owner | Sends the activation signal to `Targets` when the owner's character enters `State` and the deactivation signal when it leaves |
-| `player_state_condition_component` (MotionKit) | Inside a loadout prefab, directly under the entity of an `ability_grant_condition_component` / `game_transition_component` / `condition_all` / `condition_any` | Satisfied while the owner's character is in `State` |
+| `player_count_condition_component` | Directly under the entity of a `game_transition_component` or `condition_all` / `condition_any` | Satisfied when the number of participants is `MinPlayerCount` or more |
+| `player_group_count_condition_component` | Same as above. Choose the group to count in `Group` (if empty, the group on this entity or its ancestors) | Satisfied when the member count of the group (`player_group_component`) is between `MinMemberCount` and `MaxMemberCount` (someone in the group, everyone gathered, nobody left) |
+| `player_motion_trigger_component` | Anywhere. Inside a loadout prefab it watches only the owner; somewhere without an owner it watches everyone in the scope | Each time a momentary character motion (jump, landing, etc.) happens, sends the activation signal (with who caused it) to `Targets` and sends `player_motion_event` upward |
+| `player_state_trigger_component` | Inside a loadout prefab (somewhere with an owner). Does nothing without an owner | Sends the activation signal to `Targets` when the owner's character enters `State` and the deactivation signal when it leaves |
+| `player_state_condition_component` | Inside a loadout prefab, directly under the entity of an `ability_grant_condition_component` / `game_transition_component` / `condition_all` / `condition_any` | Satisfied while the owner's character is in `State` |
 
 `player_view_set` and `player_tag_holder` are not components but classes held in a component's field.
 
@@ -178,7 +178,7 @@ player_attach_component<public> := class<final_super>(component):
     FindAttached<public>(Agent:agent)<decides><transacts>:entity
     IsAttachedTo<public>(Agent:agent)<decides><transacts>:void
 
-# ConditionKit
+# Condition components
 player_count_condition_component<public> := class<final_super>(condition_component):
     MinPlayerCount<public>:int
 
@@ -188,7 +188,7 @@ player_group_count_condition_component<public> := class<final_super>(condition_c
     MaxMemberCount<public>:int
     FindTargetGroup<public>()<decides><transacts>:player_group_component   # The group being counted. Fails before start or when not found
 
-# MotionKit
+# Motion components
 player_motion<public> := enum:
     Jumped
     Landed
@@ -264,11 +264,11 @@ player_state_condition_component<public> := class<final_super>(condition_compone
 - `player_attach_component` does not parent to the body entity; it creates the entity as a child of its own entity and bases it on the body with `SetOrigin(entity_origin{Entity := body})` (the body's contents are not touched). Only one per player. Hidden while there is no body, and reattached by the patrol every `RefreshSeconds`. `OthersOnly` shows to the participants of the scope's `player_manager_component` minus the player.
 - `player_count_condition_component`, `player_attach_component` and `player_view_set` all remember the first `player_manager_component` found in the scope and keep using it (SceneGraphSystem's `ResolveScopedComponent`). `player_attach_component` forgets it when stopping, `player_view_set` on `Deactivate`.
 - `player_group_count_condition_component` finds and subscribes to the group at start. If no group is found, "No player_group_component found" appears in the output log and the condition is never satisfied. To count a group created at runtime, create the group first and then add the condition.
-- The MotionKit parts inspect the character every frame (`TickEvents.PrePhysics`). When the character changes on respawn they resubscribe. `Landed` / `LeftGround` are decided from the change in being on the ground, and the `Sprinting` state is remembered from the `SprintedEvent` notification. `player_state_trigger_component` sends the activation signal right away if already in `State` at start, and the deactivation signal if in `State` when stopping.
+- The motion components inspect the character every frame (`TickEvents.PrePhysics`). When the character changes on respawn they resubscribe. `Landed` / `LeftGround` are decided from the change in being on the ground, and the `Sprinting` state is remembered from the `SprintedEvent` notification. `player_state_trigger_component` sends the activation signal right away if already in `State` at start, and the deactivation signal if in `State` when stopping.
 - ⚠ Unverified (PlayerTags.verse): whether adding / removing tags on an agent and `ContainsTag` work in UEFN 43.00 (in the digest, agent derives from entity and entity is has_tags). Checked by `_Test/PlayerSystemTest`.
 - ⚠ Unverified (PlayerAttachComponent.verse): whether an entity attached to the body with `entity_origin` follows the body's facing and crouching.
 
 ## Verifying
 - Test: `player_system_test_component` in `_Test/PlayerSystemTest/`. Place one entity with `player_manager_component` and one with this component, and start with at least one player (waits up to 10 seconds for a join; finishes on the next frame if players are present). It checks slots (`GetPlayerCount` / `GetSlots` / `FindSlot`), `player_count_condition_component`, `player_view_set` (`Activate` / `Deactivate` / `GetViews` / `FindViewSlot`), `SubscribePlayers`, tags (`player_tag_holder` / `HasPlayerTag`; finding a subclass tag by the base type, tags of another holder remain), groups (`Join` / `Leave` / `GetMemberCount` / `GetMemberPlayerEntities` / `FindAncestorGroup`) and `player_group_count_condition_component` (counting an ancestor group, at least one / nobody, the count of `ChangedEvent`). Results are in the output log under `[TEST] PlayerSystem`.
-- `player_attach_component`, MotionKit, `FindOwningPlayer`, PlayerBody and the signals of `player_group_component` (`Targets`, `LeaveOthers`) are not checked by this test. `FindOwningPlayer` is used by `_Test/LoadoutSystemTest/`.
+- `player_attach_component`, the motion components, `FindOwningPlayer`, PlayerBody and the signals of `player_group_component` (`Targets`, `LeaveOthers`) are not checked by this test. `FindOwningPlayer` is used by `_Test/LoadoutSystemTest/`.
 - Samples: `_Samples/ScopeSample/` (what `FindScopedComponent[player_manager_component]` finds). For how to use `player_view_set`, see `_Samples/AbilitySample/`, `_Samples/WidgetSample/` (also `SendToPlayer`), `_Samples/InputSampleExperimentalKit/` and `_Samples/VirtualPointerSampleExperimentalKit/`. Samples whose name ends in `ExperimentalKit` are distributed only to projects with "include experimental" turned on in VerseShare.

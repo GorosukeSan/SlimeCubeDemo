@@ -1,7 +1,7 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Fortnite.com/Game }
-using { ActivationSystem.TooltipKit }
+using { Library.ActivationSystem.TooltipKit }
 
 # Signal that a round started (a subclass of activated_event, so parts waiting for activation start on it)
 # Direction: from the Targets of activate_on_round_component (its entity when empty) downward (SendDown)

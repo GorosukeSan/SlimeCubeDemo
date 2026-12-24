@@ -1,7 +1,7 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
-using { SceneGraphSystem.TooltipKit }
+using { Library.SceneGraphSystem.TooltipKit }
 
 # Role: puts the direct children of this entity back to the parent-relative positions they had at start, for a short while after start.
 #   Why: when an entity made from a prefab is moved in the frame it was added to the scene, only the entity itself moves and the children

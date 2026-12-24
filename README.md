@@ -21,8 +21,9 @@ LevelEditor/   level editor, its settings and the maps (see below)
 Docs/images/   screenshots for this README
 Content/
   VerseCode/
-    Library/   shared Scene Graph components
-    Imp/       this game's implementation, split into Systems
+    Library/   the foundation (players, signals, conditions, widgets, input ...)
+    Package/   features chosen one by one (characters, movers, pickups ...); they never refer to each other
+    Impl/      this game, split into Systems, and the wiring between packages
     SKILL.md   short design notes for working in this code
   VerseAsset/  meshes, materials, textures and UI assets used from Verse
   VersePrefab/ prefabs of the game
@@ -203,12 +204,12 @@ The other targets still work: `--target level` writes the blocks straight into t
 
 The lobby menu has tabs: **Stages** (the courses), **Collection** and **Tag**.
 
-- **Tabs.** A tab is any component that implements `ui_menu_tab` (`Imp/UiSystem/UiMenuTab.verse`) and sits on the lobby entity or one of its direct children. The menu (`map_select_component`) finds them and builds the tab bar, so adding a tab needs no change to the menu.
-- **Collection.** The generic part is the Library's `CollectionSystem`: `collection_component` (the collection), `collection_entry_component` + `card_info_component` (one entry), `collection_grant_component` (unlocks an entry when an activation signal arrives) and the abstract `collection_store_component` (where unlocks are kept). Here every item's effect prefab carries a grant, so **picking an item up unlocks it**; the Collection tab (`map_select_collection_tab_component`) shows names, pictures, descriptions and how long each effect lasts, and `???` for what you have not found.
-- **Save data.** Everything saved lives in one place, `Imp/SaveSystem/SaveData.verse` (`save_data`): collection unlocks and best times. It is deliberately not in the Library. Two rules matter once an island is published: **never remove or change a member of `save_data`, only add new ones**, and **touch it only through the functions in that file, which check `Player.IsActive[]`**.
+- **Tabs.** A tab is any component that implements `ui_menu_tab` (`Impl/UiSystem/UiMenuTab.verse`) and sits on the lobby entity or one of its direct children. The menu (`map_select_component`) finds them and builds the tab bar, so adding a tab needs no change to the menu.
+- **Collection.** The generic part is the package `CollectionSystem`: `collection_component` (the collection), `collection_entry_component` + `card_info_component` (one entry), `collection_grant_component` (unlocks an entry when an activation signal arrives) and the abstract `collection_store_component` (where unlocks are kept). Here every item's effect prefab carries a grant, so **picking an item up unlocks it**; the Collection tab (`map_select_collection_tab_component`) shows names, pictures, descriptions and how long each effect lasts, and `???` for what you have not found.
+- **Save data.** Everything saved lives in one place, `Impl/SaveSystem/SaveData.verse` (`save_data`): collection unlocks and best times. It is deliberately not in Library or Package. Two rules matter once an island is published: **never remove or change a member of `save_data`, only add new ones**, and **touch it only through the functions in that file, which check `Player.IsActive[]`**.
 - **Game modes.** A map with `"mode": "<name>"` in its JSON stays off the Stages tab; a `map_select_mode_tab_component` with the same `Mode` offers it on its own tab. **Tag** is the first (a trial): `flow_tag_mode_component` on the game root picks who is IT, passes it on touch, counts down 60 seconds and sends everyone back to the lobby.
-- **Missions.** A stage can carry extra goals that are checked at the clear and remembered in the save data: `"mission_ids"`, `"mission_kinds"` and `"mission_values"` in the map JSON (three lists of the same length). Kinds: `time` (clear within *value* seconds), `no_respawn` (never sent back), `no_items` (no item picked up), `items` (at least *value* items). They are listed at the start of a run and at the clear, and the stage list shows a star per mission. Never change an id after release. To add a kind, extend `Imp/CourseSystem/CourseMission.verse`.
-- **Tag.** The Tag tab offers a rule and a level before you play. Rules: **Classic** (one IT; a touch passes it on; whoever is IT at the end loses), **Spread** (everyone IT touches becomes IT too; stay free until the time is up) and **Knockout** (whoever IT touches is out: an NPC vanishes, a player returns to the lobby). Levels: **Easy** (two slow NPCs), **Normal** (three), **Hard** (five quick ones that cut you off). Size: **Group** or **1 on 1** (just you and one NPC). Start: **Random**, **Chase** (you start as IT) or **Run** (an NPC starts as IT). Playing alone, NPCs join by themselves; with two or more players they stay out unless switched on from the menu that opens when you hold Secondary. Each NPC has a character made of one or two traits (`flow_tag_trait`: Pure, Tricky, Challenger, Team, Coward, Sleepy); the cast is the `TagCast` table in `Imp/FlowSystem/FlowTagModeComponent.verse`. The NPC body is the prefab `PF_TagBot`: a black cube with a glowing core you can see inside (material `M_TagBot`; red core `M_TagBotIt` while it is IT). The choices on the tab are data on `map_select_mode_tab_component` (`OptionGroups` / `OptionNames` / `OptionGroupOf` / `OptionDefaults` / `OptionHints`), so another mode can offer its own.
+- **Missions.** A stage can carry extra goals that are checked at the clear and remembered in the save data: `"mission_ids"`, `"mission_kinds"` and `"mission_values"` in the map JSON (three lists of the same length). Kinds: `time` (clear within *value* seconds), `no_respawn` (never sent back), `no_items` (no item picked up), `items` (at least *value* items). They are listed at the start of a run and at the clear, and the stage list shows a star per mission. Never change an id after release. To add a kind, extend `Impl/CourseSystem/CourseMission.verse`.
+- **Tag.** The Tag tab offers a rule and a level before you play. Rules: **Classic** (one IT; a touch passes it on; whoever is IT at the end loses), **Spread** (everyone IT touches becomes IT too; stay free until the time is up) and **Knockout** (whoever IT touches is out: an NPC vanishes, a player returns to the lobby). Levels: **Easy** (two slow NPCs), **Normal** (three), **Hard** (five quick ones that cut you off). Size: **Group** or **1 on 1** (just you and one NPC). Start: **Random**, **Chase** (you start as IT) or **Run** (an NPC starts as IT). Playing alone, NPCs join by themselves; with two or more players they stay out unless switched on from the menu that opens when you hold Secondary. Each NPC has a character made of one or two traits (`flow_tag_trait`: Pure, Tricky, Challenger, Team, Coward, Sleepy); the cast is the `TagCast` table in `Impl/FlowSystem/FlowTagModeComponent.verse`. The NPC body is the prefab `PF_TagBot`: a black cube with a glowing core you can see inside (material `M_TagBot`; red core `M_TagBotIt` while it is IT). The choices on the tab are data on `map_select_mode_tab_component` (`OptionGroups` / `OptionNames` / `OptionGroupOf` / `OptionDefaults` / `OptionHints`), so another mode can offer its own.
 - **Leaving a stage.** Hold Secondary (right mouse button / LT): a gauge fills and shakes, and when it is full a menu asks whether to leave.
 - **Sound.** The effects are synthesized (no samples): `VerseAsset/Sound/S_*`, played by `flow_sound_component` on the character through the project's one-shot sound preset. A cue without a sound is silent, so they can be replaced one at a time.
 - **Multiplayer.** Every course can be played by several players at once. Bodies bounce off each other like slime, with a strength that changes every time (`core_player_bump_component`), and a swing rope catches another player if one is in the way of the aim.
@@ -221,7 +222,7 @@ The lobby menu has tabs: **Stages** (the courses), **Collection** and **Tag**.
   `flow_item_use_component` on PF_Character.
 - **Crouch** (Fortnite's crouch button): the cube goes flat (60 cm instead of 110), moves at half speed and falls faster in the air.
   With the Slime effect, crouching on a wall climbs down and crouching on a ceiling drops off.
-  `character_crouch_component` (Library) + `avatar_crouch_look_component` on Char_Look.
+  `character_crouch_component` (CharacterSystem) + `avatar_crouch_look_component` on Char_Look.
 - **The camera reacts to movement**: it trembles and falls back on a dash, sinks on a landing, tilts on a wall kick and falls back at high speed.
   `avatar_camera_feel_component` on Char_Fx (`Strength` 0 turns it off; the amounts are in `AvatarCameraFeelTheme.verse`).
 - **Every run starts with a view down the course**, and leaving a gravity zone turns the view back to where it was (`core_view_turner`).
@@ -237,7 +238,7 @@ The lobby menu has tabs: **Stages** (the courses), **Collection** and **Tag**.
 - **Swing is aimed.** While the Swing effect lasts a reticle sits in the middle of the screen; it turns cyan when the rope would catch
   something. Hold Fire in the air and the rope goes to what the reticle covers (the first solid thing along the view, within range).
   Looking at nothing shoots nothing. Inside a gravity zone with its own camera the rope goes up and ahead as before.
-  The Library's `character_swing_component` (`AimWithView`), the Library's `reticle_hud_component`, `flow_swing_reticle_component`.
+  The `character_swing_component` of CharacterSystem (`AimWithView`), the Library's `reticle_hud_component`, `flow_swing_reticle_component`.
   The reticle lights up only in the air (the rope cannot be shot from the ground). Landing does not let go of the rope: it stays out until
   Fire is released, and on the ground it works as a leash. The swing also has rope length settings that are off by default:
   `AutoReel`, `ExtendAction`, `ReelAction`, `ReelCmPerSecond`.
@@ -276,9 +277,9 @@ An effect prefab is one entity with these components:
 
 | Component | What it decides |
 |---|---|
-| `pickup_effect_component` (Library, PickupSystem) | How long it lasts and how it stacks: `DurationSeconds` (0 = until the run ends), `EffectId`, `StackMode` (`Extend` / `Refresh` / `Stack`), `Instant` |
+| `pickup_effect_component` (PickupSystem) | How long it lasts and how it stacks: `DurationSeconds` (0 = until the run ends), `EffectId`, `StackMode` (`Extend` / `Refresh` / `Stack`), `Instant` |
 | One or more effect parts (below) | What actually changes while the effect is active |
-| `card_info_component` (Library, WidgetSystem CardKit) | How it is shown: `Title`, `Description`, `Thumbnail`, `Badge`, `AccentColor` |
+| `card_info_component` (WidgetSystem) | How it is shown: `Title`, `Description`, `Thumbnail`, `Badge`, `AccentColor` |
 
 Effect parts you can combine:
 
@@ -288,7 +289,7 @@ Effect parts you can combine:
 | `character_action_cell_grant_component` | Action cells: `Action` (`AirJump` / `Boost` / `WallKick`), `Cells`, `RefillOnLanding` |
 | `character_move_grant_component` | Extra moves: `ExtraAirJumps`, `GrantsDash`, `GrantsCling` |
 | `pickup_stage_signal_component` | Sends a signal to the map, e.g. reveal hidden platforms of a `Group` |
-| `orb_time_bonus_component`, `orb_checkpoint_here_component`, `orb_light_effect_component` | This game's own effects (in `Imp/OrbSystem`) |
+| `orb_time_bonus_component`, `orb_checkpoint_here_component`, `orb_light_effect_component` | This game's own effects (in `Impl/OrbSystem`) |
 
 Steps:
 
@@ -300,7 +301,7 @@ Steps:
 
 To give players an effect from the start of a map without an orb, list effect prefab paths in the map JSON's `default_items`.
 
-If none of the parts does what you need, write a new effect component in `Content/VerseCode/Imp/OrbSystem/` (the existing `orb_*_component` files are short examples: they react to the effect starting and ending) and add it to your effect prefab. See [`Content/VerseCode/SKILL.md`](Content/VerseCode/SKILL.md) for the design rules.
+If none of the parts does what you need, write a new effect component in `Content/VerseCode/Impl/OrbSystem/` (the existing `orb_*_component` files are short examples: they react to the effect starting and ending) and add it to your effect prefab. See [`Content/VerseCode/SKILL.md`](Content/VerseCode/SKILL.md) for the design rules.
 
 ## Changing the abilities
 
@@ -313,7 +314,7 @@ If none of the parts does what you need, write a new effect component in `Conten
 | `character_jump_component` | Jumping: `JumpSpeedCmPerSecond`, `AirJumps`, `CoyoteSeconds`, `BufferSeconds`, wall kick speeds |
 | `character_dash_component` | Dash / boost: `DashSpeedCmPerSecond`, `DurationSeconds`, `CooldownSeconds`, `AirDashes`. `RequiresGrant` is on, so dashing only works while an item grants it |
 | `character_cling_component` | Clinging to walls and ceilings (the Slime orb or a slime block allows it) |
-| `character_wall_slide_component` (Library, MoveKit) | Wall slide: while pushing into a wall in the air, the fall slows down as if holding on. `Condition` (`Always` / `WallKickAvailable` / `ClingGranted` / `WallKickOrCling`), `SlideGravityScale`, `MaxSlideSpeedCmPerSecond`, `ContactGraceSeconds` |
+| `character_wall_slide_component` (CharacterSystem) | Wall slide: while pushing into a wall in the air, the fall slows down as if holding on. `Condition` (`Always` / `WallKickAvailable` / `ClingGranted` / `WallKickOrCling`), `SlideGravityScale`, `MaxSlideSpeedCmPerSecond`, `ContactGraceSeconds` |
 | `core_swing_component` (this game's) | Rope swing, usable while the Swing orb's effect lasts: `RangeCm`, `MinRopeCm`, `AimAhead`, `PumpCmPerSecondSquared`, `ReleaseBoostCmPerSecond`, `MaxSpeedCmPerSecond`, `PlayerAimDot`, `PlayerTugRatio` |
 | `core_player_bump_component` (this game's) | Players bouncing off each other: `TouchDistanceCm`, `MinBounceCmPerSecond`, `MaxBounceCmPerSecond`, `LiftRatio`, `CooldownSeconds` |
 

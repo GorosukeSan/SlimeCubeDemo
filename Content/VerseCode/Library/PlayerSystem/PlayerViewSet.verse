@@ -1,7 +1,7 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
-using { ActivationSystem }
-using { SceneGraphSystem }
+using { Library.ActivationSystem }
+using { Library.SceneGraphSystem }
 
 # Wrapper that passes a notification between the views of the same player
 # Direction: downward from the slot's entity (SendDown). Sent with player_view_set.SendToPlayer

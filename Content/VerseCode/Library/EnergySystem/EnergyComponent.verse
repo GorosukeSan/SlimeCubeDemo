@@ -1,7 +1,7 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
-using { SceneGraphSystem }
-using { EnergySystem.TooltipKit }
+using { Library.SceneGraphSystem }
+using { Library.EnergySystem.TooltipKit }
 
 # Notification that the energy amount changed
 # Direction: from the energy_component's entity upward (SendUp). Sent only when the amount differs from the last notified one (after a Spend[], sent after physics in the same frame (TickEvents.PostPhysics))

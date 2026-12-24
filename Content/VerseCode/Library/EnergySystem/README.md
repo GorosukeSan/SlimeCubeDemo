@@ -1,13 +1,13 @@
 # EnergySystem
 
-A System that holds the amount of "energy" used by abilities and items. `energy_component` holds the amount and notifies upward when it is consumed or restored. There is also an ability that restores energy (RestoreKit's `energy_restore_ability_component`). To refill on a checkpoint, use CheckpointSystem's EnergyKit (`checkpoint_energy_refill_component`) (EnergySystem knows nothing about checkpoints).
+A System that holds the amount of "energy" used by abilities and items. `energy_component` holds the amount and notifies upward when it is consumed or restored. There is also an ability that restores energy (`energy_restore_ability_component`). To refill on a checkpoint, use CheckpointSystem (`checkpoint_energy_refill_component`) (EnergySystem knows nothing about checkpoints).
 
 ## Placement
 
 | component | Where to place | What it does |
 |---|---|---|
 | `energy_component` | the entity of the ability or item that uses energy, or a child of it. Place one at the root of a loadout or custom character and every part inside shares the same energy. For per-player energy, attach it at run time to the player (the agent's entity) | holds the amount (starts full with `StartFull`, otherwise at 0). Sends `energy_changed_event` upward when the amount changes |
-| `energy_restore_ability_component` (RestoreKit) | the ability's entity. How it is granted is chosen by a component on the same entity (AbilitySystem / ItemSystem) | when a granted player presses `RestoreAction`, restores `RestoreAmount` to that player's energy (`FindRestoreTarget`). As an item, consumes one |
+| `energy_restore_ability_component` | the ability's entity. How it is granted is chosen by a component on the same entity (AbilitySystem / ItemSystem) | when a granted player presses `RestoreAction`, restores `RestoreAmount` to that player's energy (`FindRestoreTarget`). As an item, consumes one |
 
 How to grant `energy_restore_ability_component`:
 - As an item (while equipped; using it consumes one) → place it on the item's entity together with `item_component`, `item_holder_component` and `ability_grant_item_component`. Add `basic_stackable_component` to hold several.
@@ -69,7 +69,7 @@ energy_component<public> := class<final_super>(component):
 (InEntity:entity).FindEnergyFor<public>(Agent:agent)<decides><transacts>:energy_component  # FindEnergy, else the Agent itself
 (InEntity:entity).FindEnergyAbove<public>()<decides><transacts>:energy_component           # FindEnergy, else the ancestors (nearest first)
 
-# RestoreKit
+# Energy restore ability
 energy_restore_failed_event<public> := class(scene_event):
     Ability<public>:energy_restore_ability_component
     Agent<public>:agent
@@ -102,11 +102,3 @@ energy_restore_ability_component<public> := class<final_super>(ability_component
 ## Verifying
 - Test: `energy_system_test_component` in `_Test/EnergySystemTest/`. Place one entity with `player_manager_component` and one with only `energy_system_test_component` (the `energy_component` and the ability are created by the test as children at run time). It checks `energy_component` changes and clamping, `Spend[]` (the amount is rolled back on failure; the notification arrives once after physics), `SetAmount`, `StartFull`, `SetMax`, the notifications (`ChangedEvent` and `energy_changed_event`'s `Amount` / `Delta`), `FindEnergy` / `FindEnergyFor`, and `energy_restore_ability_component`'s `TryRestoreFor`, `FailedEvent` / `RestoredEvent` and `Grant` / `Revoke` from code. It temporarily attaches an `energy_component` to the player (the agent's entity) and removes it afterwards. At the end, when the log says "press the fire button", press the fire button within 20 seconds (otherwise only that item is `[FAIL]`). Results go to the output log as `[TEST] EnergySystem`.
 - There is no sample (`_Samples/`).
-
-## Migration notes (2026-11-08)
-| Old | New |
-|---|---|
-| `energy_component.TryConsume(Amount):logic` | `Spend[Amount]` (`<decides><transacts>`). Write `if (Energy.Spend[X]):`. If you need a logic, `logic{Energy.Spend[X]}`. Notifies after physics in the same frame |
-| `energy_changed_event{Energy}` | `energy_changed_event{Energy; Amount; Delta}` (fields added only. Readers keep working. Nobody is expected to construct it) |
-| (none) | `energy_component.SetAmount(Value)`, `@editable StartFull` (default true = starts full as before) |
-| `energy_restore_failed_event.Sender` | `energy_restore_failed_event.Ability` (sender field names unified across the Library; events sent from an ability use `Ability`) |

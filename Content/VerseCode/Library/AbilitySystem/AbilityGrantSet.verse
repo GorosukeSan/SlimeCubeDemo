@@ -1,7 +1,7 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
-using { PlayerSystem }
-using { SceneGraphSystem }
+using { Library.PlayerSystem }
+using { Library.SceneGraphSystem }
 
 # Role: a part used by grant components. Remembers the players it granted and calls Grant / Revoke on every ability of the Owner entity (never touches grants made by other granters)
 ability_grant_set<internal> := class<unique>:

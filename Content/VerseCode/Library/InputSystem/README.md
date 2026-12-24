@@ -1,18 +1,18 @@
 # InputSystem
 
-A System that handles player input. It has functions for awaiting input from abilities and views (InputHelpers), `player_input_component` (InputKit) that notifies the whole zone of a press, and `player_ready_component` (ReadyKit) that holds each player's "ready" state.
+A System that handles player input. It has functions for awaiting input from abilities and views (InputHelpers), `player_input_component` that notifies the whole zone of a press, and `player_ready_component` that holds each player's "ready" state.
 
-Dependency direction: the top level of InputSystem (InputHelpers) does not depend on any other System of the Library (it is the foundation used by the abilities of other Systems, etc.). InputKit depends on PlayerSystem and SceneGraphSystem; ReadyKit depends on InputKit, PlayerSystem, SceneGraphSystem and ConditionSystem. The top level does not depend on the Kits.
+Dependency direction: the top level of InputSystem (InputHelpers) does not depend on any other System of the Library (it is the foundation used by the abilities of other Systems, etc.). The input components depend on PlayerSystem and SceneGraphSystem; the ready-up components depend on the input components, PlayerSystem, SceneGraphSystem and ConditionSystem. The top level does not depend on the Kits.
 
 ## Placement
 
 | component | Where to place | What it does |
 |---|---|---|
-| `player_input_component` (InputKit) | wherever the activation signal arrives (for the game flow, the node's entity or a descendant). Any number per entity | while active, adds `InputMapping` to every player and sends `player_input_triggered_event` to the whole zone when `InputAction` is pressed |
-| `player_input_view_component` (InputKit) | created at runtime by `player_input_component` under the slot (not placed in the editor) | one player's key mapping and the notification when pressed (added once the player's input is available) |
-| `player_ready_component` (ReadyKit) | wherever the activation signal arrives. Place one `player_input_component` on the same entity (the press action is its `InputAction`) | while active, every time the `player_input_component` on the same entity is pressed, toggles the presser's "ready" state and sends `player_ready_changed_event` to the whole zone. On deactivation everyone's ready state is cleared |
-| `player_ready_view_component` (ReadyKit) | created at runtime by `player_ready_component` under the slot (not placed in the editor) | one player's "ready" state and attaching / removing `player_ready_tag` |
-| `all_players_ready_condition_component` (ReadyKit) | directly under the entity of `game_transition_component` or `condition_all` / `condition_any` | satisfied when there is at least one participant and everyone is "ready" |
+| `player_input_component` | wherever the activation signal arrives (for the game flow, the node's entity or a descendant). Any number per entity | while active, adds `InputMapping` to every player and sends `player_input_triggered_event` to the whole zone when `InputAction` is pressed |
+| `player_input_view_component` | created at runtime by `player_input_component` under the slot (not placed in the editor) | one player's key mapping and the notification when pressed (added once the player's input is available) |
+| `player_ready_component` | wherever the activation signal arrives. Place one `player_input_component` on the same entity (the press action is its `InputAction`) | while active, every time the `player_input_component` on the same entity is pressed, toggles the presser's "ready" state and sends `player_ready_changed_event` to the whole zone. On deactivation everyone's ready state is cleared |
+| `player_ready_view_component` | created at runtime by `player_ready_component` under the slot (not placed in the editor) | one player's "ready" state and attaching / removing `player_ready_tag` |
+| `all_players_ready_condition_component` | directly under the entity of `game_transition_component` or `condition_all` / `condition_any` | satisfied when there is at least one participant and everyone is "ready" |
 
 Example: "when everyone has pressed E, go to the next node"
 ```
@@ -29,7 +29,7 @@ Place one `player_manager_component` (PlayerSystem) somewhere in the zone (or th
 - `player_ready_component.ActiveOnBegin : logic = false` — when on, accepts "ready" from the start of the simulation. When off, from the activation signal until the deactivation signal.
 
 ## Events
-- `player_input_triggered_event` (InputKit. scene_event, SendScoped: the whole zone; the whole world when there is no zone): `Input : player_input_component`, `Agent : agent`, `Action : input_action(logic)`. Sent by `player_input_component`; received by components that watch for presses. To watch only the presses of one component, filter by `Input` or Subscribe to `TriggeredEvent`. Not consumed.
+- `player_input_triggered_event` (the input components. scene_event, SendScoped: the whole zone; the whole world when there is no zone): `Input : player_input_component`, `Agent : agent`, `Action : input_action(logic)`. Sent by `player_input_component`; received by components that watch for presses. To watch only the presses of one component, filter by `Input` or Subscribe to `TriggeredEvent`. Not consumed.
 - `player_ready_changed_event` (scene_event, SendScoped): `PlayerReady : player_ready_component`, `Agent : agent`, `Ready : logic`. Sent by `player_ready_component` (its view); received by `all_players_ready_condition_component`, etc. Not consumed.
 - listenable (cannot be Signaled from outside)
   - `player_input_component.TriggeredEvent : listenable(agent)` — fires with the agent who pressed every time `InputAction` is pressed.
@@ -37,7 +37,7 @@ Place one `player_manager_component` (PlayerSystem) somewhere in the zone (or th
 - Received: `player_input_component` and `player_ready_component` receive `activated_event` / `deactivated_event` (activate / deactivate). `player_ready_component` Subscribes to `player_input_component.TriggeredEvent` on the same entity (not received as a scene event). `all_players_ready_condition_component` receives `player_ready_changed_event` / `player_added_event` / `player_removed_event`.
 
 ## Tags
-- `player_ready_tag` (derived from `player_state_tag`, ReadyKit). Attached through `player_tag_holder` by `player_ready_view_component` when the player becomes "ready"; removed when canceled or when accepting stops (the view disappears). The tag is attached to the player's agent.
+- `player_ready_tag` (derived from `player_state_tag`, the ready-up components). Attached through `player_tag_holder` by `player_ready_view_component` when the player becomes "ready"; removed when canceled or when accepting stops (the view disappears). The tag is attached to the player's agent.
 - Other Systems check with `Agent.HasPlayerTag[player_ready_tag]`.
 
 ## Public API
@@ -49,7 +49,7 @@ Place one `player_manager_component` (PlayerSystem) somewhere in the zone (or th
 (PlayerInput:player_input).AwaitReleased<public>(Action:input_action(logic))<suspends>:void   # awaits EndDetectEvent
 (PlayerInput:player_input).HoldInputMapping<public>(Mapping:input_mapping, RemoveOnEnd:logic)<suspends>:void   # use in a race branch. Never returns
 
-# InputKit
+# Input components
 player_input_triggered_event<public> := class(scene_event):
     Input<public>:player_input_component
     Agent<public>:agent
@@ -68,7 +68,7 @@ player_input_view_component<public> := class<final_super>(component):
     Source<public>:player_input_component
     Player<public>:player
 
-# ReadyKit
+# Ready-up components
 player_ready_changed_event<public> := class(scene_event):
     PlayerReady<public>:player_ready_component
     Agent<public>:agent
@@ -113,9 +113,3 @@ all_players_ready_condition_component<public> := class<final_super>(condition_co
 ## Verifying
 - Test: `input_system_test_component` in `_Test/InputSystemTest/`. Place one entity with `player_manager_component` and one entity with this component (the input and ready components are created by the test at runtime). Do not place another `player_ready_component` in the zone (or the world). Start with one player (waits up to 10 s for the join). First, from code, it checks `player_ready_component` (`Activate` / `FindInput` / `SetReady` / `ToggleReady` / `IsReady` / `GetReadyCount` / `ResetAll` / `Deactivate`), `ReadyChangedEvent`, `player_ready_changed_event` and `all_players_ready_condition_component`. Instead of leaving, it detaches the player's slot from the manager and also checks that the detached view's ready state does not stay in the count, that the ready state resets, and that the count is recomputed when the slot is put back (a real leave is checked by a person with two or more players). Next, when the log says "press E", press the E key (RB on gamepad) within 10 s. Checks `TriggeredEvent` and that the press toggles the ready state (only that step fails if you do not press). About 20 s at most. The result is `[TEST] InputSystem` in the output log.
 - Samples: `input_sample_component` in `_Samples/InputSampleExperimentalKit/` (shows the standard input actions one at a time every `StepSeconds` and reports whether they were pressed with `AwaitPressed`, etc.). `_Samples/VirtualPointerSampleExperimentalKit/` (uses the on-screen cursor with `TouchMapping` and `PointerSelect`). Both exist only in projects with "include experimental" turned on. `_Samples/AbilitySample/` (`FindPlayerInput` / `HoldInputMapping` / `AwaitPressed`) and `_Samples/WidgetSample/` (`AwaitPlayerInput` / `HoldInputMapping` / `AwaitPressed`) also serve as usage examples.
-
-## Migration notes (2026-11-08)
-- `player_ready_component.ReadyAction` was removed. The press action is decided solely by `player_input_component.InputAction` on the same entity. If you had `player_ready_component` and `player_input_component` on different entities, put them on the same entity. The ToolTip `ReadyActionToolTip` is gone too.
-- `player_ready_view_component` no longer receives `player_input_triggered_event` (the toggle is done by `player_ready_component` from `TriggeredEvent`).
-- `player_input_triggered_event` moved from the top level of InputSystem to InputKit (so the top level does not depend on the Kits). Code that used it with only `using { InputSystem }` adds `using { InputSystem.InputKit }`.
-- `player_input_triggered_event.Source` → `Input`, `player_ready_changed_event.Source` → `PlayerReady` (the sender field name was unified across the Library; `PlayerReady` because `Source` would clash with `Ready : logic`). The views' `player_input_view_component.Source` / `player_ready_view_component.Source` are not scene_events and stay as they are.

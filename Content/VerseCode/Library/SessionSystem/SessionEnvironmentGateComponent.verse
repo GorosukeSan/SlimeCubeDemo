@@ -1,6 +1,6 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
-using { SessionSystem.TooltipKit }
+using { Library.SessionSystem.TooltipKit }
 
 # Role: keeps this entity (and everything under it) only in the session environments that are turned on, and removes it from the world in the others
 #   For debug content: a debug map, test props, the MCP inbox. Nothing else needs to know; lookups by tag or component simply no longer find it

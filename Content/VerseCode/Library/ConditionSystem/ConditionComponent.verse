@@ -1,5 +1,5 @@
 using { /Verse.org/SceneGraph }
-using { SceneGraphSystem }
+using { Library.SceneGraphSystem }
 
 # Notification that whether a condition is satisfied may have changed
 # Direction: from the condition's entity to the root (SendUp)

@@ -1,7 +1,7 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
-using { SceneGraphSystem }
-using { SessionSystem.TooltipKit }
+using { Library.SceneGraphSystem }
+using { Library.SessionSystem.TooltipKit }
 
 # Which session environment to pretend to be in (session_environment_override_component.Emulate)
 #   Actual: the real one (GetSession().Environment()). Edit / Private / Live: pretend to be in that environment

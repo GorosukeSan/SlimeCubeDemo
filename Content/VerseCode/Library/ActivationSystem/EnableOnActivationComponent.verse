@@ -1,6 +1,6 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
-using { ActivationSystem.TooltipKit }
+using { Library.ActivationSystem.TooltipKit }
 
 # Role: enables on the activation signal (activated_event) and disables on the deactivation signal (deactivated_event) (reversed with Invert). Toggles every component with an enabled state (enableable: meshes, lights, interactables, particles, etc.)
 #   Connects the activation signal to looks and controls, like "show the door when the node is entered" or "turn on the light when the button is pressed"

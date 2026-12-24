@@ -1,10 +1,10 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/UI }
-using { ActivationSystem }
-using { PlayerSystem }
-using { SceneGraphSystem }
-using { WidgetSystem.TooltipKit }
+using { Library.ActivationSystem }
+using { Library.PlayerSystem }
+using { Library.SceneGraphSystem }
+using { Library.WidgetSystem.TooltipKit }
 
 # Whether the on-screen display takes input
 player_widget_mode<public> := enum:
@@ -47,12 +47,12 @@ player_widget_menu_conflict<public> := enum:
 # Role: base class that shows a widget on players' screens while activated. Subclasses write only CreateWidget (builds the widget for one person)
 #   Who sees it is Audience (everyone / people chosen with ShowFor). On an entity that has an owner (inside a CharacterSystem character, etc.), Everyone means "the owner only". Whether it takes input is Mode (Hud / Menu). "People holding the item", "people inside the volume", etc. are chosen with a widget_show_*_component placed on the same entity
 #   A view for one person (widget_view) is passed to CreateWidget. It has the closed notification (HiddenEvent), notifications forwarded by this component (ReceivedEvent), named actions for its buttons (BindAction / AwaitAction) and Close / Focus
-# Placement: not placed directly (place a subclass: MenuKit's choice_menu_component, HudKit's text_hud_component, etc.). Any number per entity
+# Placement: not placed directly (place a subclass: choice_menu_component, text_hud_component, etc.). Any number per entity
 # Parent: where the activation signal arrives (for a game sequence, the node's entity or a descendant)
 # Rounds: always goes through fort_round_manager (there is no setting to turn it off). Shown only during a round (from OnRoundStarted to OnRoundEnded). ActiveOnBegin screens are shown at OnRoundStarted and removed from everyone at OnRoundEnded (no screen is left behind while editing in UEFN). Without a round manager (tests, etc.) it shows at start and can show at any time
 # When: with ActiveOnBegin, from the start. Starts showing on an activation signal (activated_event) or Activate, and removes from everyone on a deactivation signal (deactivated_event) or Deactivate. With Audience = Chosen and an activation signal that knows who triggered it (activated_by_agent_event: interact, volume, the Targets of a menu, etc.), shows to that person (ShowFor)
 # From outside: Activate / Deactivate / ShowFor / HideFor / IsActive / IsShownFor / IsOutsideRound / IsOtherMenuShownFor / CanShowTo / FindView / SendToWidgets / SendToWidgetsFor
-# Filtering: if a widget_audience_filter_component subclass (ShowKit's widget_show_in_group_component, etc.) is on the same entity, shows only to the people it allows
+# Filtering: if a widget_audience_filter_component subclass (widget_show_in_group_component, etc.) is on the same entity, shows only to the people it allows
 # Requirements: only one widget per person per component (calling ShowFor repeatedly still gives one). Mode = Menu is one at a time per person (MenuConflict). One player_manager_component in the area (or world)
 player_widget_component<public> := class<abstract><final_super>(component):
 
@@ -224,7 +224,7 @@ player_widget_component<public> := class<abstract><final_super>(component):
 
 # Base of components that restrict who may see a widget. Every player_widget_component on the same entity shows only to the people this allows (both when showing to everyone and with ShowFor)
 #   Subclasses write AllowsWidgetFor. When the allowed people grow, call ShowFor on the widgets of the same entity; when they shrink, call HideFor (swapping the people shown is the subclass's job)
-# Placement: not placed directly (place a subclass: ShowKit's widget_show_in_group_component, etc.)
+# Placement: not placed directly (place a subclass: widget_show_in_group_component, etc.)
 widget_audience_filter_component<public> := class<abstract><final_super>(component):
     # Succeeds if it may be shown to Agent
     AllowsWidgetFor<public>(Agent:agent)<decides><transacts>:void

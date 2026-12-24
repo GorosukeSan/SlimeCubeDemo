@@ -2,9 +2,9 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /Fortnite.com/Characters }
-using { ActivationSystem }
-using { SceneGraphSystem }
-using { MovementSystem.TooltipKit }
+using { Library.ActivationSystem }
+using { Library.SceneGraphSystem }
+using { Library.MovementSystem.TooltipKit }
 
 # Role: when an activation signal that knows who triggered it arrives (activated_by_agent_event: button, choice menu, volume entrance, etc.), move that person's character to this entity's position (+ OffsetCm) (warp / go to the chosen place)
 #   It moves the character entity's position (ignores collision). A signal that does not know who triggered it does nothing

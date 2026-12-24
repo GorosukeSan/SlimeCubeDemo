@@ -1,17 +1,17 @@
 # ConditionSystem
 
-The System of conditions ("if ..."): the base class `condition_component`, the combinators `condition_all` / `condition_any` (GroupKit), and `event_received_condition_component`, satisfied by a received scene_event (EventKit). A condition answers whether it is satisfied and notifies upward when that may have changed. Used by the transitions of the game flow (GameSequenceSystem), ability granting (`ability_grant_condition_component`) and swing multipliers (`swing_modifier_condition_component`).
+The System of conditions ("if ..."): the base class `condition_component`, the combinators `condition_all` / `condition_any`, and `event_received_condition_component`, satisfied by a received scene_event. A condition answers whether it is satisfied and notifies upward when that may have changed. Used by the transitions of the game flow (GameSequenceSystem), ability granting (`ability_grant_condition_component`) and swing multipliers (`swing_modifier_condition_component`).
 
 ## Setup (placement)
 
 | component | Where to place | What it does |
 |---|---|---|
 | a `condition_component` subclass | Directly under the entity of a `game_transition_component` or `condition_all` / `condition_any` (also under an `ability_grant_condition_component` / `swing_modifier_condition_component` entity). Never placed directly (place a subclass) | Answers whether it is satisfied; when that may have changed, sends `condition_changed_event` upward and delivers to `ChangedEvent` |
-| `condition_all_component` (GroupKit) | Same as above | Satisfied when every condition on its direct children is satisfied (satisfied if there are no children) |
-| `condition_any_component` (GroupKit) | Same as above | Satisfied when at least one condition on its direct children is satisfied (not satisfied if there are no children) |
-| `event_received_condition_component` (EventKit) | Same as above. Choose the type to wait for in `EventType` | Once activated (after receiving the activation signal `activated_event`; from the start if no signal comes), satisfied when a scene_event of `EventType` (or a subclass) reaches this entity. Returns on the activation signal or `Reset` |
+| `condition_all_component` | Same as above | Satisfied when every condition on its direct children is satisfied (satisfied if there are no children) |
+| `condition_any_component` | Same as above | Satisfied when at least one condition on its direct children is satisfied (not satisfied if there are no children) |
+| `event_received_condition_component` | Same as above. Choose the type to wait for in `EventType` | Once activated (after receiving the activation signal `activated_event`; from the start if no signal comes), satisfied when a scene_event of `EventType` (or a subclass) reaches this entity. Returns on the activation signal or `Reset` |
 
-Other condition subclasses live in other Systems: `countdown_finished_condition_component` (CountdownSystem), `player_count_condition_component` / `player_group_count_condition_component` (PlayerSystem / ConditionKit), `player_state_condition_component` (PlayerSystem / MotionKit), `interacted_condition_component` (InteractSystem), `player_in_volume_condition_component` (VolumeSystem), `all_players_ready_condition_component` (InputSystem / ReadyKit), `mode_selected_condition_component` (ModeSystem), `schedule_active_condition_component` (ScheduleSystem), `character_motor_condition_component` (CharacterSystem).
+Other condition subclasses live in other Systems: `countdown_finished_condition_component` (CountdownSystem), `player_count_condition_component` / `player_group_count_condition_component` (PlayerSystem), `player_state_condition_component` (PlayerSystem), `interacted_condition_component` (InteractSystem), `player_in_volume_condition_component` (VolumeSystem), `all_players_ready_condition_component` (InputSystem), `mode_selected_condition_component` (ModeSystem), `schedule_active_condition_component` (ScheduleSystem), `character_motor_condition_component` (CharacterSystem).
 
 Example: "advance when there are 2 or more players and either the button was pressed or someone entered"
 ```
@@ -46,11 +46,11 @@ condition_component<public> := class<abstract><final_super>(component):
 (InEntity:entity).AreChildConditionsSatisfied<public>()<decides><transacts>:void    # Succeeds if every direct child condition is satisfied. Succeeds with no children
 (InEntity:entity).IsAnyChildConditionSatisfied<public>()<decides><transacts>:void   # Succeeds if at least one is satisfied. Fails with no children
 
-# GroupKit
+# All / any conditions
 condition_all_component<public> := class<final_super>(condition_component):
 condition_any_component<public> := class<final_super>(condition_component):
 
-# EventKit
+# Received events
 no_scene_event<public> := class(scene_event):                 # Default of EventType. Never sent by anyone
 event_received_condition_component<public> := class<final_super>(condition_component):
     EventType<public>:subtype(scene_event)                    # Type to wait for (subclasses match too)

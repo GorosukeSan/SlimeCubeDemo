@@ -1,8 +1,8 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
-using { ActivationSystem }
-using { SceneGraphSystem }
-using { PlayerSystem.TooltipKit }
+using { Library.ActivationSystem }
+using { Library.SceneGraphSystem }
+using { Library.PlayerSystem.TooltipKit }
 
 # Notification that a player joined the group
 # Direction: downward from the player_group_component's entity (SendDown)

@@ -2,9 +2,9 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /Fortnite.com/Characters }
-using { ActivationSystem }
-using { SceneGraphSystem }
-using { PlayerSystem.TooltipKit }
+using { Library.ActivationSystem }
+using { Library.SceneGraphSystem }
+using { Library.PlayerSystem.TooltipKit }
 
 # Whom an entity attached to a player is shown to
 player_attach_visibility<public> := enum:

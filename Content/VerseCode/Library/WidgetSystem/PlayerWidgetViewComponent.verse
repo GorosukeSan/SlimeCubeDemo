@@ -1,8 +1,8 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/UI }
-using { PlayerSystem }
-using { SceneGraphSystem }
+using { Library.PlayerSystem }
+using { Library.SceneGraphSystem }
 
 # Role: adds a widget to one person's screen and removes it when it goes away (then sends widget_view's HiddenEvent). Passes notifications from the creator (player_view_source_event) and from the same person's other views (player_event) to widget_view.ReceivedEvent
 #   With Mode = Menu, avoids overlapping the same person's other menus (Owner's MenuConflict). Other menus are looked up among the views under the same slot

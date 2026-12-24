@@ -1,0 +1,5 @@
+CheckpointCategory<public><localizes>:message = "Checkpoint"
+CheckpointWidthToolTip<public><localizes>:message = "The width of the platform along Forward (centimeters). Match the mesh size."
+CheckpointDepthToolTip<public><localizes>:message = "The width of the platform along Left (centimeters). Match the mesh size."
+CheckpointThicknessToolTip<public><localizes>:message = "The thickness of the platform (centimeters). Match the mesh size."
+CheckpointApproachToolTip<public><localizes>:message = "Players moving upward from within this distance (centimeters) right below the platform are passed onto the platform."

@@ -1,8 +1,8 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Itemization }
-using { SceneGraphSystem }
-using { ItemSystem.TooltipKit }
+using { Library.SceneGraphSystem }
+using { Library.ItemSystem.TooltipKit }
 
 # Who counts as the "holder" of the item
 item_holder_rule<public> := enum:

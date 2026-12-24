@@ -1,6 +1,6 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
-using { SceneGraphSystem }
+using { Library.SceneGraphSystem }
 
 # Decides "whose is it" from the entity tree.
 # An entity placed under a player's slot (the entity of a player_slot_component) belongs to that player (it has an owner).

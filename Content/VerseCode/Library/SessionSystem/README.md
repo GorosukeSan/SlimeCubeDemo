@@ -52,11 +52,8 @@ Code that needs the environment asks through `GetSessionEnvironment` / `IsEditSe
 - The gate reads the environment once, at the start of the simulation. Restart the session after changing `Emulate`.
 - ⚠ Unverified: other components of a gated entity may already have begun (`OnBeginSimulation`) before the gate removes it; they get `OnEndSimulation` right after. Code that must never run outside Edit, not even for a moment, should also check `IsEditSession` itself.
 - ⚠ Unverified: whether a level entity removed by the gate comes back on a round reset (if it does, its gate removes it again).
-- ⚠ Unverified: how Private and Live are reported on a real playtest / the published island (only Edit has been seen). The API is `(Session:session).Environment()<transacts>` (`@available {MinUploadedAtFNVersion := 3800}`).
+- ⚠ Unverified: how Private and Live are reported on a real playtest / the published island (only Edit has been seen).
 
 ## Verifying
 - `_Test/SessionSystemTest` (`session_system_test_component`): place it anywhere and start a session from UEFN. It builds scopes at runtime, emulates Live and Actual, and checks the gate removing and keeping entities.
 - To see the real content per environment, place `session_environment_override_component` with `Emulate = Private` or `Live` and restart the session.
-
-## Changelog
-- 1.0.0 (2026-11-11): first version.

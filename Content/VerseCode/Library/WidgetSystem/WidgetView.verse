@@ -3,7 +3,7 @@ using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/UI }
 using { /Fortnite.com/UI }
 
-# The action name the menus of MenuKit bind their close button with (starts with "__" so it cannot collide with an item's ID)
+# The action name the menus of the menu components bind their close button with (starts with "__" so it cannot collide with an item's ID)
 WidgetCloseActionId<public>:string = "__close"
 
 # What a bound button stands for, delivered when this person triggers it (AwaitAction / ActionEvent)
@@ -48,7 +48,7 @@ widget_view<public> := class<internal>:
     SimulatedPointerEventInternal<private><final>:event(tuple(float, float, logic)) = event(tuple(float, float, logic)){}
 
     # A pointer simulated from code (screen ratio X, Y (top-left 0,0 to bottom-right 1,1), whether pressed). Delivered by SimulatePointer
-    #   PointerKit's RunCardPointerPress treats it the same as a Virtual Pointer press (so pointer-driven screens can be tried without a mouse: tests, remote tools)
+    #   RunCardPointerPress treats it the same as a Virtual Pointer press (so pointer-driven screens can be tried without a mouse: tests, remote tools)
     SimulatedPointerEvent<public><final>:listenable(tuple(float, float, logic)) = MakeProxyListenable(SimulatedPointerEventInternal)
 
     # Simulate a pointer (X, Y are screen ratios; Down true = pressed, false = released). Does nothing if not on screen
@@ -265,7 +265,7 @@ widget_action_binding<internal> := class<unique><internal>:
             View.Dispatch(Self, 0)
 
     # A Verse event fired (no payload)
-    OnFired<internal>(Unused:tuple()):void =
+    OnFired<internal>():void =
         View.Dispatch(Self, 0)
 
     # A Verse event that carries an int fired

@@ -1,17 +1,17 @@
 # AbilitySystem
 
-The base of the mechanism that grants and revokes "abilities" per player. The abilities themselves live in each System as `ability_component` subclasses; who gets them and when is decided by a grant component (GrantKit) on the same entity or by code. The ability side knows nothing about how it is granted.
+The base of the mechanism that grants and revokes "abilities" per player. The abilities themselves live in each System as `ability_component` subclasses; who gets them and when is decided by a grant component on the same entity or by code. The ability side knows nothing about how it is granted.
 
 ## Placement
 
 | component | Where to place | What it does |
 |---|---|---|
 | an `ability_component` subclass | the ability's entity. Never placed directly (place a subclass). Any number per entity | while granted, runs the subclass's `RunFor` for that player and stops it when revoked |
-| `ability_grant_players_component` (GrantKit) | the same entity as the ability | grants every ability on the same entity to every player in the scope (including late joiners). Revokes from players who leave. On an entity with an owner, grants only to the owner |
-| `ability_grant_item_component` (GrantKit) | the item's entity (the same entity as `item_component`, `item_holder_component` and the ability) | grants to the item's holder (decided by `item_holder_component`) and revokes when it is dropped |
-| `ability_grant_condition_component` (GrantKit) | the same entity as the ability, with one condition as a direct child | grants to every player in the scope (or the owner on an entity with an owner) while the condition holds. Revokes when it no longer holds |
+| `ability_grant_players_component` | the same entity as the ability | grants every ability on the same entity to every player in the scope (including late joiners). Revokes from players who leave. On an entity with an owner, grants only to the owner |
+| `ability_grant_item_component` | the item's entity (the same entity as `item_component`, `item_holder_component` and the ability) | grants to the item's holder (decided by `item_holder_component`) and revokes when it is dropped |
+| `ability_grant_condition_component` | the same entity as the ability, with one condition as a direct child | grants to every player in the scope (or the owner on an entity with an owner) while the condition holds. Revokes when it no longer holds |
 
-Ability subclasses: `swing_ability_component` (SwingSystem), `jetpack_ability_component` (JetpackSystem), `hover_ability_component` (HoverSystem), `gravity_point_ability_component` (GravitySystem), `energy_restore_ability_component` (EnergySystem / RestoreKit).
+Ability subclasses: `swing_ability_component` (SwingSystem), `jetpack_ability_component` (JetpackSystem), `hover_ability_component` (HoverSystem), `gravity_point_ability_component` (GravitySystem), `energy_restore_ability_component` (EnergySystem).
 
 Example: "everyone can swing while in this node. Players with the loadout can hover only while crouching"
 ```
@@ -20,7 +20,7 @@ Node (game_node_component)
 
 Loadout prefab (LoadoutSystem's loadout_component.Prefab)
 └ Hover (hover_ability_component + ability_grant_condition_component)
-  └ Crouching (player_state_condition_component (PlayerSystem / MotionKit), State = Crouching)
+  └ Crouching (player_state_condition_component (PlayerSystem), State = Crouching)
 ```
 Because it is inside the loadout, hover is granted only to the owner.
 To make it an item, attach `item_component`, `item_holder_component` and `ability_grant_item_component` to the ability's entity as well.
@@ -57,7 +57,7 @@ ability_component<public> := class<abstract><final_super>(component):
 
 (InEntity:entity).GetAbilities<public>()<reads>:[]ability_component   # every ability attached to InEntity
 
-# GrantKit
+# Grant components
 ability_grant_players_component<public> := class<final_super>(component):
     GrantOnBegin<public>:logic
     IsGranting<public>()<decides><transacts>:void          # succeeds while granting

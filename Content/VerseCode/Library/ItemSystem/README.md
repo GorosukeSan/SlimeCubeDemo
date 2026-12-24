@@ -8,10 +8,10 @@ A System that connects Fortnite items (entities with `item_component`) to the pa
 |---|---|---|
 | `item_holder_component` | the item's entity (the same entity as `item_component`) | notifies when the holder (whoever `Rule` selects) is attached or removed. Re-checks whenever the equip state or the inventory changes |
 | `item_holder_friend_component` | directly under the item entity carrying `item_holder_component` (an entity with no look; one per type) | while the owner has an item of this type equipped, they also count as the holder of the parent item (when the parent's `Rule` is `Equipped`) |
-| `item_grant_component` (GrantKit) | wherever the activation signal arrives (for the game flow, the node's entity or a descendant) | on activation, grants the child items to every player (only to the owner when placed under one). With `RevokeOnDeactivate`, takes them back on the deactivation signal |
-| `item_grant_entry_component` (GrantKit) | directly under the entity of `item_grant_component` (one per kind) | one kind of item to grant and its count |
-| `exclusive_item_component` (ExclusiveKit) | the item's entity (the same entity as `item_component`) | limits items of the same type to one per player |
-| `item_equip_lock_component` (RuleKit) | the item's entity (the same entity as `item_component`) | prevents unequipping while locked |
+| `item_grant_component` | wherever the activation signal arrives (for the game flow, the node's entity or a descendant) | on activation, grants the child items to every player (only to the owner when placed under one). With `RevokeOnDeactivate`, takes them back on the deactivation signal |
+| `item_grant_entry_component` | directly under the entity of `item_grant_component` (one per kind) | one kind of item to grant and its count |
+| `exclusive_item_component` | the item's entity (the same entity as `item_component`) | limits items of the same type to one per player |
+| `item_equip_lock_component` | the item's entity (the same entity as `item_component`) | prevents unequipping while locked |
 
 Example: "when the node is entered, give everyone one jetpack; take it back when the node is left"
 ```
@@ -81,7 +81,7 @@ item_holder_friend_component<public> := class<final_super>(component):
 (InEntity:entity).BeginItemAbilities<public>(Agent:agent):[]ability_effect   # uses the abilities of fort_item_ability_component
 EndItemAbilities<public>(Effects:[]ability_effect):void
 
-# GrantKit
+# Grant components
 item_grant_pick_mode<public> := enum:
     All
     Random
@@ -103,13 +103,13 @@ item_grant_entry_component<public> := class<final_super>(component):
     Item<public>:concrete_subtype(entity)
     Count<public>:int
 
-# ExclusiveKit
+# Exclusive item component
 item_exclusive_error<public> := class<computes>(add_item_error):
 
 exclusive_item_component<public> := class<final_super>(component):
     ItemType<public>:castable_concrete_subtype(entity)
 
-# RuleKit
+# Equip rules
 item_unequip_locked_error<public> := class<computes>(unequip_item_error):
 
 item_equip_lock_component<public> := class<final_super>(component):

@@ -1,8 +1,8 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
-using { SceneGraphSystem }
-using { GridSystem.TooltipKit }
+using { Library.SceneGraphSystem }
+using { Library.GridSystem.TooltipKit }
 
 # Role: one reservation of a box-shaped region of the grid. Return it with Release (until then, overlapping regions cannot be reserved by others)
 # Creation: created by grid_component.TryReserve (never from outside)

@@ -12,7 +12,7 @@ activated_event<public> := class(scene_event):
 deactivated_event<public> := class(scene_event):
 
 # Notification that an activated part has finished its job (used up, ran to the end). Receivers stop themselves
-# Direction: from the finished part's entity upward (SendUp). Senders: CharacterSystem's CellKit (grant of a single-use action cell), etc.
+# Direction: from the finished part's entity upward (SendUp). Senders: CharacterSystem (grant of a single-use action cell), etc.
 # Receivers: ancestor components that "stop when their contents finish" (PickupSystem's pickup_effect_component ends the effect). Not consumed
 activation_finished_event<public> := class(scene_event):
 

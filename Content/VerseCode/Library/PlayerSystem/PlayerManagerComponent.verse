@@ -1,6 +1,6 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
-using { SceneGraphSystem }
+using { Library.SceneGraphSystem }
 
 # Notification that a player joined and a slot was created
 # Direction: the whole scope (SendScoped; the whole world if there is no scope)
