@@ -13,7 +13,7 @@ A System that gathers everything relying on Fortnite creative devices (`creative
 | `device_score_component` | the entity where the signal arrives (coins, goals, ...) | on the activation signal, uses the score manager device on the `Recipients` |
 | `device_sequence_component` | the entity where the signal arrives | plays the cinematic sequence device on the activation signal and stops it on the deactivation signal |
 | `device_audio_component` | the entity where the signal arrives | plays the audio player device on the activation signal and stops it on the deactivation signal |
-| `schedule_sequence_component` (`Impl/ScheduleSequenceWiring`) | the entity of `schedule_component` (ScheduleSystem) or a descendant | plays the cinematic sequence device while the schedule is Active, aligning to the elapsed time when entering mid-period |
+| `schedule_sequence_component` (`Impl/ScheduleSystem/WireKit`) | the entity of `schedule_component` (ScheduleSystem) or a descendant | plays the cinematic sequence device while the schedule is Active, aligning to the elapsed time when entering mid-period |
 
 Devices placed in the level are chosen through `@editable`. One part selects one device (an array of devices cannot be written through MCP). To use several devices, place one part on each child entity.
 

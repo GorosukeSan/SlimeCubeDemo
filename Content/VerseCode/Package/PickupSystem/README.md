@@ -50,8 +50,8 @@ For "reveal that map's hidden platforms for 10 seconds", put a `pickup_stage_sig
 
 | Who | Parts on the pickup's entity |
 |---|---|
-| Custom character (CharacterSystem) | `character_surface_component` + `pickup_on_surface_component` (`Impl/PickupCharacterWiring`) |
-| Fortnite character (VolumeSystem) | `player_volume_component` + `pickup_on_volume_component` (`Impl/PickupVolumeWiring`) |
+| Custom character (CharacterSystem) | `character_surface_component` + `pickup_on_surface_component` (`Impl/PickupSystem/WireKit`) |
+| Fortnite character (VolumeSystem) | `player_volume_component` + `pickup_on_volume_component` (`Impl/PickupSystem/WireKit`) |
 
 A part of your own subscribes to `AvailableChangedEvent` to know when the pickup can be picked up.
 

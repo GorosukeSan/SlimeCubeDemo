@@ -2,6 +2,9 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature, C: bug fix).
 
+## v0.5.0
+- Only Systems sit directly under `Impl`. The wiring between packages is in the `WireKit` of the System its components are named after (`Impl/PickupSystem/WireKit`). What is placed in the level uses the classes in their new places; if you placed a wiring component in a level of your own, place it again.
+
 ## v0.4.1
 - Removed `avatar_camera_feel_component`, which did nothing any more, from the code and from the character prefab.
 

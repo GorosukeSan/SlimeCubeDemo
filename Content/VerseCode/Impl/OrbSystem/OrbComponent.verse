@@ -5,7 +5,7 @@ using { Library.SceneGraphSystem }
 using { Package.PickupSystem }
 using { VerseAsset.Mesh }
 using { VerseAsset.Material }
-using { PickupCharacterWiring }
+using { PickupSystem.WireKit }
 using { CoreSystem }
 
 # What it does: the game-specific part of an orb placed in a map. It accompanies the pickup_component on the same entity (pick up, grant the effect prefab, hide and restore the visual) and

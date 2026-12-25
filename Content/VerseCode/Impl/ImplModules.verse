@@ -25,14 +25,8 @@ LightingSystem<public> := module {}
 UiSystem<public> := module {}
 # Save data (the only persistable data of the game) and the components that store collection entries, best times and missions into it
 SaveSystem<public> := module {}
-# The wiring between two packages: each folder is needed only while both of its packages are used
-CheckpointSpawnWiring<public> := module {}
-McpCharacterWiring<public> := module {}
-McpCountdownWiring<public> := module {}
-McpGameSequenceWiring<public> := module {}
-McpMoverWiring<public> := module {}
-McpPickupWiring<public> := module {}
-McpSpawnWiring<public> := module {}
-PickupCharacterWiring<public> := module {}
-PickupVolumeWiring<public> := module {}
-ScheduleSequenceWiring<public> := module {}
+# The wiring between packages: <System>/WireKit holds the components of that System that connect it to another one. Delete the files whose packages you do not use
+CheckpointSystem<public> := module {}
+MCPSystem<public> := module {}
+PickupSystem<public> := module {}
+ScheduleSystem<public> := module {}

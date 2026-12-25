@@ -9,10 +9,6 @@ using { Library.MovementSystem }
 using { Package.CharacterSystem }
 using { Package.MCPSystem }
 
-# Descriptions shown in the editor
-McpCategory<localizes>:message = "MCP"
-McpToolsetIdToolTip<localizes>:message = "Name used when several parts of the same toolset are placed. When empty, the toolset name alone reaches it. With a name, toolset@name also reaches only this part."
-
 # Role: Character toolset (destination "character"). Drives a custom character (CharacterSystem's character_motor_component) from MCP
 #   Move input (walk's SetMoveInput), walking in a world direction, jump, dash, teleport, velocity, gravity, side-input style (walk's SetSideStyle), playback of motion JSON (a timetable of inputs / a list of points to pass) and recording
 #   Players are addressed by index (same as core.players). The body is the character_motor_component that player drives (Entity.FindCharacterMotorFor)
@@ -451,7 +447,6 @@ CellActionKey<internal>(Action:character_cell_action)<computes>:string =
         character_cell_action.AirJump => "air_jump"
         character_cell_action.Dash => "dash"
         character_cell_action.WallKick => "wall_kick"
-
 
 MotorStateName<internal>(State:character_motor_state)<computes>:string =
     case (State):

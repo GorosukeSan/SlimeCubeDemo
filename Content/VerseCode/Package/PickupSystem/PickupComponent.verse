@@ -27,8 +27,8 @@ pickup_filter_component<public> := class<abstract><final_super>(component):
 # Role: a pickup (orb). Creates the effect prefab (Effect) for the agent who touches it and gives it to them (a prefab with PickupSystem's pickup_effect_component on the root; created under that agent's slot, owner = the picker)
 #   On pickup, hides the look (meshes on this entity and its descendants) and brings it back after RespawnSeconds (0 means it does not return; Restore or the activate signal brings it back)
 #   How touching is detected is not decided here: whatever notices the touch calls TryPickup(Agent). Ready-made connections (Impl):
-#     Custom character: pickup_on_surface_component (PickupCharacterWiring)
-#     Fortnite character: pickup_on_volume_component (PickupVolumeWiring)
+#     Custom character: pickup_on_surface_component (Impl/PickupSystem/WireKit)
+#     Fortnite character: pickup_on_volume_component (Impl/PickupSystem/WireKit)
 #   Who can pick up: with RequireGroupMember, only members of the nearest ancestor player_group_component (PlayerSystem) group (e.g. players currently playing the map). pickup_filter_component subclasses on the same entity can filter too
 # Placement: attach in the editor to the pickup entity (the look mesh and the parts that detect touching go on the same entity). Give the mesh no collision
 #   To replace the look: change this entity's mesh, or put a look prefab in Visual (created as a child of this entity at start)

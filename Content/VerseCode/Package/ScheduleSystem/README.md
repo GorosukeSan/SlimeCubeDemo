@@ -16,7 +16,7 @@ A System for schedules decided by real time (epoch seconds): 10 minutes from 20:
 
 The conditions, displays and HUD follow the `schedule_component` on their own entity or the nearest ancestor (`schedule_follower`).
 
-To play a Cinematic Sequence device during the period, use `schedule_sequence_component` (`Impl/ScheduleSequenceWiring`), on the `schedule_component` entity or a descendant. It is kept apart because it depends on devices.
+To play a Cinematic Sequence device during the period, use `schedule_sequence_component` (`Impl/ScheduleSystem/WireKit`), on the `schedule_component` entity or a descendant. It is kept apart because it depends on devices.
 
 Example: "a 10-minute event from 20:00 every day"
 ```

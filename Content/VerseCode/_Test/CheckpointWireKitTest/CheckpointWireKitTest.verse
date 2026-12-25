@@ -3,16 +3,16 @@ using { /Verse.org/Simulation }
 using { Library.GridSystem }
 using { Package.CheckpointSystem }
 using { Package.SpawnSystem }
-using { Impl.CheckpointSpawnWiring }
+using { Impl.CheckpointSystem.WireKit }
 using { _Test }
 
 # Role: verification of the wiring CheckpointSystem + SpawnSystem. Checks the level selection of the spawner and the size of the checkpoint that checkpoint_factory_component makes
 # Test level: just one entity with this component. No player needed
-# Result: [TEST] CheckpointSpawnWiring in the output log
-checkpoint_spawn_wiring_test_component<public> := class<final_super>(component):
+# Result: [TEST] CheckpointWireKit in the output log
+checkpoint_wire_kit_test_component<public> := class<final_super>(component):
 
     OnSimulate<override>()<suspends>:void =
-        Results := test_log{Name := "CheckpointSpawnWiring"}
+        Results := test_log{Name := "CheckpointWireKit"}
         TestFactory(Results)
         if (Results.Finish[]) {}
 

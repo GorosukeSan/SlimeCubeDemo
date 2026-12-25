@@ -4,10 +4,6 @@ using { /Verse.org/SpatialMath }
 using { Package.SpawnSystem }
 using { Package.MCPSystem }
 
-# Descriptions shown in the editor
-McpCategory<localizes>:message = "MCP"
-McpToolsetIdToolTip<localizes>:message = "Name used when several parts of the same toolset are placed. When empty, the toolset name alone reaches it. With a name, toolset@name also reaches only this part."
-
 # Role: Spawn toolset (destination "spawn"). Spawns and despawns prefabs through placed spawners (SpawnSystem's spawn_prefab_component and spawner_component), starts and stops them
 #   A spawner is addressed by entity id or mcp_name_component name (the "id" of list). The prefab is the one set on the spawner (Verse cannot create a prefab from a name)
 # Placement: best attached to the same entity as the inbox

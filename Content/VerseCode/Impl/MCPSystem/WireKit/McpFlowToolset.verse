@@ -3,10 +3,6 @@ using { /Verse.org/Simulation }
 using { Package.GameSequenceSystem }
 using { Package.MCPSystem }
 
-# Descriptions shown in the editor
-McpCategory<localizes>:message = "MCP"
-McpToolsetIdToolTip<localizes>:message = "Name used when several parts of the same toolset are placed. When empty, the toolset name alone reaches it. With a name, toolset@name also reaches only this part."
-
 # Role: Flow toolset (destination "flow"). Lists game sequences (GameSequenceSystem's game_sequence_component) and their state; start, stop, restart, jump to a node
 #   A sequence is addressed by entity id or mcp_name_component name (optional when there is only one). A node by entity id / name or by its Order value ("order":1)
 #   Round state is core.round

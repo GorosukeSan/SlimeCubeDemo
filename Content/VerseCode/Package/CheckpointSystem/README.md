@@ -88,7 +88,7 @@ checkpoint_energy_refill_component<public> := class<final_super>(component):
     RefilledEvent<public><final>:listenable(tuple(agent, energy_component))
     TryRefillFor<public>(Agent:agent):logic                     # fills as if stepped on. true when something was filled
 
-# Spawning checkpoints (Impl/CheckpointSpawnWiring)
+# Spawning checkpoints (Impl/CheckpointSystem/WireKit)
 checkpoint_factory_component<public> := class<final_super>(spawn_factory_component):
     Prefab<public>:concrete_subtype(entity)
     CreateSpawned<override>(Area:spawn_area):entity             # returns Prefab with checkpoint_component attached (size = Area.GetSize())
@@ -110,5 +110,5 @@ checkpoint_factory_component<public> := class<final_super>(spawn_factory_compone
   - attach the test component to an entity near a flat floor (the player stays standing on the floor without moving)
 
   It waits for the first player to stand on the floor (up to 10 s) and creates a checkpoint with no look at their feet. It checks the reached notification and `IsStanding`, the left notification when the platform is moved sideways, the reached notification when it is moved back, the left notification when the platform disappears, the aggregation of `checkpoint_presence_component` (standing or not, last reached, and that leaving the later of two overlapping checkpoints still counts as standing on the earlier one), that when two checkpoints are watched together and the one that started first disappears the remaining one keeps checking, and `checkpoint_energy_refill_component` (energy on the same entity, no fill for agents not granted the ability, the energy of the agent who stepped on, `RefilledEvent`). Passing through from below is not checked automatically; a person checks it following the `[HUMAN]` steps in the log. Finishes in a few seconds. The result is `[TEST] CheckpointSystem` in the output log.
-- `checkpoint_spawn_wiring_test_component` in `_Test/CheckpointSpawnWiringTest/` checks the level selection of the spawner and the size of the checkpoint that `checkpoint_factory_component` makes (no player needed).
+- `checkpoint_wire_kit_test_component` in `_Test/CheckpointWireKitTest/` checks the level selection of the spawner and the size of the checkpoint that `checkpoint_factory_component` makes (no player needed).
 - No sample (`_Samples/`).

@@ -19,12 +19,12 @@ Verified against **UEFN v43.00**. MCPSystem version: **1.0.0** (`MCPSystemVersio
 | `SnapshotKit` | `mcp_session_toolset_component` ("session") | top level only |
 | `DebugKit` | `mcp_debug_toolset_component` ("debug") | top level only |
 | `TooltipKit` | descriptions shown in the editor | — |
-| `Impl/McpCharacterWiring` | `mcp_character_toolset_component` ("character") | CharacterSystem |
-| `Impl/McpGameSequenceWiring` | `mcp_flow_toolset_component` ("flow") | GameSequenceSystem |
-| `Impl/McpSpawnWiring` | `mcp_spawn_toolset_component` ("spawn") | SpawnSystem |
-| `Impl/McpPickupWiring` | `mcp_pickup_toolset_component` ("pickup") | PickupSystem |
-| `Impl/McpMoverWiring` | `mcp_mover_toolset_component` ("mover") | MoverSystem |
-| `Impl/McpCountdownWiring` | `mcp_countdown_toolset_component` ("countdown") | CountdownSystem |
+| `Impl/MCPSystem/WireKit` | `mcp_character_toolset_component` ("character") | CharacterSystem |
+| `Impl/MCPSystem/WireKit` | `mcp_flow_toolset_component` ("flow") | GameSequenceSystem |
+| `Impl/MCPSystem/WireKit` | `mcp_spawn_toolset_component` ("spawn") | SpawnSystem |
+| `Impl/MCPSystem/WireKit` | `mcp_pickup_toolset_component` ("pickup") | PickupSystem |
+| `Impl/MCPSystem/WireKit` | `mcp_mover_toolset_component` ("mover") | MoverSystem |
+| `Impl/MCPSystem/WireKit` | `mcp_countdown_toolset_component` ("countdown") | CountdownSystem |
 
 - MCPSystem itself uses only Library. Toolsets for other packages are wiring folders in `Impl/`: install only those whose package you use. No System depends on MCPSystem, so every System works without it.
 - The Python sender (`mcp.py`, `mcpsystem\`) lives outside the Library as a separate package (the MCPSystem package). It is kept apart so that no non-`.verse` file ends up in a UEFN project's Content when the Library is distributed (`VerseToolset.Delete` refuses to remove a folder that contains non-`.verse` files).

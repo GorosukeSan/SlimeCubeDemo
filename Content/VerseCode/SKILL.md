@@ -13,17 +13,18 @@ VerseCode/
   VerseCodeModules.verse   module declarations for Library, Package and Impl
   Library/                 the foundation: players, signals, conditions, widgets, input ... Uses only Library
   Package/                 features chosen one by one: characters, movers, pickups ... Uses only Library, never another package
-  Impl/                    this game, and the wiring between packages (<A><B>Wiring). Uses Library and Package
+  Impl/                    this game, and the wiring between packages. Uses Library and Package
     ImplModules.verse      module declarations for the Systems
     <Name>System/          one mechanism. The central component and its events sit directly inside
       <Name>Kit/           swappable parts and displays
+      WireKit/             components of that System that connect it to another package
       TooltipKit/          descriptions shown in the editor
       <Name>Tags.verse     tags used only by that System
       <Name>Theme.verse    that System's colors, sizes, texts and durations
 ```
 - Library and Package are copies of [uefn-verse-library](https://github.com/GorosukeSan/uefn-verse-library). Even if they lack something, do not rewrite them here: cover it in Impl and pass it on as a request.
 - Does it make sense in another game, without this one's tags, colors and save data? Then it can become a Package. Otherwise it stays in Impl.
-- When two packages have to work together, connect them in `Impl/<A><B>Wiring`. Example: `PickupCharacterWiring` lets a custom character pick things up by touch.
+- When two packages have to work together, connect them in `Impl/<Name>System/WireKit`, where `<Name>` is the package the component is named after. Example: `pickup_on_surface_component` in `Impl/PickupSystem/WireKit` lets a custom character pick things up by touch. Only Systems sit directly under `Impl`.
 - Use assets (meshes, materials, UI) through the `VerseAsset` modules. Write `using` with relative module names (never a path containing an account).
 
 ## Design Approach
@@ -54,7 +55,7 @@ VerseCode/
 
 ## MCPSystem
 - The MCPSystem package lets you send commands to the game in a running session from outside and read the replies. **Adding it is optional**; the game runs without it.
-- Put nothing MCP-related on the game side. Only `Impl/FlowSystem/McpKit/` and the `Mcp*Wiring` folders may `using` MCPSystem. Do not let MCP constrain design or naming (MCP is the side that adapts).
+- Put nothing MCP-related on the game side. Only `Impl/FlowSystem/McpKit/` and `Impl/MCPSystem/WireKit/` may `using` MCPSystem. Do not let MCP constrain design or naming (MCP is the side that adapts).
 - What to place: the inbox `mcp_inbox_component` and the components of the toolsets you use, on one entity. The game-specific entry point is a component implementing `mcp_controllable` (in this game, `flow_mcp_component`).
 - Screens need nothing: place the widget toolset and every screen's named actions become visible and pressable. A press takes the same path as a real click. Write no MCP code in screens.
 - To drive a new feature from MCP, leave the feature untouched and add a tool to McpKit.

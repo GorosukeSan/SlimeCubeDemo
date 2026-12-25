@@ -22,7 +22,7 @@ Content/
   VerseCode/
     Library/   the foundation (players, signals, conditions, widgets, input ...)
     Package/   features chosen one by one (characters, movers, pickups ...); they never refer to each other
-    Impl/      this game, split into Systems, and the wiring between packages
+    Impl/      this game, split into Systems (WireKit inside a System: the wiring between packages)
     SKILL.md   short design notes for working in this code
   VerseAsset/  meshes, materials, textures and UI assets used from Verse
   VersePrefab/ prefabs of the game

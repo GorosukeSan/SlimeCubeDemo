@@ -673,7 +673,7 @@ As of v43.00:
 - Turn `character_input_mapping_component`'s `RemoveOnEnd` on only for mappings dedicated to the custom character (removing a Fortnite mapping disables other controls too).
 - When building a level through MCP: Fortnite's standard `input_action` / `input_mapping` (`Character.Jump`, `TraversalMapping`, etc.) cannot be set as references with MCP's `SetComponentProperty`. Using them as code defaults (`JumpAction = Character.Jump`, etc.) is fine. To use something else, such as putting `TraversalMapping` in `Mapping`, pick it in the editor.
 - Reactions inside a loadout (components under `character_action_trigger_component`, etc.) also receive the activation signal that arrives the frame after the loadout is attached, and the deactivation signal when it is removed (LoadoutSystem).
-- `Character.Move` (Fortnite's movement direction input) is `@experimental` (v43.00 digest). Code using it for `MoveAction` lives in an `...ExperimentalKit` (`_Samples/Platformer2DSampleExperimentalKit` has this form).
+- `Character.Move` (Fortnite's movement direction input) can be used for `MoveAction`. It was `@experimental` up to v43 (`_Samples/Platformer2DSampleExperimentalKit` uses it).
 - `CameraExperimentalKit` needs UEFN v44 or later, where the camera API is no longer experimental. The folder keeps its name so that placed components stay valid.
 - `character_camera_component` makes its camera after a round has started and removes it when the round ends. Before the first round there is no camera to push a view on.
 - ⚠ Unverified (as noted in the code):

@@ -5,10 +5,6 @@ using { /UnrealEngine.com/JSON }
 using { Package.PickupSystem }
 using { Package.MCPSystem }
 
-# Descriptions shown in the editor
-McpCategory<localizes>:message = "MCP"
-McpToolsetIdToolTip<localizes>:message = "Name used when several parts of the same toolset are placed. When empty, the toolset name alone reaches it. With a name, toolset@name also reaches only this part."
-
 # Role: Pickup toolset (destination "pickup"). Lists pickups (PickupSystem's pickup_component); pick, restore, hide, grant the effect (the pickup stays), list and end a player's effects
 #   A pickup is addressed by entity id or name. Players by index
 # Placement: best attached to the same entity as the inbox

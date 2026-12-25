@@ -3,10 +3,6 @@ using { /Verse.org/Simulation }
 using { Package.MoverSystem }
 using { Package.MCPSystem }
 
-# Descriptions shown in the editor
-McpCategory<localizes>:message = "MCP"
-McpToolsetIdToolTip<localizes>:message = "Name used when several parts of the same toolset are placed. When empty, the toolset name alone reaches it. With a name, toolset@name also reaches only this part."
-
 # Role: Mover toolset (destination "mover"). Lists movers (MoverSystem's mover_component) and their state; play, pause, restart, speed
 #   A mover is addressed by entity id or name
 # Placement: best attached to the same entity as the inbox

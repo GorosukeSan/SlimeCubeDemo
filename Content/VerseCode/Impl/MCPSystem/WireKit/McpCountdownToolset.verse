@@ -5,10 +5,6 @@ using { /UnrealEngine.com/JSON }
 using { Package.CountdownSystem }
 using { Package.MCPSystem }
 
-# Descriptions shown in the editor
-McpCategory<localizes>:message = "MCP"
-McpToolsetIdToolTip<localizes>:message = "Name used when several parts of the same toolset are placed. When empty, the toolset name alone reaches it. With a name, toolset@name also reaches only this part."
-
 # Role: Countdown toolset (destination "countdown"). Lists countdowns (CountdownSystem's countdown_component) and their state; start, restart, stop, pause, resume, add seconds
 #   A countdown is addressed by entity id or name
 # Placement: best attached to the same entity as the inbox
