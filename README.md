@@ -223,10 +223,7 @@ The lobby menu has tabs: **Stages** (the courses), **Collection** and **Tag**.
 - **Crouch** (Fortnite's crouch button): the cube goes flat (60 cm instead of 110), moves at half speed and falls faster in the air.
   With the Slime effect, crouching on a wall climbs down and crouching on a ceiling drops off.
   `character_crouch_component` (CharacterSystem) + `avatar_crouch_look_component` on Char_Look.
-- **The camera reacts to movement**: it trembles and falls back on a dash, sinks on a landing, tilts on a wall kick and falls back at high speed.
-  `avatar_camera_feel_component` on Char_Fx (`Strength` 0 turns it off; the amounts are in `AvatarCameraFeelTheme.verse`).
-- **Every run starts with a view down the course**, and leaving a gravity zone turns the view back to where it was (`core_view_turner`).
-- **The camera keeps clear of walls** (`OrbitAvoidWalls` on the character's camera; done in Verse, zones without collision are ignored).
+- **The camera keeps clear of walls** (`OrbitAvoidWalls` on the character's camera; the engine's camera collision does it).
 - **Blocks throw particles** at their moments: checkpoint reached, crumbling floor stepped on and breaking, bounce pad, switch, key, lock,
   hidden platform appearing. They are small boxes moved by Verse: the burst itself is `CoreSystem/CoreBoxFx.verse` (also used for the orb's breaking glass), and
   `GimmickSystem/GimmickBurst.verse` holds one look per moment.

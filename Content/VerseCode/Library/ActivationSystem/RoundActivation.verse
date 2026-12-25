@@ -38,6 +38,9 @@ round_watcher<public> := class<unique>:
             set Subscriptions = array:
                 Found.SubscribeRoundStarted(Relay.InvokeStarted)
                 Found.SubscribeRoundEnded(Relay.InvokeEnded)
+            # Started between two rounds: the manager still holds the number of the round that is over
+            if (not InRound?):
+                set EndedRound = Found.RoundNumber
             true
         else:
             false
@@ -53,12 +56,13 @@ round_watcher<public> := class<unique>:
 
     # Succeeds during a round (from its start to its end).
     #   Also decides from the round manager's RoundNumber (which increases before the start callback), so that it succeeds even when another part's callback for the same round start is called first
+    #   Not when a new game starts with the number of the round that ended last (a game of one round, played again): until this part's own callback it still fails, so wait a frame before relying on it
     IsInRound<public>()<decides><transacts>:void =
         if (InRound?):
         else:
             Found := Manager?
             Found.RoundNumber > 0
-            Found.RoundNumber > EndedRound
+            Found.RoundNumber <> EndedRound
 
     # Number of the current (last started) round. 0 before the first round and back to 0 when the game ends. 0 without a round manager
     GetRoundNumber<public>()<transacts>:int =

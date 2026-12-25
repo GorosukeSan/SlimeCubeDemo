@@ -68,11 +68,13 @@ hud_hide_component<public> := class<final_super>(component):
     var<private> Active:logic = false
     var<private> Hidden:[]player = array{}
     var<private> AddedSubscription:?cancelable = false
+    Rounds<private>:round_watcher = round_watcher{}
 
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
         if (ActiveOnBegin?):
             Activate()
+        Rounds.Start(Entity, OnRoundStarted, OnRoundEnded)
 
     OnReceive<override>(SceneEvent:scene_event):logic =
         if (activated_event[SceneEvent]):
@@ -82,8 +84,17 @@ hud_hide_component<public> := class<final_super>(component):
         false
 
     OnEndSimulation<override>():void =
+        Rounds.Stop()
         Deactivate()
         (super:)OnEndSimulation()
+
+    # A new round may bring the standard HUD back, so it is hidden again (no change for those who still have it hidden)
+    OnRoundStarted<private>()<suspends>:void =
+        if (Active?, Playspace := Entity.GetPlayspaceForEntity[]):
+            for (Player : Hidden, Player.IsActive[]):
+                Playspace.GetHUDController().HideElementsForPlayer(Player, GetElements())
+
+    OnRoundEnded<private>():void = {}
 
     # Start hiding (everyone present now and anyone who joins later). Does nothing if already hiding
     Activate<public>():void =

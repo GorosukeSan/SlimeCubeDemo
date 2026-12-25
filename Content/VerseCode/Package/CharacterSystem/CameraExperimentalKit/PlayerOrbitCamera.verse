@@ -9,7 +9,7 @@ using { /Verse.org/SpatialMath }
 #   FitDistanceCm: the distance at which all points fit on screen with the current rotation (pass it to SetOrbit to show everything)
 #   Positions of markers overlaid on the screen come from WidgetSystem (ProjectToScreenRatio of a widget_screen_projection made with MakeScreenProjectionInView(GetTransform(), FieldOfViewDegrees))
 # Placement: not a component (created in code with MakePlayerOrbitCamera). One per player
-# Requirements / notes: uses the @experimental camera API (perspective_camera_component, camera_director_component), so the island cannot be published. The camera entity looks along Forward with Up as the top of the screen
+# Requirements / notes: the camera entity looks along Forward with Up as the top of the screen
 #   There is a known issue on v43.00 play servers where camera_director_component is not found. Attach then returns false (the view is unchanged)
 # ⚠ Unverified: whether a camera moved with SetGlobalTransform every frame renders smoothly. How the view returns to the previous camera after detaching (transition blend)
 player_orbit_camera<public> := class<internal>:

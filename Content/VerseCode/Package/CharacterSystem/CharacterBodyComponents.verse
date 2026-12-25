@@ -4,6 +4,7 @@ using { /Verse.org/SpatialMath }
 using { /Verse.org/Input }
 using { /Verse.org/Assets }
 using { /Fortnite.com/Characters }
+using { Library.ActivationSystem }
 using { Library.InputSystem }
 using { Library.MovementSystem }
 using { Library.PlayerSystem }
@@ -193,6 +194,12 @@ character_input_mapping_component<public> := class<final_super>(component):
         Categories := array{CharacterBodyCategory}
     RemoveOnEnd<public>:logic = true
 
+    Rounds<private>:round_watcher = round_watcher{}
+
+    OnEndSimulation<override>():void =
+        Rounds.Stop()
+        (super:)OnEndSimulation()
+
     OnSimulate<override>()<suspends>:void =
         if (Owner := Entity.FindOwningPlayer[]):
             MaybeInput := Owner.AwaitPlayerInput()
@@ -200,6 +207,7 @@ character_input_mapping_component<public> := class<final_super>(component):
                 Mappings := GetMappings()
                 for (Each : Mappings):
                     PlayerInput.AddInputMapping(Each)
+                Rounds.Start(Entity, OnRoundStarted, OnRoundEnded)
                 defer:
                     if (RemoveOnEnd?):
                         for (Each : Mappings):
@@ -207,6 +215,17 @@ character_input_mapping_component<public> := class<final_super>(component):
                 Sleep(Inf)
         else:
             Print("[character_input_mapping_component] no owner (place it where there is an owner, e.g. inside a loadout)")
+
+    # At the start of a round the mappings are taken off and added again, in case the player's input was set up anew after they were added
+    OnRoundStarted<private>()<suspends>:void =
+        if (Owner := Entity.FindOwningPlayer[]):
+            MaybeInput := Owner.AwaitPlayerInput()
+            if (PlayerInput := MaybeInput?):
+                for (Each : GetMappings()):
+                    PlayerInput.RemoveInputMapping(Each)
+                    PlayerInput.AddInputMapping(Each)
+
+    OnRoundEnded<private>():void = {}
 
     GetMappings<private>()<transacts>:[]input_mapping =
         var Result:[]input_mapping = array{}

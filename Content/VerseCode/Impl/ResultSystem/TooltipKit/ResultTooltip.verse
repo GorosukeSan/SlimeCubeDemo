@@ -1,6 +1,5 @@
 # Descriptions (ToolTip) and categories (Categories) shown on the @editable fields of ResultSystem components
 ResultCategory<public><localizes>:message = "SlimeCube Result"
-ResultCameraCategory<public><localizes>:message = "SlimeCube Staging (Experimental)"
 
 StageStandOffsetToolTip<public><localizes>:message = "Stand position of the player who cleared (offset from this entity in cm, in this entity's frame). Default Left -200 (right as seen from the camera)"
 
@@ -19,5 +18,4 @@ StageTimeXToolTip<public><localizes>:message = "Time display position (horizonta
 StageTimeYToolTip<public><localizes>:message = "Time display position (vertical screen ratio, 0.0 to 1.0). Default 0.45"
 
 # Staging (CameraExperimentalKit)
-ResultCameraPriorityToolTip<public><localizes>:message = "Priority of the result camera (higher wins). Keep it above the custom character's camera (default 10). Default 100"
 ResultSkyDaySequenceToolTip<public><localizes>:message = "The Day Sequence Device that paints the sky behind the result stage. Not the one of lighting_component"

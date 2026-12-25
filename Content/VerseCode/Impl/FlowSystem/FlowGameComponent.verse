@@ -186,6 +186,8 @@ flow_game_component<public> := class<final_super>(component):
 
     # Round started (OnRoundStarted): starts everyone's flow (enter the lobby, open the map select UI). Same for the first round and any later one
     OnRoundStarted<private>()<suspends>:void =
+        # Every part is told of the start in turn. Wait a frame, so that the screens have been told too and can be shown
+        Sleep(0.0)
         set InRound = true
         GameLog("round started: lobby")
         for (Player : GetPlayers()):

@@ -182,9 +182,6 @@ flow_runner_component<public> := class<final_super>(component):
         if (FoundTouch := Touch?):
             FoundTouch.SetSearchRoot(option{Map.Entity})
         PlaceAt(RespawnPosition, RespawnYawDegrees)
-        # Every run starts with a view down the course, slightly from above (whatever way the owner looked before)
-        if (Turner := Entity.FindViewTurner[]):
-            Turner.TurnViewTo(MakeRotationFromYawPitchRollDegrees(RespawnYawDegrees, RunStartViewPitchDegrees(), 0.0).GetForwardAxis())
         set RunStartSeconds = GetSimulationElapsedTime()
         set RespawnCount = 0
         set ItemCount = 0

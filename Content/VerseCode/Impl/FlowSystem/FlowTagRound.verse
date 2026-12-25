@@ -57,7 +57,7 @@ flow_tag_member<internal> := class<unique>:
         if (Found := Bot?) then Found.DisplayName else TagPlayerName
 
 # One round of tag on one map
-flow_tag_match<internal> := class:
+flow_tag_match<internal> := class<unique>:
     Settings:flow_tag_settings
     EndsAt:float
     var Phase:flow_tag_phase = flow_tag_phase.Waiting

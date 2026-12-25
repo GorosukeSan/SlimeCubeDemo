@@ -1,5 +1,7 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
+using { /Fortnite.com/Playspaces }
+using { Library.ActivationSystem }
 using { Library.SceneGraphSystem }
 
 # Notification that a player joined and a slot was created
@@ -38,15 +40,30 @@ player_manager_component<public> := class<final_super>(component):
     PlayerRemovedEvent<public><final>:listenable(player) = MakeProxyListenable(PlayerRemovedEventInternal)
 
     var PlayerSubscription<private>:?cancelable = false
+    Rounds<private>:round_watcher = round_watcher{}
 
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
         set PlayerSubscription = Entity.SubscribePlayers(OnPlayerAdded, OnPlayerRemoved)
+        Rounds.Start(Entity, OnRoundStarted, OnRoundEnded)
 
     OnEndSimulation<override>():void =
+        Rounds.Stop()
         PlayerSubscription.CancelIfSet()
         set PlayerSubscription = false
         (super:)OnEndSimulation()
+
+    # A new round may come with a new playspace: listen to the one of this round, and catch up with whoever joined or left meanwhile
+    OnRoundStarted<private>()<suspends>:void =
+        if (Playspace := Entity.GetPlayspaceForEntity[]):
+            Present := Playspace.GetPlayers()
+            for (Slot : GetSlots(), not Present.Find[Slot.Player]):
+                OnPlayerRemoved(Slot.Player)
+            Renewed := Entity.SubscribePlayers(OnPlayerAdded, OnPlayerRemoved)
+            PlayerSubscription.CancelIfSet()
+            set PlayerSubscription = Renewed
+
+    OnRoundEnded<private>():void = {}
 
     # Number of current slots (the number of direct-child player_slot_components). 0 before joins are processed (before OnBeginSimulation)
     GetPlayerCount<public>()<reads>:int =

@@ -15,7 +15,7 @@ A System for "custom characters": entities driven from Verse without using the F
 | `character_input_mapping_component` | the custom character's entity or a descendant (where there is an owner) | Adds input mappings (`input_mapping`) to the owner and removes them when stopped |
 | `character_action_trigger_component` | the custom character's entity or a descendant | Whenever the chosen action (landing, jump, ...) happens, sends an activation signal to `Targets` (this entity and its descendants if empty) |
 | `character_motor_condition_component` | a descendant of the custom character's entity, directly under the entity of `ability_grant_condition_component` / `game_transition_component` / `condition_all` / `condition_any` | Satisfied while the body is in the chosen state (airborne, moving, ...) |
-| `character_camera_component` (CameraExperimentalKit) | the same entity as `character_motor_component` | Makes the owner's view a camera following the custom character (experimental) |
+| `character_camera_component` (CameraExperimentalKit) | the same entity as `character_motor_component` | Makes the owner's view a camera following the custom character, from the start of a round to its end |
 | `character_surface_component` | the entity of a platform, wall, gimmick or goal (the same entity as the mesh) | A box the custom character can "touch" or "step on" (derived from the entity's position, rotation and scale). Attaches `character_surface_tag` at start |
 | `character_touch_component` | the same entity as `character_motor_component` | Every frame, compares the body's box with nearby surface boxes and reports started touching / stopped touching / stepped on / stepped off |
 | `character_ride_component` | the same entity as `character_motor_component` | When the object the body stands on (the entity hit by the ground sweep) moves, moves the body by the same amount (riding MoverSystem's moving platforms). Inherits the platform's velocity when leaving. Neither `character_touch_component` nor the platform's `character_surface_component` is needed |
@@ -116,7 +116,7 @@ Surface components
 CameraExperimentalKit (`character_camera_component`)
 - `Projection : character_camera_projection = Perspective`, `OffsetCm : vector3 = vector3{Forward := -600.0, Up := 250.0}` (offset from the feet), `YawDegrees : float = 0.0`, `PitchDegrees : float = -15.0` (negative looks down), `FieldOfViewDegrees : float = 90.0` (horizontal field of view for Perspective), `OrthographicWidthCm : float = 3000.0` (length across the screen width for Orthographic), `Priority : int = 10`.
 - `Rig : character_camera_rig = Orbit` — `Orbit`: the owner turns the camera around the character with the view input; `Fixed`: the camera follows at `OffsetCm` / `YawDegrees` / `PitchDegrees`.
-- Orbit rig: `OrbitDistanceCm : float = 600.0` (distance from the orbit center), `OrbitHeightCm : float = 150.0` (height of the orbit center above the feet), `OrbitCollision : logic = false` / `OrbitCollisionRadiusCm : float = 0.0` (the engine's camera collision and its probe radius; 0 = engine default), `OrbitAvoidWalls : logic = false` / `OrbitMinDistanceCm : float = 120.0` (wall avoidance done in Verse and the nearest it may come), `CutToOtherCameras : logic = false` (cut instead of blending when the view changes to / from other cameras).
+- Orbit rig: `OrbitDistanceCm : float = 600.0` (distance from the orbit center), `OrbitHeightCm : float = 150.0` (height of the orbit center above the feet), `OrbitAvoidWalls : logic = false` (keep in front of walls and floors; the engine's camera collision), `CutToOtherCameras : logic = false` (cut instead of blending when the view changes to / from other cameras).
 
 ## Events
 - `character_action_event` (scene_event, SendUp): `Trigger : character_action_trigger_component`, `Action : character_action`. From the `character_action_trigger_component` entity to the root. Not consumed.
@@ -494,12 +494,10 @@ character_camera_component<public> := class<final_super>(component):
     Rig<public>:character_camera_rig
     OrbitDistanceCm<public>:float                        # Orbit: distance from the orbit center
     OrbitHeightCm<public>:float                          # Orbit: height of the orbit center above the feet
-    OrbitCollision<public>:logic                         # Orbit: the engine's camera collision
-    OrbitCollisionRadiusCm<public>:float                 # its probe radius (0 = engine default)
-    OrbitAvoidWalls<public>:logic                        # Orbit: wall avoidance done in Verse (a sphere sweep from the orbit center every frame)
-    OrbitMinDistanceCm<public>:float                     # the nearest the wall avoidance brings the camera
+    OrbitAvoidWalls<public>:logic                        # Orbit: keep in front of walls (the engine's camera collision)
     CutToOtherCameras<public>:logic                      # cut instead of blending to / from other cameras (perspective only)
-    PushOtherCameraView<public>():cancelable             # another camera takes the view until canceled
+    PushFixedView<public>(View:transform, ?ViewFovDegrees:float = 0.0):cancelable        # stand at a fixed place until canceled
+    PushFollowView<public>(Rotation:rotation, DistanceCm:float, ?ViewFovDegrees:float = 0.0):cancelable   # follow the body in a fixed direction until canceled
     FindCameraEntity<public>()<decides><transacts>:entity   # the camera entity. Fails before it is created
     HasOrbit<public>()<decides><transacts>:void          # the orbit modifier is on the camera
     Projection<public>:character_camera_projection
@@ -624,21 +622,19 @@ The movement components: character_swing_component (rope swing; a child with cha
 CameraExperimentalKit, `character_camera_component` (orbit rig):
 
 ```
-    OrbitCollision / OrbitCollisionRadiusCm     # the engine's camera collision and its probe radius (0 = engine default)
-    OrbitAvoidWalls / OrbitMinDistanceCm        # the same job done in Verse: a sphere sweep from the orbit center every frame
+    OrbitAvoidWalls                             # keep in front of walls (the engine's camera collision, on the player's own machine)
     CutToOtherCameras                           # change to / from other cameras at once instead of blending (perspective only)
-    PushOtherCameraView<public>():cancelable    # another camera takes the view until canceled: this one cuts and rests its wall avoidance
-    PushViewOverride<public>(View:transform, ?ViewFovDegrees:float = 0.0):cancelable   # render from a fixed view through THIS camera until canceled (takes effect next frame)
+    PushFixedView / PushFollowView              # a fixed view, or one that follows the body in a fixed direction, through THIS camera until canceled.
+                                                # The engine's modifiers (set translation, set rotation, attach, offset), stacked after the orbit's
 ```
 
 As of v43.00:
-- The engine collision with its default probe pulled the camera to the orbit center while the body stood on the ground; with
-  `OrbitCollisionRadiusCm = 10` it works for walls, but it has no minimum distance and also came in for a zone volume whose mesh has no
-  collision. `OrbitAvoidWalls` only counts meshes with collision and keeps `OrbitMinDistanceCm`.
-- The director blends between two cameras for about two seconds by default. `CutToOtherCameras` / `PushOtherCameraView` (or your own
+- The engine's collision with its default probe pulled the camera to the orbit center while the body stood on the ground, so the
+  probe's radius is 10 cm here. It has no minimum distance, and it also came in for a zone volume whose mesh has no collision.
+- The director blends between two cameras for about two seconds by default. `CutToOtherCameras` (or your own
   camera class overriding `GetEnterTransition` / `GetExitTransition` with `camera_mode_blend_pop`) cuts instead; the override on the
   camera being left is the one that counted, and a `Duration` of 0 was not instant (use a small positive value).
-- For a view that must be there at a known moment (a result screen opening), prefer `PushViewOverride` to a second camera: even with
+- For a view that must be there at a known moment (a result screen opening), prefer `PushFixedView` to a second camera: even with
   the cut transitions the director sometimes took about two seconds to change over.
 - What is far from a player's view is not shown to them: after the view jumps to a place hundreds of meters away, the things there
   took up to a second or two to appear. Keep such a place near the player beforehand (move it there while it is still hidden).
@@ -678,7 +674,8 @@ As of v43.00:
 - When building a level through MCP: Fortnite's standard `input_action` / `input_mapping` (`Character.Jump`, `TraversalMapping`, etc.) cannot be set as references with MCP's `SetComponentProperty`. Using them as code defaults (`JumpAction = Character.Jump`, etc.) is fine. To use something else, such as putting `TraversalMapping` in `Mapping`, pick it in the editor.
 - Reactions inside a loadout (components under `character_action_trigger_component`, etc.) also receive the activation signal that arrives the frame after the loadout is attached, and the deactivation signal when it is removed (LoadoutSystem).
 - `Character.Move` (Fortnite's movement direction input) is `@experimental` (v43.00 digest). Code using it for `MoveAction` lives in an `...ExperimentalKit` (`_Samples/Platformer2DSampleExperimentalKit` has this form).
-- `CameraExperimentalKit` uses the `@experimental` camera API (`perspective_camera_component` / `orthographic_camera_component` added to `camera_director_component`). Using it prevents publishing the island. Leave this folder out of a project that must be publishable.
+- `CameraExperimentalKit` needs UEFN v44 or later, where the camera API is no longer experimental. The folder keeps its name so that placed components stay valid.
+- `character_camera_component` makes its camera after a round has started and removes it when the round ends. Before the first round there is no camera to push a view on.
 - ⚠ Unverified (as noted in the code):
   - Whether `FindSweepHits` with a capsule returns hits, normals and distances as described (CharacterMotorComponent.verse). Corner / step correction rely on the height and sideways offset of `ContactPosition` (the contact point), so whether that value is as described (if not, the corrections simply do nothing and the body slides as usual).
   - Whether `FindSweepHits` returns a hit at distance 0 (`StartHitCm` = 0.01 cm or less) when touching from the start of the sweep (about to penetrate), and whether the normal is then the reverse of the sweep (inferred from UE physics conventions. The suspected cause of the wall-sticking issue). Whether the push-out clearance check (sweep 2 cm the other way and look for a distance-0 hit) can detect penetration.

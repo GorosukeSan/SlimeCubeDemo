@@ -2,6 +2,21 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature, C: bug fix).
 
+## v0.4.0
+Changed
+- The camera is left to the engine's own camera modifiers: following, turning with the arm, and keeping clear of walls. Verse no longer writes to it every frame.
+- The camera is made after a round has started, and made again for every round.
+- The result screen and the gravity zones show their view with the engine's modifiers too.
+
+Removed
+- The camera's reactions (shake, falling back, sinking on a landing), the view down the course at the start of a run, and the turn back after a gravity zone. `avatar_camera_feel_component` does nothing any more and stays only because the prefab still has it.
+- `OrbitCollision`, `OrbitCollisionRadiusCm` and `OrbitMinDistanceCm` of `character_camera_component` (`OrbitAvoidWalls` is the one setting), and the priority of the result camera.
+
+Fixed
+- Turning the camera left and right near blocks could move it in and out in steps.
+- The end of a Tag match could send a player back to the lobby who had already left and begun another run.
+- A new round listens to players joining and leaving again, hides the standard HUD again and adds the input mappings again. Playing the game again could open without the map select.
+
 ## v0.3.0
 Changed
 - The code is in three layers: `Library` (the foundation), `Package` (features chosen one by one, which never refer to each other) and `Impl` (this game, and the wiring between packages). Library and Package come from uefn-verse-library v0.4.0. Prefabs and the level use the classes in their new places; if you placed components of this project in a level of your own, place them again.

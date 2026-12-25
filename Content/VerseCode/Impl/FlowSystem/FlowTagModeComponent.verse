@@ -302,7 +302,7 @@ flow_tag_mode_component<public> := class<final_super>(component):
                 Each
         else if (Player := Caught.Agent?):
             set Match.Out += array{Player}
-            spawn{SendOut(Player)}
+            spawn{SendOut(Match, Player)}
 
     # Tells the world that Member is IT now (the event for players; NPCs get their mark from the think loop)
     Announce<private>(Match:flow_tag_match, Member:flow_tag_member, Now:float):void =
@@ -310,11 +310,11 @@ flow_tag_mode_component<public> := class<final_super>(component):
         TaggedEventInternal.Signal(Member.Agent)
 
     # A knocked-out player: told so, then back to the lobby
-    SendOut<private>(Player:agent)<suspends>:void =
+    SendOut<private>(Match:flow_tag_match, Player:agent)<suspends>:void =
         if (Found := Notice?):
             Found.SetFor(Player, TagOutMessage)
         Sleep(TagOutSeconds)
-        if (Player.HasPlayerTag[core_playing_tag], Game := Entity.GetComponent[flow_game_component]):
+        if (IsPlaying[Match, Player], Game := Entity.GetComponent[flow_game_component]):
             Game.Retire(Player)
 
     # The line a player sees during the round
@@ -377,8 +377,13 @@ flow_tag_mode_component<public> := class<final_super>(component):
         Sleep(ResultSeconds)
         RemoveBots(Match)
         if (Game := Entity.GetComponent[flow_game_component]):
-            for (Human : Humans, Player := Human.Agent?, Player.HasPlayerTag[core_playing_tag]):
+            for (Human : Humans, Player := Human.Agent?, IsPlaying[Match, Player]):
                 Game.Retire(Player)
+
+    # Succeeds while Player is still in this very match (they may have left and begun another run meanwhile)
+    IsPlaying<private>(Match:flow_tag_match, Player:agent)<decides><transacts>:void =
+        Player.HasPlayerTag[core_playing_tag]
+        Rounds[Entity.FindCourseMapOf[Player].MapId] = Match
 
     # The line a player sees at the end
     ResultMessage<private>(Match:flow_tag_match, WasIt:logic, RunnersLeft:int):message =
