@@ -2,6 +2,9 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature, C: bug fix).
 
+## v0.4.1
+- Removed `avatar_camera_feel_component`, which did nothing any more, from the code and from the character prefab.
+
 ## v0.4.0
 Changed
 - The camera is left to the engine's own camera modifiers: following, turning with the arm, and keeping clear of walls. Verse no longer writes to it every frame.
