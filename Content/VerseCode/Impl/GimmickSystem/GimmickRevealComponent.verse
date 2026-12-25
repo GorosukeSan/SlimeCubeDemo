@@ -4,6 +4,7 @@ using { Library.ActivationSystem }
 using { Package.CharacterSystem }
 using { CoreSystem }
 using { GimmickSystem.TooltipKit }
+using { GimmickSystem.TagKit }
 
 # What it does: a hidden platform (Kind = hidden in the level editor). Starts in the StartVisible state (hidden by default: invisible, no collision, no touch), flips on an activation signal, and returns to the initial state on a deactivation signal or a map reset
 #   The signals come from the pickup_stage_target_component (Group) on the same entity, which relays an orb effect (pickup_stage_signal_component). Example: PF_Effect_RevealPlatforms shows that map's Group = reveal platforms for 10 seconds

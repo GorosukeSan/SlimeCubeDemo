@@ -9,6 +9,7 @@ using { Library.ItemSystem }
 using { Library.InputSystem }
 using { Library.MovementSystem }
 using { Library.PlayerSystem }
+using { Package.JetpackSystem.TagKit }
 
 # Role: runtime class that jetpack_ability_component creates and runs for each granted agent. Holds the charge, launch, glide and landing watch (see jetpack_ability_component for the details of the movement)
 # Tags: from charging until the flight ends (while the velocity is being controlled), attaches jetpack_boosting_tag to the agent (the same span as SetLocked)

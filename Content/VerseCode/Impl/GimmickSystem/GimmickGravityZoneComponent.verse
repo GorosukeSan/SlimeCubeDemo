@@ -6,6 +6,7 @@ using { Library.SceneGraphSystem }
 using { Library.ActivationSystem }
 using { Package.CharacterSystem }
 using { GimmickSystem.TooltipKit }
+using { GimmickSystem.TagKit }
 
 # What it does: a gravity zone (a box you can pass through) in which "down" itself points in Direction for every custom character inside.
 #   While a body is inside, its whole movement turns with the pull (the body's up direction, character_motor_component.PushUpDirection):

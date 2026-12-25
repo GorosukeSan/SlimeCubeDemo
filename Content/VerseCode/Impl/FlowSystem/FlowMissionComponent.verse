@@ -8,6 +8,7 @@ using { CoreSystem }
 using { UiSystem }
 using { CourseSystem }
 using { FlowSystem.TooltipKit }
+using { CoreSystem.TagKit }
 
 # What it does: the missions of a map during play. When a player starts a map that has missions, they are listed at the bottom of the screen for
 #   ShowSeconds (achieved ones with a filled star). Missions open from the second play of a stage on (course_record_component.AreMissionsOpen:

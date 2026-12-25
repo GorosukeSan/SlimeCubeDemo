@@ -132,6 +132,10 @@ The only entry point for checking the current swing state is the tag on the agen
 - Other Systems that know nothing about SwingSystem check `Agent.HasPlayerTag[swinging_tag]` (or `controlled_movement_tag` to ask whether the movement is being controlled). Gravity (GravitySystem) and hover (HoverSystem) do not overwrite the velocity of an agent with this tag.
 - To be notified when the state changes, use `swing_ability_component.StateChangedEvent` or `swing_state_changed_event` (delivered under the slot and upward from the ability entity).
 
+## Tags
+
+To name `swinging_tag`, `swing_anchored_tag`, `swing_pendulum_tag` in code, add `using { Package.SwingSystem.TagKit }`.
+
 ## Public API
 ```verse
 swing_state<public> := enum:

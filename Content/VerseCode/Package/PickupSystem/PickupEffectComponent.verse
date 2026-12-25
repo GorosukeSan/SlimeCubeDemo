@@ -5,6 +5,7 @@ using { Library.ActivationSystem }
 using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.PickupSystem.TooltipKit }
+using { Package.PickupSystem.TagKit }
 
 # What to do when a player who already has the same effect (same EffectId) picks it up again
 pickup_effect_stack_mode<public> := enum:
@@ -21,10 +22,6 @@ pickup_effect_stack_mode<public> := enum:
     # Raise the Tier of the ongoing effect by 1 (up to MaxTier) and reset the remaining time to the new effect's DurationSeconds (the new effect is not started)
     #   The parts inside read the tier with Entity.FindPickupEffect[].GetTier() / TierChangedEvent and change their strength
     Tier
-
-# Tag on the owner (agent) while receiving an effect (pickup_effect_component). One per effect
-#   Which effect it is can be read from the EffectId of Entity.GetActivePickupEffects(Agent). The parts inside also add per-effect tags (e.g. character_speed_modified_tag in CharacterSystem)
-pickup_effect_tag<public> := class(player_state_tag):
 
 # Notification that an effect started or ended
 # Direction: from the effect entity to the root (SendUp; reaches the player's slot and then the player_manager_component entity)

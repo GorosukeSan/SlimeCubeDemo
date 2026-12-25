@@ -4,6 +4,7 @@ using { Library.SceneGraphSystem }
 using { Package.CharacterSystem }
 using { CoreSystem }
 using { GimmickSystem.TooltipKit }
+using { GimmickSystem.TagKit }
 
 # What it does: a crumbling floor (brown) that vanishes shortly after being stepped on and comes back after a while. When the custom character steps on it, it vanishes after DelaySeconds (the mesh on the same entity becomes invisible and non-colliding, and the touch box is turned off) and returns after RespawnSeconds
 #   A map reset (course_map_component.ResetGimmicks; core_resettable) brings it back at once, even mid-vanish

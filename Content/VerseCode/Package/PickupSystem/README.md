@@ -94,6 +94,8 @@ Stage components
 - Signals received: `pickup_effect_hud_component` receives `pickup_effect_owner_event` (when placed under a slot), `pickup_effect_changed_event` (only when placed on an ancestor of the slots) and the activate / deactivate signals (WidgetSystem base). `pickup_component` receives `activated_event` (restore) / `deactivated_event` (hide), the touch notification `character_surface_contact_event` (`Touched` on its own entity's surface) and `player_volume_entered_event` (VolumeSystem; its own entity's volume). `pickup_stage_signal_component` receives `activated_event` / `deactivated_event`.
 
 ## Tags
+
+To name `pickup_effect_tag` in code, add `using { Package.PickupSystem.TagKit }`.
 - `pickup_effect_tag` (a `player_state_tag` subclass) — on the owner while an effect lasts (one per effect). Which effect it is: the `EffectId` from `GetActivePickupEffects(Agent)`; what is modified: the tags of the parts inside (e.g. `character_speed_modified_tag`).
 - `pickup_stage_target_tag` (entity role) — added by `pickup_stage_target_component`. The sender finds targets by this tag.
 

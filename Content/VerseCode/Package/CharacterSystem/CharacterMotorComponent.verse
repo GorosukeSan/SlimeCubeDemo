@@ -5,6 +5,7 @@ using { Library.ActivationSystem }
 using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.CharacterSystem.TooltipKit }
+using { Package.CharacterSystem.TagKit }
 
 # Something that happened to the character (arrives on character_motor_component.ActionEvent. character_action_trigger_component watches it)
 character_action<public> := enum:
@@ -83,9 +84,6 @@ SideInputTurnsBody<internal>(Style:character_side_style)<computes>:logic =
         character_side_style.Turn => false
         character_side_style.Strafe => false
         character_side_style.TankTurn => true
-
-# Tag attached to the player (agent) while they are driving a custom character. character_motor_component adds and removes it
-custom_character_tag<public> := class(player_state_tag):
 
 # A modifier stacked onto the body's movement (buff / ability grant). Add with character_motor_component.AddModifier, remove with Cancel on the returned cancelable
 #   Any number can be stacked. Multipliers multiply, counts add, dash / cling permission is granted if at least one grants it, the side-input style (SideStyle) is the last one added. Removing all of them restores the originals (the @editable values of each component)

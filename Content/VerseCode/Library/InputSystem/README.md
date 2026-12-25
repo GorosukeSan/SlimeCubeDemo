@@ -37,6 +37,8 @@ Place one `player_manager_component` (PlayerSystem) somewhere in the zone (or th
 - Received: `player_input_component` and `player_ready_component` receive `activated_event` / `deactivated_event` (activate / deactivate). `player_ready_component` Subscribes to `player_input_component.TriggeredEvent` on the same entity (not received as a scene event). `all_players_ready_condition_component` receives `player_ready_changed_event` / `player_added_event` / `player_removed_event`.
 
 ## Tags
+
+To name `player_ready_tag` in code, add `using { Library.InputSystem.TagKit }`.
 - `player_ready_tag` (derived from `player_state_tag`, the ready-up components). Attached through `player_tag_holder` by `player_ready_view_component` when the player becomes "ready"; removed when canceled or when accepting stops (the view disappears). The tag is attached to the player's agent.
 - Other Systems check with `Agent.HasPlayerTag[player_ready_tag]`.
 

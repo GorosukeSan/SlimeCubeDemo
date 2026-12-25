@@ -4,6 +4,7 @@ using { Library.InputSystem }
 using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { _Test }
+using { Library.InputSystem.TagKit }
 
 # Role: counts ReadyChangedEvent notifications (pass Record to Subscribe)
 test_ready_recorder<public> := class:

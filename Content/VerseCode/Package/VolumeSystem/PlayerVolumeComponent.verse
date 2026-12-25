@@ -7,6 +7,7 @@ using { Library.MovementSystem }
 using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.VolumeSystem.TooltipKit }
+using { Package.VolumeSystem.TagKit }
 
 # Shape of the volume
 player_volume_shape<public> := enum:
@@ -232,6 +233,3 @@ player_volume_component<public> := class<final_super>(component):
             Leave(Agent)
         set Inside = map{}
         InsideTags.RemoveAll()
-
-# Tag attached to a player (agent) who is inside any player_volume_component (other Systems check with Agent.HasPlayerTag[in_volume_tag])
-in_volume_tag<public> := class(player_state_tag):

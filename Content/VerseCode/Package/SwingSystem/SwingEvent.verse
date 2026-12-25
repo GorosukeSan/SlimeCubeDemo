@@ -1,23 +1,13 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { Library.PlayerSystem }
+using { Package.SwingSystem.TagKit }
 
 # Swing state. Idle = no rope attached, Anchored = waiting on the ground with only a rope attached, Swinging = swinging as a pendulum
 swing_state<public> := enum:
     Idle
     Anchored
     Swinging
-
-# Tag on an agent who is swinging (rope attached: waiting on the ground or swinging). This tag (and IsSwinging / GetSwingState below, which read it) is the only entry point for checking the swing state
-# What is actually attached is a subclass: swing_anchored_tag (waiting on the ground) or swing_pendulum_tag (swinging). Both are found as swinging_tag. swing_ability_component adds and removes them (never attach directly)
-# A controlled_movement_tag subclass, so gravity (GravitySystem) and hover (HoverSystem) do not overwrite this agent's velocity
-swinging_tag<public> := class(controlled_movement_tag):
-
-# Tag on an agent waiting on the ground with only a rope attached (swing_state.Anchored). swinging_tag subclass
-swing_anchored_tag<public> := class(swinging_tag):
-
-# Tag on an agent swinging as a pendulum (swing_state.Swinging). swinging_tag subclass
-swing_pendulum_tag<public> := class(swinging_tag):
 
 # Succeeds if Agent is swinging (rope attached: waiting on the ground or swinging). Looks at swinging_tag (does not search the ability or the scope registry)
 (Agent:agent).IsSwinging<public>()<decides><reads>:void =

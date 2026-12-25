@@ -5,28 +5,16 @@ using { /Fortnite.com/Game }
 using { /Fortnite.com/Playspaces }
 using { Library.PlayerSystem }
 using { Package.CharacterSystem }
+using { CoreSystem.TagKit }
 
 # SlimeCube (an obstacle course built only from cubes) shared parts: player state tags, the block tag, adding/removing entity tags, the gimmick reset interface, finding tagged entities in the world, time formatting, the game log, finding the playing bodies
 # What it does: holds the types and functions shared by the other Systems. No components in this file. CoreSystem knows no other System of the game (the foundation)
 # Placement: this file only. Nothing is placed in the level
 # Tags: only the ones several Systems look at are defined here
-#   Player (agent) state    core_in_lobby_tag / core_playing_tag / core_clearing_tag / core_result_tag ... only the game flow (the component on the game root) adds/removes them (one per player)
-#   Things placed in a map  core_block_tag ... the block marker and the gimmicks add it (per-kind derived tags are in the owning System's <System>Tags.verse)
+#   Player (agent) state (in TagKit)    core_in_lobby_tag / core_playing_tag / core_clearing_tag / core_result_tag ... only the game flow (the component on the game root) adds/removes them (one per player)
+#   Things placed in a map  core_block_tag ... the block marker and the gimmicks add it (per-kind derived tags are in the owning System's TagKit)
 #   Tags owned by one System (the map root, the game root, the result stage, the lighting, ...) are in that System's <System>Tags.verse
 #   The map, lobby, result and game roots are all top-level entities (to keep Lore checkouts small). They cannot be found through ancestors, so find them in the world by tag (FindWorldTagged)
-
-# ---- Player (agent) state tags. These tags are the source of truth for state. Only the game flow adds/removes them ----
-
-# Base of the SlimeCube states. Exactly one is attached (Agent.HasPlayerTag[core_state_tag] means "in some SlimeCube state")
-core_state_tag<public> := class<abstract>(player_state_tag):
-# Choosing a map in the lobby (shows the map select menu; the body is held at the lobby standing spot)
-core_in_lobby_tag<public> := class(core_state_tag):
-# Playing a map (the timer runs; gimmicks and the goal only affect players with this tag)
-core_playing_tag<public> := class(core_state_tag):
-# In the clear sequence (the body is held)
-core_clearing_tag<public> := class(core_state_tag):
-# Viewing the result (held at the stage standing spot for ResultSeconds seconds)
-core_result_tag<public> := class(core_state_tag):
 
 # Waits until Agent carries a TagType tag (Wanted = true) or no longer carries one (Wanted = false). Returns at once if that is already so
 #   Tags have no change event, so this looks every PollSeconds (0.0 = every frame). Race it with a Sleep for a timeout

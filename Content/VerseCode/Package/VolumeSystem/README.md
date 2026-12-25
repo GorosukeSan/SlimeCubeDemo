@@ -44,6 +44,8 @@ Room (player_volume_component + volume_activation_component)
 - Received: `player_volume_component` takes `activated_event` (start checking) / `deactivated_event` (stop). The condition, activation and widget parts take the entered / exited notifications.
 
 ## Tags
+
+To name `in_volume_tag` in code, add `using { Package.VolumeSystem.TagKit }`.
 - `in_volume_tag` (a `player_state_tag` subclass): `player_volume_component` attaches it to the player (agent) while inside. Removed when they leave or the volume stops. It does not say which volume (it goes through `player_tag_holder`, so tags attached by other volumes stay).
 - Other Systems check with `Agent.HasPlayerTag[in_volume_tag]`. When you need to know which volume, use `player_volume_component.IsInside[Agent]`.
 

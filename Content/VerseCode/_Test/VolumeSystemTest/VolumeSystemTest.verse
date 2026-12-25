@@ -8,6 +8,7 @@ using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.VolumeSystem }
 using { _Test }
+using { Package.VolumeSystem.TagKit }
 
 # Role: test helper. Counts the activate / deactivate signals
 test_activation_probe_component<public> := class<final_super>(component):

@@ -2,6 +2,9 @@
 
 Versions follow `vA.B.C` (A: breaking change, B: new feature, C: bug fix).
 
+## v0.6.0
+- A tag that extends a tag of another System is in the `TagKit` of its own System (`Impl/GimmickSystem/TagKit`). A tag a System defines anew stays directly in it.
+
 ## v0.5.0
 - Only Systems sit directly under `Impl`. The wiring between packages is in the `WireKit` of the System its components are named after (`Impl/PickupSystem/WireKit`). What is placed in the level uses the classes in their new places; if you placed a wiring component in a level of your own, place it again.
 

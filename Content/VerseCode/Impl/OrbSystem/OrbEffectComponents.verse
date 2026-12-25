@@ -9,6 +9,7 @@ using { Package.CharacterSystem }
 using { Package.PickupSystem }
 using { CoreSystem }
 using { OrbSystem.TooltipKit }
+using { CoreSystem.TagKit }
 
 # What it does: the orb effect "shorten the time". On the activation signal (effect start), if the effect's owner is playing a map (core_playing_tag), sends core_time_bonus_request_event to that player's body (the component that runs the body's flow shortens the time by Seconds)
 # Placement: the root or a child of the effect prefab (the pickup_effect_component on the root, with Instant on)

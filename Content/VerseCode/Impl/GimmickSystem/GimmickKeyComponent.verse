@@ -4,8 +4,9 @@ using { /Verse.org/SpatialMath }
 using { Library.SceneGraphSystem }
 using { Package.CharacterSystem }
 using { CoreSystem }
+using { GimmickSystem.TagKit }
 
-# ---- Keys and locked cubes. Their role tags derive from core_block_tag (so a map reset finds them) and are in GimmickTags.verse ----
+# ---- Keys and locked cubes. Their role tags derive from core_block_tag (so a map reset finds them) and are in TagKit ----
 
 # What it does: the number of keys a runner holds (one holder per player; only for the current run). Keys (gimmick_key_component) add to it and a locked cube (gimmick_lock_component) uses one
 #   This is the only owner of the count. The component that runs the body's flow sets it to 0 (Clear) at run start, at run end, when leaving the map and when the stage is reset

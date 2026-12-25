@@ -8,6 +8,7 @@ using { Library.PlayerSystem }
 using { Library.MovementSystem }
 using { Package.CharacterSystem }
 using { Package.MCPSystem }
+using { Package.CharacterSystem.TagKit }
 
 # Role: Character toolset (destination "character"). Drives a custom character (CharacterSystem's character_motor_component) from MCP
 #   Move input (walk's SetMoveInput), walking in a world direction, jump, dash, teleport, velocity, gravity, side-input style (walk's SetSideStyle), playback of motion JSON (a timetable of inputs / a list of points to pass) and recording

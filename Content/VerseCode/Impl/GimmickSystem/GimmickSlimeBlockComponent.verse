@@ -4,6 +4,7 @@ using { Library.SceneGraphSystem }
 using { Package.CharacterSystem }
 using { CoreSystem }
 using { GimmickSystem.TooltipKit }
+using { GimmickSystem.TagKit }
 
 # What it does: a sticky block. While a custom character touches it (stands on it, presses against its side or hangs under it), the body is
 #   given the cling ability (the same one the Slime orb gives), so it can climb this block's walls and crawl under it without holding the orb.

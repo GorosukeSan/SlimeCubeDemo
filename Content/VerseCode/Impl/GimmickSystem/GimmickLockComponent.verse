@@ -5,6 +5,7 @@ using { Library.SceneGraphSystem }
 using { Package.CharacterSystem }
 using { CoreSystem }
 using { GimmickSystem.TooltipKit }
+using { GimmickSystem.TagKit }
 
 # What it does: a locked cube (Kind = lock in the level editor; black). Normally impassable like any platform or wall. When the custom character of a core_playing_tag player touches it while holding a key, it uses one key and opens
 #   Opening: collision and touch turn off at once (passable), then it shrinks over OpenSeconds and vanishes. Touching without a key does nothing (just a wall)

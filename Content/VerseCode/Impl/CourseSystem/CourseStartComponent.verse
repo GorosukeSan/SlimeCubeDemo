@@ -3,6 +3,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { CoreSystem }
 using { CourseSystem.TooltipKit }
+using { CourseSystem.TagKit }
 
 # What it does: the map's start. Where players go after choosing the map, and where they return until they pass a checkpoint
 #   Standing position: if the same entity has a character_surface_component (CharacterSystem), the center of that box's top face; otherwise this entity's position (CoreSystem's GetTopFaceCenter). Plus SpawnOffsetCm. Facing is this entity's horizontal facing

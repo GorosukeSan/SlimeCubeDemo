@@ -4,6 +4,7 @@ using { /Verse.org/Simulation/Tags }
 using { Package.MoverSystem }
 using { Package.CharacterSystem }
 using { CoreSystem }
+using { GimmickSystem.TagKit }
 
 # Role: the marker for a map block (one cube). Adds core_block_tag to this entity (the map root uses this tag to find what to reset and the fall height)
 #   The kind is decided by the gimmick components on the same entity (hazard / bounce / crumble / checkpoint / lock / switch / slime ...). Each of those components adds its own per-kind role tag

@@ -12,6 +12,7 @@ using { GimmickSystem }
 using { UiSystem }
 using { AvatarSystem }
 using { FlowSystem.TooltipKit }
+using { CoreSystem.TagKit }
 
 # What it does: this game's "runner". Attached to one player's custom character (the body of the loadout prefab PF_Character), it handles the following
 #   - Timer: from BeginRun to FinishRun (difference of GetSimulationElapsedTime). During a run the time is shown by flow_timer_hud_component on the same entity (visual only; created at start if missing)

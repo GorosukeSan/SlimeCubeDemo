@@ -7,6 +7,7 @@ using { Package.CharacterSystem }
 using { Package.MoverSystem }
 using { CoreSystem }
 using { GimmickSystem.TooltipKit }
+using { GimmickSystem.TagKit }
 
 # How a ghost behaves (gimmick_ghost_component)
 gimmick_ghost_mode<public> := enum:

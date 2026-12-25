@@ -5,6 +5,7 @@ using { Library.SceneGraphSystem }
 using { Package.CharacterSystem }
 using { GimmickSystem.TooltipKit }
 using { CoreSystem }
+using { GimmickSystem.TagKit }
 
 # What it does: a block that launches you upward when stepped on (yellow). When the custom character lands on top, sets the body's upward speed to SpeedCmPerSecond (CharacterSystem's SetVelocity; horizontal speed is kept)
 # Placement: the block's entity (same entity as gimmick_block_component, the mesh and character_surface_component)

@@ -1,11 +1,9 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/Simulation/Tags }
-using { Library.PlayerSystem }
-using { /Verse.org/SpatialMath }
-using { Library.SceneGraphSystem }
-using { Package.CharacterSystem }
 using { CoreSystem }
+
+# The tags of GimmickSystem that extend a tag of another System
 
 # Block that returns you to the checkpoint when touched (added by gimmick_hazard_component)
 gimmick_hazard_tag<public> := class(core_block_tag):

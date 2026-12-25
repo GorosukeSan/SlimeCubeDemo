@@ -10,6 +10,7 @@ using { CoreSystem }
 using { UiSystem }
 using { CourseSystem }
 using { MapSelectSystem.TooltipKit }
+using { CoreSystem.TagKit }
 
 # What it does: the lobby stage select menu (derived from WidgetSystem's player_widget_component. Mode = Menu, Audience = Chosen). Shows the stages as a vertical list of rows
 #   Each time it opens, it builds the map list from the course_map_tag entities in the world (the map roots). Row contents (name, description, difficulty badge, thumbnail, color, order) come from the map root's card_info_component (nothing is stored here)

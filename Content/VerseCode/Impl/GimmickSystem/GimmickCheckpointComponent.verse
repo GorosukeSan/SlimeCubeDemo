@@ -5,6 +5,7 @@ using { Library.SceneGraphSystem }
 using { Package.CharacterSystem }
 using { GimmickSystem.TooltipKit }
 using { CoreSystem }
+using { GimmickSystem.TagKit }
 
 # What it does: a block that updates the respawn point when touched (stepped on) (green plate). When the custom character of a core_playing_tag player touches it, sends core_respawn_point_request_event to that body's entity (the component that runs the body's flow remembers it)
 #   The return position is the center of the top face of the character_surface_component box on the same entity (CoreSystem's GetTopFaceCenter) + RespawnOffsetCm

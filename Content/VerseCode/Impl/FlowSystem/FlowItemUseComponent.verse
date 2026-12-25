@@ -11,6 +11,7 @@ using { Library.WidgetSystem }
 using { CoreSystem }
 using { UiSystem }
 using { FlowSystem.TooltipKit }
+using { CoreSystem.TagKit }
 
 # What the use button does right now
 flow_item_action<public> := enum:

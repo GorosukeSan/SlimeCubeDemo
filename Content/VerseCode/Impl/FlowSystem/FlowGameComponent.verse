@@ -12,6 +12,7 @@ using { ResultSystem }
 using { MapSelectSystem }
 using { CourseSystem }
 using { FlowSystem.TooltipKit }
+using { CoreSystem.TagKit }
 
 # What it does: the game root. Advances each player's flow (lobby -> play -> clear effect -> result screen -> lobby). The player's (agent's) tag is the source of truth for the state; this component only swaps tags (other parts act on the tags)
 #   One flow task per player (RunPlayer). Leaving or round end stops it; cleanup happens in one place, LeaveFlow

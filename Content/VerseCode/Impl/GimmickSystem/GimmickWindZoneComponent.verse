@@ -6,6 +6,7 @@ using { Library.SceneGraphSystem }
 using { Library.ActivationSystem }
 using { Package.CharacterSystem }
 using { GimmickSystem.TooltipKit }
+using { GimmickSystem.TagKit }
 
 # What it does: a wind zone (a box you can pass through) that pushes every custom character inside it.
 #   While a body is inside, the zone adds AccelerationCmPerSecondSquared in Direction every frame, and the body's normal gravity is scaled by

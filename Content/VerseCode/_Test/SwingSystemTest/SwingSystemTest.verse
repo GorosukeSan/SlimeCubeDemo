@@ -5,6 +5,7 @@ using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.SwingSystem }
 using { _Test }
+using { Package.SwingSystem.TagKit }
 
 # Role: verification of SwingSystem. Uses the first player that joined and checks, in order:
 #   1. Stacking of multipliers (swing_stats.Apply; no player needed)

@@ -6,6 +6,7 @@ using { Library.MovementSystem }
 using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.CheckpointSystem.TooltipKit }
+using { Package.CheckpointSystem.TagKit }
 
 # Notification that someone stepped onto a checkpoint. Direction: the whole zone (SendScoped: SendDown from the zone root; the whole world when there is no zone)
 # Sender: checkpoint_component (Checkpoint). When Agent steps onto the top face (same timing as ReachedEvent; whether it is the first time does not matter)
@@ -24,9 +25,6 @@ checkpoint_left_event<public> := class(scene_event):
     Checkpoint<public>:checkpoint_component
     # The agent who left (including players who left the game)
     Agent<public>:agent
-
-# Tag attached to an agent standing on a checkpoint. Attached and removed by checkpoint_component (other Systems check with Agent.HasPlayerTag[on_checkpoint_tag])
-on_checkpoint_tag<public> := class(player_state_tag):
 
 # Role: a platform you can pass through from below and stand on, but cannot drop down from. Treated as a box centered on this entity's position, WidthCm wide, DepthCm deep and ThicknessCm thick (centimeters). Every frame, looks at every player in the zone and moves anyone moving upward from right below the box (within ApproachCm) onto the top face (looks like passing through a solid mesh; Verse cannot change collision per player). Also checks every frame whether they stand on the top face and notifies stepping on / leaving
 #   The checkpoints of one zone are watched together in one place (the internal checkpoint_tracker). Player positions are read once per player per frame and compared with every checkpoint (not read once per checkpoint)

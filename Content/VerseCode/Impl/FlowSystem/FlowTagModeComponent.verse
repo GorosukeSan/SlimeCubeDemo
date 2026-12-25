@@ -13,6 +13,7 @@ using { UiSystem }
 using { CourseSystem }
 using { MapSelectSystem }
 using { FlowSystem.TooltipKit }
+using { CoreSystem.TagKit }
 
 # What it does: the rules of the Tag mode (trial). On every map whose course_map_component.Mode is "tag", while players are on it, a round
 #   runs for RoundSeconds with one of three rules (the first player's choice on the Tag tab; map_select_mode_tab_component "Rule"):

@@ -2,6 +2,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
+using { Library.InputSystem.TagKit }
 
 # Direction: the whole zone (SendScoped; the whole world when there is no zone)
 # Sender: player_ready_component (its view). Receivers: all_players_ready_condition_component, etc. Not consumed
@@ -12,9 +13,6 @@ player_ready_changed_event<public> := class(scene_event):
     Agent<public>:agent
     # true when ready after the toggle
     Ready<public>:logic
-
-# Tag attached to a "ready" agent. Attached and removed by player_ready_component (its view) (other Systems check with Agent.HasPlayerTag[player_ready_tag])
-player_ready_tag<public> := class(player_state_tag):
 
 # Role: holds one player's "ready" state (the toggle on press is called by player_ready_component)
 # Placement: created at runtime by player_ready_component (not placed in the editor)

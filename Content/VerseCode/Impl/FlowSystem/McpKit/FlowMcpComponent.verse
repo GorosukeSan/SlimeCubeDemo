@@ -11,6 +11,10 @@ using { ResultSystem }
 using { MapSelectSystem }
 using { GimmickSystem }
 using { OrbSystem }
+using { CoreSystem.TagKit }
+using { CourseSystem.TagKit }
+using { GimmickSystem.TagKit }
+using { OrbSystem.TagKit }
 
 # What it does: the window into SlimeCube from MCP (the MCPSystem). Toolset "slimecube"
 #   Publishes tag names (mcp_tag_provider): entity.find's tag accepts course_goal_tag (crystal), course_start_tag, course_map_tag and so on. player.list's tags show core_in_lobby_tag and so on

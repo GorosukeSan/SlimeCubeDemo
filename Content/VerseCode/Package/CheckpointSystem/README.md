@@ -49,6 +49,8 @@ The `WidthCm`, `DepthCm` and `ThicknessCm` of checkpoints created by `checkpoint
 - Received: `checkpoint_presence_component` receives `checkpoint_reached_event` / `checkpoint_left_event`. `checkpoint_energy_refill_component` receives `checkpoint_reached_event`.
 
 ## Tags
+
+To name `on_checkpoint_tag` in code, add `using { Package.CheckpointSystem.TagKit }`.
 - `on_checkpoint_tag` (derived from `player_state_tag`): attached to the agent by `checkpoint_component` while they stand on it. Removed when they leave, leave the game, or it stops (`OnEndSimulation`) (attached and removed through `player_tag_holder`).
 - Other Systems check with `Agent.HasPlayerTag[on_checkpoint_tag]`. When you also need which checkpoint, use `checkpoint_presence_component.FindStandingCheckpoint`.
 

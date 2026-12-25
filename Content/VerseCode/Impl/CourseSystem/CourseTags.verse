@@ -5,12 +5,6 @@ using { Library.PlayerSystem }
 using { Package.CharacterSystem }
 using { CoreSystem }
 
-# Start (course_start_component)
-course_start_tag<public> := class(core_block_tag):
-
-# Goal crystal (course_crystal_component)
-course_goal_tag<public> := class(core_block_tag):
-
 # Record owner (the entity of course_record_component; one in the world)
 course_record_tag<public> := class(tag):
 

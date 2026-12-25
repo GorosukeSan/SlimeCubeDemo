@@ -5,6 +5,7 @@ using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.CharacterSystem }
 using { CoreSystem }
+using { CourseSystem.TagKit }
 
 # Notice that a crystal was touched. Direction: from the crystal's entity toward the root (SendUp). The map root (course_map_component) receives and stops it
 # Sender: course_crystal_component (Crystal), when the custom character of a core_playing_tag player touches it. Receiver: course_map_component. Consumed

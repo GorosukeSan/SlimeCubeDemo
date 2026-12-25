@@ -133,6 +133,8 @@ CameraExperimentalKit (`character_camera_component`)
 - `character_surface_component.ContactEvent : listenable(tuple(character_motor_component, character_surface_contact))` — on the surface's side. The same notification arrives as (that body, contact kind). Gimmicks subscribe to this.
 
 ## Tags
+
+To name `character_modified_tag`, `character_speed_modified_tag`, `character_jump_modified_tag`, `character_gravity_modified_tag`, `character_air_jumps_added_tag`, `character_dash_granted_tag`, `character_side_style_modified_tag`, `character_cling_granted_tag`, `custom_character_tag` in code, add `using { Package.CharacterSystem.TagKit }`.
 - `character_modified_tag` (subclass of `player_state_tag`, abstract) and its subclasses `character_speed_modified_tag` / `character_jump_modified_tag` / `character_gravity_modified_tag` (a `character_buff_component` with a multiplier other than 1) / `character_air_jumps_added_tag` / `character_dash_granted_tag` / `character_cling_granted_tag` (`character_move_grant_component` with `ExtraAirJumps` / `GrantsDash` / `GrantsCling`) / `character_side_style_modified_tag` (a `character_buff_component` with `OverrideSideStyle`) — on the body's owner while stacked (stacking attaches two or more of the same type).
 - `custom_character_tag` (subclass of `player_state_tag`) — a `character_motor_component` with an owner attaches it to the owner (agent) while running and removes it when stopped.
 - `character_surface_tag` (an entity role tag. Subclass of `tag`) — `character_surface_component` attaches it to its own entity at start and removes it when stopped. `character_touch_component` finds surfaces by this tag (`SetSearchRoot` narrows the search).

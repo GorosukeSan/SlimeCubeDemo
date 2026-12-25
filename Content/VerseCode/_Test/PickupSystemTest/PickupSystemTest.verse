@@ -6,6 +6,7 @@ using { Library.PlayerSystem }
 using { Library.SceneGraphSystem }
 using { Package.PickupSystem }
 using { _Test }
+using { Package.PickupSystem.TagKit }
 
 # Role: test helper. Counts the activate / deactivate signals received
 pickup_test_probe_component<public> := class<final_super>(component):

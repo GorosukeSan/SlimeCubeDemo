@@ -14,6 +14,7 @@ using { Package.CharacterSystem }
 using { CoreSystem }
 using { UiSystem }
 using { CourseSystem }
+using { CoreSystem.TagKit }
 
 # What it does: the 3D map (experimental). Opened with the "3D Map" button of map select; switches the player's view to a camera looking over the model made for the 3D map (map_diorama_component; tag map_diorama_tag)
 #   For each pedestal of the model (map_diorama_node_component), a black callout is overlaid PinLiftCm above the pedestal top ("?" not cleared yet, "✓" cleared, a gray "?" for stages not selectable yet). They are repositioned every frame as the camera moves

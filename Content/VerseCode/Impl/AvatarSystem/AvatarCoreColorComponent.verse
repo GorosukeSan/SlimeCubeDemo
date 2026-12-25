@@ -10,6 +10,7 @@ using { Library.WidgetSystem }
 using { CoreSystem }
 using { UiSystem }
 using { AvatarSystem.TooltipKit }
+using { CoreSystem.TagKit }
 
 # The "current state" look of the core and shell. avatar_core_color_component moves it smoothly toward the target every frame
 avatar_core_state<internal> := struct<computes>:

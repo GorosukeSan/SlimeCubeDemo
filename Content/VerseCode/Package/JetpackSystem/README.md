@@ -61,6 +61,8 @@ Input:
 - Received: none (input is read directly from `player_input`).
 
 ## Tags
+
+To name `jetpack_boosting_tag` in code, add `using { Package.JetpackSystem.TagKit }`.
 - `jetpack_boosting_tag` (derived from `controlled_movement_tag`): attached to the player (`agent`) from the start of charging until the flight ends (while the velocity is being controlled). Removed when the flight ends or when stopped by a revoke. Not attached while gliding.
 - Attached and removed through `player_tag_holder` (PlayerSystem), over the same span as the `item_equip_lock_component` lock.
 - Other Systems check with `Agent.HasPlayerTag[jetpack_boosting_tag]` (or `controlled_movement_tag` to ask whether the movement is being controlled). Gravity and hover do not overwrite the velocity of a tagged player.

@@ -7,6 +7,8 @@ using { VerseAsset.Mesh }
 using { VerseAsset.Material }
 using { PickupSystem.WireKit }
 using { CoreSystem }
+using { CoreSystem.TagKit }
+using { OrbSystem.TagKit }
 
 # What it does: the game-specific part of an orb placed in a map. It accompanies the pickup_component on the same entity (pick up, grant the effect prefab, hide and restore the visual) and
 #   - limits who can pick it up to "players playing this map" (having core_playing_tag and being in the map root's player_group_component group) (derived from pickup_filter_component)

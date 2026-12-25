@@ -4,6 +4,7 @@ using { Library.SceneGraphSystem }
 using { Library.ActivationSystem }
 using { Package.CharacterSystem }
 using { CoreSystem }
+using { GimmickSystem.TagKit }
 
 # What it does: a hazard block (red) that sends you back to the checkpoint (or the start if there is none) when touched. When the custom character of a core_playing_tag player touches it, sends core_respawn_request_event to that body's entity (the component that runs the body's flow does the respawn)
 # Placement: the block's entity (same entity as gimmick_block_component, the mesh and character_surface_component)

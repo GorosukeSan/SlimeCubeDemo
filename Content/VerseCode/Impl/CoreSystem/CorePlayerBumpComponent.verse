@@ -6,6 +6,7 @@ using { Library.SceneGraphSystem }
 using { Library.PlayerSystem }
 using { Package.CharacterSystem }
 using { CoreSystem.TooltipKit }
+using { CoreSystem.TagKit }
 
 # What it does: custom characters bounce off each other like blobs of slime. When this body touches another player's body (both playing a map),
 #   it is thrown away from the other one, with a little lift. How hard changes every time (a random speed between MinBounceCmPerSecond and

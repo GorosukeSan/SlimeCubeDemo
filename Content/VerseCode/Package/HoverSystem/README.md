@@ -37,6 +37,8 @@ Area (or world)
 - Received: it receives no scene_event.
 
 ## Tags
+
+To name `hovering_tag` in code, add `using { Package.HoverSystem.TagKit }`.
 - `hovering_tag` (subclass of `player_state_tag`): attached to the person (agent) while hovering (in the air with the fall speed capped). Removed when the input is released, on landing, when energy reaches 0, or on revoke. Attaching and removing go through `player_tag_holder`, so a `hovering_tag` attached by another part is not removed.
 - Other Systems check with `Agent.HasPlayerTag[hovering_tag]`.
 - A person with `controlled_movement_tag` (the base of `swinging_tag`, `jetpack_boosting_tag`, etc.) does not hover.

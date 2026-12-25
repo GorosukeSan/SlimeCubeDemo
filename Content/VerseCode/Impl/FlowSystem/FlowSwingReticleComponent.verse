@@ -5,6 +5,7 @@ using { Library.SceneGraphSystem }
 using { Package.CharacterSystem }
 using { Library.WidgetSystem }
 using { CoreSystem }
+using { CoreSystem.TagKit }
 
 # What it does: shows the reticle (the Library's reticle_hud_component) to the owner while their body can swing during a run (character_swing_component.CanSwing:
 #   the Swing orb's effect), and lights it up while a press would shoot the rope: the body is in the air and the aim is on something

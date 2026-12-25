@@ -12,6 +12,7 @@ using { CoreSystem }
 using { CourseSystem }
 using { UiSystem }
 using { FlowSystem.TooltipKit }
+using { CoreSystem.TagKit }
 
 # What it does: quitting mid-run (retire). Pressing RetireAction during a run (core_playing_tag) opens a confirm menu (Retire / Continue); on Retire it asks the game root (flow_game_component.Retire): cover the screen -> leave the map -> lobby -> reveal
 #   If RetireAction is empty, hold the standard Character input WeaponSecondary (right click / gamepad LT) for HoldSeconds. RangedWeaponMapping is leased only during a run (InputSystem's LeaseInputMapping, key ranged_weapon)

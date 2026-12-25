@@ -4,6 +4,7 @@ using { /Verse.org/Simulation/Tags }
 using { /UnrealEngine.com/JSON }
 using { Package.PickupSystem }
 using { Package.MCPSystem }
+using { Package.PickupSystem.TagKit }
 
 # Role: Pickup toolset (destination "pickup"). Lists pickups (PickupSystem's pickup_component); pick, restore, hide, grant the effect (the pickup stays), list and end a player's effects
 #   A pickup is addressed by entity id or name. Players by index

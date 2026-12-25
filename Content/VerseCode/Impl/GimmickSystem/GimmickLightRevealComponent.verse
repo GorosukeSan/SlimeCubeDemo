@@ -5,6 +5,7 @@ using { Package.CharacterSystem }
 using { Library.SceneGraphSystem }
 using { CoreSystem }
 using { GimmickSystem.TooltipKit }
+using { GimmickSystem.TagKit }
 
 # What it does: a lit-only platform (Kind = shadow in the level editor). Visible only while lit by a light source (CoreSystem's core_light_source, such as the light a body carries)
 #   Lit means: for some lit light (GetLitLightSources; reads the table only, no world search), the nearest distance from its center to this block's box (the box of the character_surface_component on the same entity;

@@ -6,6 +6,7 @@ using { Package.CharacterSystem }
 using { Package.PickupSystem }
 using { CoreSystem }
 using { GimmickSystem.TooltipKit }
+using { GimmickSystem.TagKit }
 
 # What it does: a switch (Kind = switch in the level editor; a solid orange plate). When the custom character of a core_playing_tag player touches it, it is pressed:
 #   every pickup_stage_signal_component on the same entity sends its signal (Apply, with the toucher as the activator) to the pickup_stage_target_component entities of the same Group in this map

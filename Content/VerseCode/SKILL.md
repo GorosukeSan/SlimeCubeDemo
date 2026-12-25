@@ -19,12 +19,14 @@ VerseCode/
       <Name>Kit/           swappable parts and displays
       WireKit/             components of that System that connect it to another package
       TooltipKit/          descriptions shown in the editor
-      <Name>Tags.verse     tags used only by that System
+      <Name>Tags.verse     tags this System defines anew
+      TagKit/              tags that extend a tag of another System
       <Name>Theme.verse    that System's colors, sizes, texts and durations
 ```
 - Library and Package are copies of [uefn-verse-library](https://github.com/GorosukeSan/uefn-verse-library). Even if they lack something, do not rewrite them here: cover it in Impl and pass it on as a request.
 - Does it make sense in another game, without this one's tags, colors and save data? Then it can become a Package. Otherwise it stays in Impl.
 - When two packages have to work together, connect them in `Impl/<Name>System/WireKit`, where `<Name>` is the package the component is named after. Example: `pickup_on_surface_component` in `Impl/PickupSystem/WireKit` lets a custom character pick things up by touch. Only Systems sit directly under `Impl`.
+- Where a type goes: what a System defines anew sits directly in it. What extends a type of another System goes in a Kit named after what it is. For tags: a tag that extends only the engine's `tag` is directly in the System; one that extends a tag of another System, with its own subclasses, is in `TagKit` (`gimmick_key_tag` extends `core_block_tag`, so it is in `GimmickSystem/TagKit`).
 - Use assets (meshes, materials, UI) through the `VerseAsset` modules. Write `using` with relative module names (never a path containing an account).
 
 ## Design Approach
